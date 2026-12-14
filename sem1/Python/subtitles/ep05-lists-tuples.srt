@@ -1,0 +1,603 @@
+1
+00:00:00,600 --> 00:00:02,912
+You need to store the marks of sixty
+students.
+
+2
+00:00:03,387 --> 00:00:09,150
+You could make sixty variables. marks1,
+marks2, marks3, all the way to marks60.
+
+3
+00:00:09,750 --> 00:00:12,080
+Please don't. Your keyboard deserves
+better.
+
+4
+00:00:12,930 --> 00:00:17,754
+Python has containers that hold many
+values, in order. Lists and tuples.
+
+5
+00:00:18,354 --> 00:00:21,192
+A list can change. A tuple can't. And that
+one difference decides which one you
+
+6
+00:00:21,192 --> 00:00:24,030
+should use.
+
+7
+00:00:25,530 --> 00:00:29,195
+Last time, in episode 4, you wrote
+functions, used default and keyword
+
+8
+00:00:29,195 --> 00:00:32,860
+arguments, star-args and lambda.
+
+9
+00:00:33,460 --> 00:00:35,992
+Today, one variable holds many values.
+
+10
+00:00:37,092 --> 00:00:40,528
+By the end, you'll make lists, grab any
+item or any slice, change them, and know
+
+11
+00:00:40,528 --> 00:00:43,965
+when a tuple is the better pick.
+
+12
+00:00:47,515 --> 00:00:52,198
+A list is a bunch of values inside square
+brackets, separated by commas.
+
+13
+00:00:52,673 --> 00:00:55,705
+nums equals 10, 20, 30, 40, 50.
+
+14
+00:00:56,430 --> 00:00:59,573
+Every item has a position, called its
+index. And yes, it starts at 0. Just like
+
+15
+00:00:59,573 --> 00:01:02,715
+range.
+
+16
+00:01:03,440 --> 00:01:06,805
+So nums of 0 is 10. nums of 2 is 30.
+
+17
+00:01:07,405 --> 00:01:10,912
+The last index is 4, not 5. Ask for nums
+of 5, and you get an IndexError. There's
+
+18
+00:01:10,912 --> 00:01:14,420
+nothing there.
+
+19
+00:01:15,395 --> 00:01:19,957
+Now a nice trick. Negative indexes count
+from the end. nums of minus 1 is the last
+
+20
+00:01:19,957 --> 00:01:24,519
+item, 50. Minus 2 is 40.
+
+21
+00:01:25,244 --> 00:01:30,020
+You don't even need to know how long the
+list is. Minus 1 is always the last one.
+
+22
+00:01:30,870 --> 00:01:34,104
+A list can hold anything. Numbers,
+strings, True and False, all mixed
+
+23
+00:01:34,104 --> 00:01:37,339
+together. Python doesn't judge.
+
+24
+00:01:40,889 --> 00:01:45,841
+Sometimes you want a piece of the list,
+not just one item. That's called slicing.
+
+25
+00:01:46,316 --> 00:01:52,241
+nums, square bracket, 1 colon 4. Start at
+index 1, and stop before index 4.
+
+26
+00:01:52,841 --> 00:01:56,782
+You get 20, 30, 40. Stop before, just like
+range.
+
+27
+00:01:57,757 --> 00:02:00,457
+Leave out the start, and it starts from
+the beginning. Leave out the stop, and it
+
+28
+00:02:00,457 --> 00:02:03,157
+goes to the end.
+
+29
+00:02:03,757 --> 00:02:06,924
+So colon 2 gives the first two items. And
+2 colon gives everything from index 2
+
+30
+00:02:06,924 --> 00:02:10,090
+onwards.
+
+31
+00:02:11,065 --> 00:02:14,416
+Add a third number for the step. colon
+colon 2 takes every second item. 10, 30,
+
+32
+00:02:14,416 --> 00:02:17,766
+50.
+
+33
+00:02:18,491 --> 00:02:23,298
+And a step of minus 1 walks backwards.
+colon colon minus 1 reverses the whole
+
+34
+00:02:23,298 --> 00:02:28,104
+list. It looks like an emoji, but it's
+very useful.
+
+35
+00:02:31,654 --> 00:02:35,714
+Lists are mutable. That's a fancy word
+for: you can change them.
+
+36
+00:02:36,189 --> 00:02:40,940
+nums of 0 equals 99. The first item is now
+99.
+
+37
+00:02:41,665 --> 00:02:45,657
+append adds an item to the end. nums dot
+append of 60.
+
+38
+00:02:46,382 --> 00:02:49,479
+pop takes the last item off, and hands it
+back to you. Give it an index, and it
+
+39
+00:02:49,479 --> 00:02:52,576
+takes that one instead.
+
+40
+00:02:53,551 --> 00:02:56,918
+Now sorting. There are two ways, and they
+behave differently.
+
+41
+00:02:57,393 --> 00:03:01,812
+nums dot sort sorts the list itself, in
+place. The old order is gone.
+
+42
+00:03:02,412 --> 00:03:07,474
+sorted of nums makes a brand new sorted
+list, and leaves the original alone.
+
+43
+00:03:08,324 --> 00:03:12,637
+Here's the classic trap. x equals nums dot
+sort. What's in x?
+
+44
+00:03:13,362 --> 00:03:16,942
+None. sort changes the list, and returns
+nothing. Sound familiar? It's print versus
+
+45
+00:03:16,942 --> 00:03:20,523
+return, all over again.
+
+46
+00:03:24,073 --> 00:03:25,870
+Lists and loops are best friends.
+
+47
+00:03:26,345 --> 00:03:29,770
+for m in marks, print m. The loop walks
+through the list, one item at a time. You
+
+48
+00:03:29,770 --> 00:03:33,195
+don't need indexes at all.
+
+49
+00:03:34,045 --> 00:03:38,784
+Python also gives you a few free tools.
+len tells you how many items there are.
+
+50
+00:03:38,784 --> 00:03:43,522
+sum adds them up. min and max find the
+smallest and the biggest.
+
+51
+00:03:44,247 --> 00:03:49,042
+So the average is just sum of marks,
+divided by len of marks. One line.
+
+52
+00:03:49,767 --> 00:03:54,267
+And in checks if something is inside. 91
+in marks gives True.
+
+53
+00:03:54,992 --> 00:03:58,663
+Need the position as well as the item? Use
+enumerate. It hands you both, the index
+
+54
+00:03:58,663 --> 00:04:02,334
+and the value, on every pass.
+
+55
+00:04:03,434 --> 00:04:06,660
+One more. A list can hold other lists.
+Like a tiny spreadsheet. grid equals a
+
+56
+00:04:06,660 --> 00:04:09,886
+list of three rows.
+
+57
+00:04:10,486 --> 00:04:14,430
+grid of 1 picks the second row. grid of 1,
+then of 2, picks the third item in that
+
+58
+00:04:14,430 --> 00:04:18,373
+row. Row first, then column.
+
+59
+00:04:21,923 --> 00:04:27,721
+Now tuples. A tuple is like a list, but
+with round brackets. point equals 3, 4.
+
+60
+00:04:28,321 --> 00:04:33,250
+You read it exactly like a list. point of
+0 is 3. Slicing works too.
+
+61
+00:04:33,975 --> 00:04:37,562
+But try to change it. point of 0 equals 9.
+TypeError. A tuple can't be changed. It's
+
+62
+00:04:37,562 --> 00:04:41,148
+immutable.
+
+63
+00:04:41,998 --> 00:04:46,136
+Why would you want that? Because some
+things should never change by accident.
+
+64
+00:04:46,611 --> 00:04:49,236
+A point on a map. The days of the week.
+The red, green and blue numbers of a
+
+65
+00:04:49,236 --> 00:04:51,861
+colour.
+
+66
+00:04:52,461 --> 00:04:55,632
+A tuple is a promise: this data stays as
+it is.
+
+67
+00:04:56,732 --> 00:05:00,142
+One weird thing. A tuple with one item
+needs a comma.
+
+68
+00:05:00,617 --> 00:05:03,702
+Round brackets with just 5 inside is
+simply the number 5. Python thinks they're
+
+69
+00:05:03,702 --> 00:05:06,787
+maths brackets.
+
+70
+00:05:07,387 --> 00:05:12,269
+Write 5 comma, and now it's a tuple. That
+little comma is doing all the work.
+
+71
+00:05:15,819 --> 00:05:18,271
+Python packs and unpacks tuples for you.
+
+72
+00:05:18,746 --> 00:05:24,495
+Write t equals 1, 2, 3, with no brackets
+at all. Python packs them into a tuple.
+
+73
+00:05:25,095 --> 00:05:31,565
+Now write a, b, c equals t. Python unpacks
+it. a gets 1, b gets 2, c gets 3.
+
+74
+00:05:32,415 --> 00:05:36,539
+The number of names has to match the
+number of items, or you get an error.
+
+75
+00:05:37,389 --> 00:05:41,158
+And here's one of the best tricks in
+Python. Swapping two values.
+
+76
+00:05:41,633 --> 00:05:46,282
+In most languages, you need a third
+variable to hold one value for a moment.
+
+77
+00:05:46,282 --> 00:05:50,932
+Like swapping the drinks in two full
+glasses. You need a third glass.
+
+78
+00:05:51,657 --> 00:05:56,739
+In Python, a comma b equals b comma a. One
+line. No third glass.
+
+79
+00:05:57,589 --> 00:06:02,236
+The right side gets packed into a tuple
+first, then unpacked into the names.
+
+80
+00:06:03,211 --> 00:06:07,523
+So which one should you use? If the data
+will change, like a shopping cart, use a
+
+81
+00:06:07,523 --> 00:06:11,835
+list. If it shouldn't, like a date of
+birth, use a tuple.
+
+82
+00:06:15,385 --> 00:06:18,986
+Let's build something you actually use
+every day. A playlist.
+
+83
+00:06:19,461 --> 00:06:22,608
+songs equals a list of three songs. Rainy
+Tuesday, Chai at Midnight, and Lost
+
+84
+00:06:22,608 --> 00:06:25,755
+Charger Blues.
+
+85
+00:06:26,480 --> 00:06:29,288
+A friend wants to add one. songs dot
+append, Exam Week Panic. It goes on the
+
+86
+00:06:29,288 --> 00:06:32,096
+end.
+
+87
+00:06:32,821 --> 00:06:37,838
+You want a song right at the top. insert
+takes a position and a value. insert at 0,
+
+88
+00:06:37,838 --> 00:06:42,854
+Monday Again, and everything else shuffles
+one step down.
+
+89
+00:06:43,704 --> 00:06:47,972
+Someone hates Lost Charger Blues. songs
+dot remove, with its name. remove deletes
+
+90
+00:06:47,972 --> 00:06:52,239
+by value. pop deletes by position.
+
+91
+00:06:53,089 --> 00:06:56,602
+Before adding a song, check it isn't there
+already. If the song is not in songs, then
+
+92
+00:06:56,602 --> 00:07:00,116
+append it. No duplicates.
+
+93
+00:07:00,966 --> 00:07:04,330
+Now print it like a real app, with
+numbers. For i comma song in enumerate
+
+94
+00:07:04,330 --> 00:07:07,694
+songs, start equals 1.
+
+95
+00:07:08,294 --> 00:07:12,219
+One, Monday Again. Two, Rainy Tuesday. And
+so on. That's the core of a music app.
+
+96
+00:07:12,219 --> 00:07:16,144
+Streaming companies, please call me.
+
+97
+00:07:17,494 --> 00:07:21,341
+One last shortcut you'll see everywhere. A
+list comprehension.
+
+98
+00:07:21,816 --> 00:07:25,924
+doubled equals square bracket, m times 2,
+for m in marks. Read it like English. m
+
+99
+00:07:25,924 --> 00:07:30,033
+times two, for every m in marks.
+
+100
+00:07:30,883 --> 00:07:34,401
+Add an if at the end, and it filters. m
+for m in marks if m is at least 50. Only
+
+101
+00:07:34,401 --> 00:07:37,919
+the passes stay.
+
+102
+00:07:38,769 --> 00:07:42,119
+One line instead of four. But if it stops
+fitting on one line, go back to a normal
+
+103
+00:07:42,119 --> 00:07:45,469
+loop. Clear beats clever.
+
+104
+00:07:49,019 --> 00:07:52,051
+Before your turn, three list traps that
+catch everyone.
+
+105
+00:07:52,651 --> 00:07:57,200
+One. b equals a does not copy the list. It
+sticks a second name tag on the same list.
+
+106
+00:07:57,200 --> 00:08:01,748
+Change b, and a changes too. Surprise.
+
+107
+00:08:02,348 --> 00:08:06,639
+Want a real copy? Use a dot copy. Now
+they're two separate lists.
+
+108
+00:08:07,489 --> 00:08:11,318
+Two. append adds exactly one item. Append
+a whole list, and it goes in as one item.
+
+109
+00:08:11,318 --> 00:08:15,146
+A list inside a list.
+
+110
+00:08:15,746 --> 00:08:18,782
+To add several items one by one, use
+extend.
+
+111
+00:08:19,632 --> 00:08:25,030
+Three. Asking for an index that isn't
+there. A list of five has no index 5.
+
+112
+00:08:25,030 --> 00:08:30,429
+IndexError, list index out of range. Count
+from zero, and you'll be fine.
+
+113
+00:08:32,579 --> 00:08:34,651
+Your turn. Pause, and try these.
+
+114
+00:08:35,126 --> 00:08:40,291
+Make a list of five movies. Print the
+first one, and the last one using minus 1.
+
+115
+00:08:40,766 --> 00:08:43,082
+Print the whole list reversed, with a
+slice.
+
+116
+00:08:43,557 --> 00:08:47,558
+Make a tuple with today's date, and try to
+change it. Read the error.
+
+117
+00:08:49,658 --> 00:08:54,171
+Reading errors is a real skill. You'll be
+using it for the rest of your life.
+
+118
+00:08:57,721 --> 00:08:58,612
+Quick recap.
+
+119
+00:08:59,087 --> 00:09:01,877
+One. Lists use square brackets, and they
+can change.
+
+120
+00:09:02,352 --> 00:09:05,581
+Two. Indexes start at 0, minus 1 is the
+last item, and a slice stops before its
+
+121
+00:09:05,581 --> 00:09:08,810
+end.
+
+122
+00:09:09,285 --> 00:09:13,221
+Three. sort changes the list in place.
+sorted gives you a new one.
+
+123
+00:09:13,696 --> 00:09:16,571
+Four. Tuples use round brackets, they
+can't change, and a one item tuple needs a
+
+124
+00:09:16,571 --> 00:09:19,446
+comma.
+
+125
+00:09:20,796 --> 00:09:24,433
+Your task: store five marks in a list.
+Print the highest, the lowest, and the top
+
+126
+00:09:24,433 --> 00:09:28,070
+three, using sorted and a slice.
+
+127
+00:09:28,545 --> 00:09:31,375
+Then swap the first and last marks, in one
+line.
+
+128
+00:09:32,725 --> 00:09:37,321
+Next episode: sets and dictionaries:
+Python's fast lookup tools.
+
+129
+00:09:37,921 --> 00:09:38,762
+See you soon.

@@ -20,7 +20,8 @@ Introduction to Computer Programming, from installing Python to object-oriented 
 | 2 | Variables, data types and every Python operator | 10:45 | [Watch](sem1/Python/ep02-variables-types-operators.mp4) | [srt](sem1/Python/subtitles/ep02-variables-types-operators.srt) |
 | 3 | if, elif, else and loops: making Python decide and repeat | 9:56 | [Watch](sem1/Python/ep03-decisions-loops.mp4) | [srt](sem1/Python/subtitles/ep03-decisions-loops.srt) |
 | 4 | Functions: def, return, *args, **kwargs and lambda | 9:59 | [Watch](sem1/Python/ep04-functions.mp4) | [srt](sem1/Python/subtitles/ep04-functions.srt) |
-| 5 | Lists and tuples: storing many values in order | | coming soon | |
+| 5 | Lists and tuples: storing many values in order | 9:42 | [Watch](sem1/Python/ep05-lists-tuples.mp4) | [srt](sem1/Python/subtitles/ep05-lists-tuples.srt) |
+| 6 | Sets and dictionaries: fast lookups in Python | | coming soon | |
 
 ## Frontend from Zero
 
