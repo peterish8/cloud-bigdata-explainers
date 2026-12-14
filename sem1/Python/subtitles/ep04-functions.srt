@@ -1,0 +1,641 @@
+1
+00:00:00,600 --> 00:00:03,321
+Here's a confession every programmer has
+made. You write five lines of code. They
+
+2
+00:00:03,321 --> 00:00:06,042
+work.
+
+3
+00:00:06,517 --> 00:00:09,803
+So you copy them. And paste them. And
+paste them again.
+
+4
+00:00:10,528 --> 00:00:14,302
+Then you find a bug in those five lines.
+Now you have to fix it in three places.
+
+5
+00:00:14,302 --> 00:00:18,076
+And you'll miss one. You always miss one.
+
+6
+00:00:19,051 --> 00:00:21,994
+The fix is a function. Write it once, give
+it a name, and use it as many times as you
+
+7
+00:00:21,994 --> 00:00:24,937
+want.
+
+8
+00:00:25,662 --> 00:00:28,206
+Today we write functions, and then learn
+the star tricks that confuse almost
+
+9
+00:00:28,206 --> 00:00:30,751
+everyone.
+
+10
+00:00:32,251 --> 00:00:35,496
+Last time, in episode 3, you made programs
+decide with if and elif, and repeat with
+
+11
+00:00:35,496 --> 00:00:38,742
+for and while.
+
+12
+00:00:39,342 --> 00:00:41,695
+Today, we package code into functions.
+
+13
+00:00:42,795 --> 00:00:47,578
+By the end, you'll write functions with
+def, know return from print, and use
+
+14
+00:00:47,578 --> 00:00:52,361
+default arguments, star args, star star
+kwargs, scope, and lambda.
+
+15
+00:00:55,911 --> 00:00:59,216
+Think of a function as a little machine.
+Stuff goes in, the machine does its job,
+
+16
+00:00:59,216 --> 00:01:02,522
+and a result comes out.
+
+17
+00:01:03,247 --> 00:01:07,891
+You build one with def. def, the name,
+brackets with the inputs, and a colon.
+
+18
+00:01:08,366 --> 00:01:11,202
+Here's one. def greet, with name in
+brackets. Inside, it returns hi, plus the
+
+19
+00:01:11,202 --> 00:01:14,039
+name.
+
+20
+00:01:14,889 --> 00:01:17,383
+Writing def doesn't run anything. It just
+builds the machine and puts it on the
+
+21
+00:01:17,383 --> 00:01:19,877
+shelf.
+
+22
+00:01:20,477 --> 00:01:23,264
+To use it, you call it. greet, then the
+brackets, with Sam inside. Out comes, hi
+
+23
+00:01:23,264 --> 00:01:26,051
+Sam.
+
+24
+00:01:26,901 --> 00:01:29,655
+Two words people mix up. The name in the
+def line is a parameter. It's the empty
+
+25
+00:01:29,655 --> 00:01:32,410
+slot.
+
+26
+00:01:32,885 --> 00:01:37,673
+The value you pass in when you call it is
+an argument. It's what goes into the slot.
+
+27
+00:01:38,273 --> 00:01:41,587
+Parameter is the parking spot. Argument is
+the car.
+
+28
+00:01:45,137 --> 00:01:48,933
+Now the most common beginner mistake.
+print versus return.
+
+29
+00:01:49,533 --> 00:01:54,829
+Here's add with print inside. add of 2 and
+3 shows 5 on the screen. Looks fine.
+
+30
+00:01:55,429 --> 00:01:59,561
+But say x equals add of 2 and 3. Then
+print x. You get None.
+
+31
+00:02:00,411 --> 00:02:04,249
+print only shows something on the screen.
+It doesn't hand anything back. So x gets
+
+32
+00:02:04,249 --> 00:02:08,087
+nothing, and nothing in Python is called
+None.
+
+33
+00:02:08,937 --> 00:02:11,998
+return hands the value back to whoever
+called the function. Now x is 5, and you
+
+34
+00:02:11,998 --> 00:02:15,058
+can use it.
+
+35
+00:02:15,783 --> 00:02:18,491
+print is telling someone the answer.
+return is handing them the paper with the
+
+36
+00:02:18,491 --> 00:02:21,199
+answer on it.
+
+37
+00:02:22,299 --> 00:02:26,385
+A function can return more than one value.
+Separate them with a comma.
+
+38
+00:02:26,860 --> 00:02:31,838
+min max of 4, 1 and 9 returns 1 and 9,
+packed together as a tuple.
+
+39
+00:02:32,438 --> 00:02:37,422
+And you can unpack them straight into two
+names. low comma high equals min max.
+
+40
+00:02:40,972 --> 00:02:45,170
+Sometimes an input usually has the same
+value. Give it a default.
+
+41
+00:02:45,645 --> 00:02:48,529
+def greet, with name, and message equals
+Hello.
+
+42
+00:02:49,129 --> 00:02:54,309
+Call greet with just Sam, and the message
+is Hello. Pass Hey as well, and Hey wins.
+
+43
+00:02:55,159 --> 00:02:59,372
+One rule. Parameters with defaults go
+last. Python reads the slots from left to
+
+44
+00:02:59,372 --> 00:03:03,585
+right, and it needs the required ones
+first.
+
+45
+00:03:04,435 --> 00:03:08,747
+You can also pass arguments by name. These
+are called keyword arguments.
+
+46
+00:03:09,222 --> 00:03:12,980
+greet, message equals Hey, name equals
+Sam. Now the order doesn't matter, because
+
+47
+00:03:12,980 --> 00:03:16,738
+each value says where it goes.
+
+48
+00:03:17,588 --> 00:03:21,943
+It's like a parcel with an address on it.
+It doesn't matter which truck carries it.
+
+49
+00:03:25,493 --> 00:03:28,048
+Now the scary looking one. star args.
+
+50
+00:03:28,523 --> 00:03:31,319
+Say you want a total function that adds up
+any number of values. Two, five, a
+
+51
+00:03:31,319 --> 00:03:34,115
+hundred.
+
+52
+00:03:34,715 --> 00:03:38,420
+Put a star before the parameter. def
+total, star nums.
+
+53
+00:03:38,895 --> 00:03:42,946
+Now every extra value gets packed into one
+tuple called nums.
+
+54
+00:03:43,421 --> 00:03:50,046
+total of 1, 2 and 3. Inside, nums is the
+tuple 1, 2, 3. sum of nums is 6.
+
+55
+00:03:50,896 --> 00:03:54,930
+The name args is just a habit. The star is
+what does the work.
+
+56
+00:03:55,905 --> 00:04:00,469
+Two stars does the same for named values.
+They get packed into a dictionary.
+
+57
+00:04:00,944 --> 00:04:06,544
+def profile, star star info. Call it with
+name equals Sam and year equals 1.
+
+58
+00:04:07,144 --> 00:04:12,049
+Inside, info is a dictionary. name maps to
+Sam, and year maps to 1.
+
+59
+00:04:12,899 --> 00:04:16,708
+One star, a tuple of extra values. Two
+stars, a dictionary of extra named values.
+
+60
+00:04:16,708 --> 00:04:20,517
+That's the whole secret.
+
+61
+00:04:24,067 --> 00:04:28,199
+Next, scope. It answers one question:
+where can a name be seen?
+
+62
+00:04:28,799 --> 00:04:32,415
+A variable made inside a function is
+local. It lives inside the function, and
+
+63
+00:04:32,415 --> 00:04:36,032
+it's gone when the function ends.
+
+64
+00:04:36,632 --> 00:04:41,396
+A variable made outside every function is
+global. The whole file can see it.
+
+65
+00:04:42,246 --> 00:04:44,634
+When Python meets a name inside a
+function, it looks inside the function
+
+66
+00:04:44,634 --> 00:04:47,023
+first.
+
+67
+00:04:47,498 --> 00:04:50,351
+If it's not there, it looks outside. Like
+looking for your charger. Your bag first,
+
+68
+00:04:50,351 --> 00:04:53,204
+then the room.
+
+69
+00:04:54,179 --> 00:04:59,300
+Here's the catch. Say count is global, and
+a function does count plus equals 1.
+
+70
+00:04:59,775 --> 00:05:03,670
+Python sees you changing count inside the
+function, so it treats count as local. But
+
+71
+00:05:03,670 --> 00:05:07,565
+there's no local count yet. Error.
+
+72
+00:05:08,415 --> 00:05:12,965
+To change the global one, say so first.
+global count. Now it works.
+
+73
+00:05:13,565 --> 00:05:18,370
+But use global rarely. Passing values in
+and returning them out is cleaner.
+
+74
+00:05:18,370 --> 00:05:23,175
+Functions that secretly change the outside
+world are hard to debug.
+
+75
+00:05:26,725 --> 00:05:31,623
+Last one. lambda. A tiny function with no
+name, written in one line.
+
+76
+00:05:32,098 --> 00:05:36,796
+lambda x, colon, x times x. That's a
+function that squares a number.
+
+77
+00:05:37,396 --> 00:05:40,510
+It's the same as a def with a return. Just
+shorter.
+
+78
+00:05:41,360 --> 00:05:44,420
+Where it really shines is with sorted.
+sorted takes a key: a function that says
+
+79
+00:05:44,420 --> 00:05:47,479
+what to sort by.
+
+80
+00:05:48,079 --> 00:05:51,371
+Sort the words kiwi, banana and fig by
+their length. key equals len. You get fig,
+
+81
+00:05:51,371 --> 00:05:54,664
+kiwi, banana.
+
+82
+00:05:55,514 --> 00:05:59,967
+Now a list of students with marks. Sort by
+the marks with a lambda that picks the
+
+83
+00:05:59,967 --> 00:06:04,420
+second item. Add reverse equals True for
+highest first.
+
+84
+00:06:05,270 --> 00:06:09,634
+Use lambda for small, throwaway jobs like
+this. If it needs more than one line,
+
+85
+00:06:09,634 --> 00:06:13,997
+write a normal def. Your future self will
+thank you.
+
+86
+00:06:17,547 --> 00:06:21,631
+Before you write your own, three habits
+that make functions nice to live with.
+
+87
+00:06:22,231 --> 00:06:26,634
+One. Give it a name that says what it
+does. A verb is best. get_total,
+
+88
+00:06:26,634 --> 00:06:31,037
+send_email, is_even. Not stuff, or thing,
+or function2.
+
+89
+00:06:31,762 --> 00:06:35,328
+Two. One function, one job. If you need
+the word and to describe it, it probably
+
+90
+00:06:35,328 --> 00:06:38,895
+wants to be two functions.
+
+91
+00:06:39,620 --> 00:06:42,288
+Three. Write a docstring. A line in triple
+quotes, right under the def, saying what
+
+92
+00:06:42,288 --> 00:06:44,957
+it does.
+
+93
+00:06:45,432 --> 00:06:49,012
+Then help of greet prints that line back.
+Future you, and everyone else, will know
+
+94
+00:06:49,012 --> 00:06:52,591
+how to use it without reading the code.
+
+95
+00:06:56,141 --> 00:06:58,496
+Let's put it all together. Dinner with
+friends, and now someone has to split the
+
+96
+00:06:58,496 --> 00:07:00,851
+bill.
+
+97
+00:07:01,451 --> 00:07:05,453
+def split bill. star prices takes any
+number of prices. people defaults to 2,
+
+98
+00:07:05,453 --> 00:07:09,455
+and tip defaults to 10 percent.
+
+99
+00:07:10,180 --> 00:07:14,912
+Inside, total is the sum of the prices.
+Add the tip on top. Then return the total
+
+100
+00:07:14,912 --> 00:07:19,644
+divided by the number of people, rounded
+to two places.
+
+101
+00:07:20,494 --> 00:07:31,087
+Call it with 400, 250 and 150. That's 800,
+plus tip is 880, split two ways. 440 each.
+
+102
+00:07:31,812 --> 00:07:35,375
+Four friends? Say people equals 4. 220
+each. And if the service was bad, tip
+
+103
+00:07:35,375 --> 00:07:38,938
+equals 0.
+
+104
+00:07:39,788 --> 00:07:44,277
+Here's the trap. Anything after star
+prices must be passed by name.
+
+105
+00:07:44,752 --> 00:07:49,444
+Write 4 without people equals, and the
+star happily swallows it as one more
+
+106
+00:07:49,444 --> 00:07:54,137
+price. No error. Just a wrong bill, and
+four confused friends.
+
+107
+00:07:55,237 --> 00:07:59,313
+So when a function has star args, name
+everything that comes after it.
+
+108
+00:08:02,863 --> 00:08:05,933
+And three mistakes you'll make this week.
+Everyone does.
+
+109
+00:08:06,533 --> 00:08:10,474
+One. Forgetting the brackets. print greet,
+without brackets, doesn't call it. You get
+
+110
+00:08:10,474 --> 00:08:14,416
+this strange line, function greet at some
+address. That's Python showing you the
+
+111
+00:08:14,416 --> 00:08:18,357
+machine, not running it.
+
+112
+00:08:19,082 --> 00:08:22,572
+Two. Passing the wrong number of
+arguments. Call greet with nothing, and
+
+113
+00:08:22,572 --> 00:08:26,061
+Python says: missing 1 required positional
+argument, name. It even tells you which
+
+114
+00:08:26,061 --> 00:08:29,551
+one.
+
+115
+00:08:30,276 --> 00:08:34,436
+Three. Calling a function before the line
+that defines it. NameError. Python reads
+
+116
+00:08:34,436 --> 00:08:38,597
+from the top, and it hasn't seen your def
+yet.
+
+117
+00:08:39,197 --> 00:08:42,286
+And if your function is called hello,
+Python asks: did you mean help? Thanks,
+
+118
+00:08:42,286 --> 00:08:45,375
+Python. Very helpful.
+
+119
+00:08:47,525 --> 00:08:50,102
+Your turn. Pause the video and write
+these.
+
+120
+00:08:50,577 --> 00:08:53,400
+A function is_even that returns True or
+False.
+
+121
+00:08:53,875 --> 00:08:56,733
+A function average that takes any number
+of values with star args, and returns
+
+122
+00:08:56,733 --> 00:08:59,590
+their average.
+
+123
+00:09:00,065 --> 00:09:03,218
+Sort a list of words by their last letter,
+with a lambda.
+
+124
+00:09:05,318 --> 00:09:11,411
+Hint for the last one: the last letter of
+a word w is w, square bracket, minus 1.
+
+125
+00:09:14,961 --> 00:09:15,851
+Quick recap.
+
+126
+00:09:16,326 --> 00:09:19,270
+One. def builds the function. Calling it
+runs it.
+
+127
+00:09:19,745 --> 00:09:23,032
+Two. return hands a value back. print only
+shows it.
+
+128
+00:09:23,507 --> 00:09:26,598
+Three. One star packs extras into a tuple.
+Two stars pack named extras into a
+
+129
+00:09:26,598 --> 00:09:29,688
+dictionary.
+
+130
+00:09:30,163 --> 00:09:34,265
+Four. lambda is a one line function,
+perfect as a sort key.
+
+131
+00:09:35,615 --> 00:09:39,076
+Your task: write a function longest that
+takes any number of words with star args,
+
+132
+00:09:39,076 --> 00:09:42,538
+and returns the longest one.
+
+133
+00:09:43,013 --> 00:09:45,630
+Hint: max can take a key, just like
+sorted. Then call it with three words, and
+
+134
+00:09:45,630 --> 00:09:48,246
+with five.
+
+135
+00:09:49,596 --> 00:09:54,159
+Next episode: lists and tuples: how to
+store many values in order.
+
+136
+00:09:54,759 --> 00:09:55,600
+See you soon.
