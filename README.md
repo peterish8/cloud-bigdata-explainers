@@ -26,7 +26,8 @@ HTML, CSS and JavaScript, from how the web works to talking to real APIs.
 | # | Episode | Length | Video | Subtitles |
 |---|---|---|---|---|
 | 1 | How the web works, and setting up VS Code like a pro | 9:17 | [Watch](sem1/Frontend/ep01-how-the-web-works.mp4) | [srt](sem1/Frontend/subtitles/ep01-how-the-web-works.srt) |
-| 2 | HTML5 essentials: semantic tags, forms, tables, media and accessibility | | coming soon | |
+| 2 | HTML5 essentials: semantic tags, forms, tables, media and accessibility | 10:13 | [Watch](sem1/Frontend/ep02-html5-essentials.mp4) | [srt](sem1/Frontend/subtitles/ep02-html5-essentials.srt) |
+| 3 | CSS3 fundamentals: selectors, the box model, position and units | | coming soon | |
 
 ## GSoC 2027
 
