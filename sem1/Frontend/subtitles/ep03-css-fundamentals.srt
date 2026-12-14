@@ -1,0 +1,631 @@
+1
+00:00:00,600 --> 00:00:03,325
+Open any website. Right click, and choose
+Inspect. Now move your mouse over the
+
+2
+00:00:03,325 --> 00:00:06,050
+page.
+
+3
+00:00:06,775 --> 00:00:11,276
+See those coloured rectangles lighting up?
+The logo is a box. The menu is a box.
+
+4
+00:00:11,276 --> 00:00:15,776
+Every word, every button, every image.
+Boxes.
+
+5
+00:00:16,626 --> 00:00:21,026
+That's the big secret of CSS. Everything
+on a web page is a box. Once you see the
+
+6
+00:00:21,026 --> 00:00:25,426
+boxes, CSS stops being guesswork.
+
+7
+00:00:26,151 --> 00:00:30,295
+Today we learn to pick boxes, size them,
+place them, and colour them.
+
+8
+00:00:32,045 --> 00:00:35,977
+Last time, in episode 2, you built a page
+with semantic tags, a form, a table and
+
+9
+00:00:35,977 --> 00:00:39,909
+media, and made it accessible.
+
+10
+00:00:40,509 --> 00:00:42,097
+Today, we style the page.
+
+11
+00:00:43,197 --> 00:00:47,535
+By the end, you'll pick any element with a
+selector, control its padding, border and
+
+12
+00:00:47,535 --> 00:00:51,873
+margin, and place, size and colour it like
+you mean it.
+
+13
+00:00:55,423 --> 00:00:59,552
+First, where does CSS live? In its own
+file. Next to index dot html, make a file
+
+14
+00:00:59,552 --> 00:01:03,681
+called style dot css.
+
+15
+00:01:04,281 --> 00:01:09,482
+Then in the head of your HTML, add a link
+tag. rel equals stylesheet, href equals
+
+16
+00:01:09,482 --> 00:01:14,682
+style dot css. That's the cable that
+connects the two.
+
+17
+00:01:15,407 --> 00:01:19,981
+A CSS rule has three parts. A selector,
+which says who. Then curly braces. And
+
+18
+00:01:19,981 --> 00:01:24,555
+inside, property colon value, semicolon.
+
+19
+00:01:25,280 --> 00:01:28,649
+Forget one semicolon, and the next line
+quietly stops working. No error. No
+
+20
+00:01:28,649 --> 00:01:32,018
+warning. Just sadness.
+
+21
+00:01:32,868 --> 00:01:37,058
+Try it. Link a style dot css to your page
+from last time, and make the h1 red. If it
+
+22
+00:01:37,058 --> 00:01:41,248
+turns red, the cable works.
+
+23
+00:01:44,798 --> 00:01:49,220
+Now, how do you pick which boxes to style?
+That's what selectors are for.
+
+24
+00:01:49,695 --> 00:01:53,468
+The simplest one is the tag name. p, curly
+braces. That styles every paragraph on the
+
+25
+00:01:53,468 --> 00:01:57,242
+page. All of them.
+
+26
+00:01:57,842 --> 00:02:01,782
+Usually you want some of them. So you give
+them a class. class equals card. In CSS, a
+
+27
+00:02:01,782 --> 00:02:05,723
+dot means class. Dot card.
+
+28
+00:02:06,323 --> 00:02:09,556
+You can put the same class on as many
+elements as you like. That's why classes
+
+29
+00:02:09,556 --> 00:02:12,788
+are the ones you'll use most.
+
+30
+00:02:13,388 --> 00:02:17,203
+An id is for one single element. In CSS,
+it's a hash. Hash top. One id, one
+
+31
+00:02:17,203 --> 00:02:21,018
+element, per page.
+
+32
+00:02:21,618 --> 00:02:25,024
+You can also combine them. nav, space, a.
+That means, links that are inside the nav.
+
+33
+00:02:25,024 --> 00:02:28,430
+Only those.
+
+34
+00:02:29,030 --> 00:02:32,921
+Need the same style on two kinds of boxes?
+List them with a comma. h1, comma, p. One
+
+35
+00:02:32,921 --> 00:02:36,813
+rule, and both get it.
+
+36
+00:02:37,413 --> 00:02:41,519
+And then there are pseudo classes. a colon
+hover means, a link while the mouse is on
+
+37
+00:02:41,519 --> 00:02:45,624
+it. colon focus is when you've tabbed to
+it.
+
+38
+00:02:46,349 --> 00:02:49,230
+Now, what if two rules fight? One says the
+button is blue, another says it's red. Who
+
+39
+00:02:49,230 --> 00:02:52,111
+wins?
+
+40
+00:02:52,711 --> 00:02:57,423
+CSS keeps score. An element selector is
+worth one point. A class is worth ten. An
+
+41
+00:02:57,423 --> 00:03:02,135
+id is worth a hundred. Highest score wins.
+
+42
+00:03:02,860 --> 00:03:07,134
+And if the scores are the same, the rule
+that comes later in the file wins.
+
+43
+00:03:07,734 --> 00:03:10,496
+So here's the habit. Use classes for
+almost everything. Then you'll rarely have
+
+44
+00:03:10,496 --> 00:03:13,257
+a fight.
+
+45
+00:03:13,982 --> 00:03:17,726
+Try it. Make one rule with p, and one with
+a class on the same paragraph. Give them
+
+46
+00:03:17,726 --> 00:03:21,470
+different colours, and see who wins.
+
+47
+00:03:25,020 --> 00:03:30,142
+Remember the boxes? Every box has four
+layers. Like an onion, but more useful.
+
+48
+00:03:30,742 --> 00:03:34,064
+In the middle is the content. Your text or
+your image.
+
+49
+00:03:34,539 --> 00:03:40,106
+Around it is the padding. Space inside the
+box. It takes the box's background colour.
+
+50
+00:03:40,706 --> 00:03:43,136
+Then the border. The line around the box.
+
+51
+00:03:43,611 --> 00:03:46,454
+And outside that, the margin. Space that
+pushes other boxes away. It's always see
+
+52
+00:03:46,454 --> 00:03:49,297
+through.
+
+53
+00:03:50,022 --> 00:03:54,533
+Easy way to remember it. Padding is
+inside. Margin is outside.
+
+54
+00:03:55,258 --> 00:03:59,576
+Now a surprise. Say you set width two
+hundred pixels, padding twenty, and a five
+
+55
+00:03:59,576 --> 00:04:03,893
+pixel border. How wide is the box on
+screen?
+
+56
+00:04:04,743 --> 00:04:08,872
+Two hundred and fifty. Two hundred, plus
+twenty on each side, plus five on each
+
+57
+00:04:08,872 --> 00:04:13,002
+side. Everyone gets this wrong the first
+time.
+
+58
+00:04:13,727 --> 00:04:18,011
+The fix is one line. box sizing, border
+box. Now width means the whole box, border
+
+59
+00:04:18,011 --> 00:04:22,295
+and all. Two hundred is two hundred.
+
+60
+00:04:22,895 --> 00:04:26,323
+Put star, box sizing, border box, at the
+top of every CSS file you ever write.
+
+61
+00:04:26,323 --> 00:04:29,751
+You'll thank me later.
+
+62
+00:04:30,476 --> 00:04:34,887
+One more trick. margin, zero auto, centres
+a box sideways, as long as it has a width.
+
+63
+00:04:34,887 --> 00:04:39,298
+That's the classic way to centre a page.
+
+64
+00:04:40,023 --> 00:04:43,860
+And DevTools shows all four layers for any
+element. Click it in the Elements tab, and
+
+65
+00:04:43,860 --> 00:04:47,698
+look at the coloured box diagram.
+
+66
+00:04:48,423 --> 00:04:51,863
+Try it. Give a div some padding, a border
+and a margin. Then find it in DevTools,
+
+67
+00:04:51,863 --> 00:04:55,303
+and hover each layer.
+
+68
+00:04:58,853 --> 00:05:01,831
+Next, position. It decides where a box
+sits.
+
+69
+00:05:02,306 --> 00:05:05,844
+By default, every box is static. It just
+sits in the normal flow, one after
+
+70
+00:05:05,844 --> 00:05:09,383
+another, like people in a queue.
+
+71
+00:05:09,983 --> 00:05:14,830
+position relative lets you nudge it. top
+ten pixels moves it down from where it
+
+72
+00:05:14,830 --> 00:05:19,678
+was. But its old spot stays empty. Like
+leaving your bag on a seat.
+
+73
+00:05:20,528 --> 00:05:25,694
+position absolute takes the box out of the
+queue completely. It's placed using top,
+
+74
+00:05:25,694 --> 00:05:30,860
+right, bottom and left, inside the nearest
+parent that has a position.
+
+75
+00:05:31,460 --> 00:05:35,721
+That's why you often see a parent with
+position relative, and a child with
+
+76
+00:05:35,721 --> 00:05:39,982
+position absolute. Like a little badge in
+the corner of a card.
+
+77
+00:05:40,707 --> 00:05:44,871
+position fixed sticks the box to the
+screen. You scroll, it stays. Think of
+
+78
+00:05:44,871 --> 00:05:49,035
+that chat button in the bottom corner of
+every website.
+
+79
+00:05:49,760 --> 00:05:53,078
+And sticky. It scrolls normally, until it
+reaches the top, and then it sticks.
+
+80
+00:05:53,078 --> 00:05:56,395
+Perfect for a menu bar.
+
+81
+00:05:57,245 --> 00:06:00,830
+And when boxes overlap, z index decides
+who's on top. Higher number, closer to
+
+82
+00:06:00,830 --> 00:06:04,415
+you. Like a stack of paper.
+
+83
+00:06:05,140 --> 00:06:09,398
+Try it. Make a card with position
+relative, and put a small badge inside it
+
+84
+00:06:09,398 --> 00:06:13,656
+with position absolute, top zero, right
+zero.
+
+85
+00:06:17,206 --> 00:06:21,345
+Now text. font family picks the font.
+Always give a backup list, ending with
+
+86
+00:06:21,345 --> 00:06:25,483
+sans serif, in case the first one isn't
+there.
+
+87
+00:06:26,083 --> 00:06:29,701
+font size sets the size. font weight sets
+how bold. Four hundred is normal. Seven
+
+88
+00:06:29,701 --> 00:06:33,318
+hundred is bold.
+
+89
+00:06:33,918 --> 00:06:38,580
+And line height is the space between
+lines. One point five makes long text much
+
+90
+00:06:38,580 --> 00:06:43,242
+easier to read. It's the cheapest upgrade
+you'll ever make.
+
+91
+00:06:44,092 --> 00:06:48,164
+text align, center, puts the text in the
+middle of its box. It moves the text, not
+
+92
+00:06:48,164 --> 00:06:52,237
+the box. People mix these up all the time.
+
+93
+00:06:52,962 --> 00:06:55,595
+Colours. You can write the same orange
+three ways.
+
+94
+00:06:56,070 --> 00:07:00,597
+Hex. Hash, then six characters. Red, green
+and blue, in pairs.
+
+95
+00:07:01,072 --> 00:07:05,808
+r g b. Red, green, blue, each from zero to
+two fifty five.
+
+96
+00:07:06,283 --> 00:07:10,422
+And h s l. Hue, saturation, lightness.
+This one is the friendliest. Want a
+
+97
+00:07:10,422 --> 00:07:14,560
+lighter orange? Just raise the lightness.
+
+98
+00:07:15,285 --> 00:07:19,249
+Try it. Pick your favourite colour in h s
+l. Then make a lighter and a darker
+
+99
+00:07:19,249 --> 00:07:23,213
+version, just by changing the last number.
+
+100
+00:07:26,763 --> 00:07:31,756
+Units. Pixels are fixed. Sixteen pixels is
+always sixteen pixels.
+
+101
+00:07:32,231 --> 00:07:35,056
+Percent is a share of the parent. Width
+fifty percent means half of whatever box
+
+102
+00:07:35,056 --> 00:07:37,880
+it's in.
+
+103
+00:07:38,480 --> 00:07:44,278
+em is relative to the font size of the
+element itself. Sounds fine, until you
+
+104
+00:07:44,278 --> 00:07:50,076
+nest things. An em inside an em inside an
+em, and your text slowly shrinks away.
+
+105
+00:07:50,801 --> 00:07:56,055
+rem fixes that. It's always relative to
+the root, the html element. Usually
+
+106
+00:07:56,055 --> 00:08:01,309
+sixteen pixels. So two rem is thirty two
+pixels. Everywhere.
+
+107
+00:08:01,909 --> 00:08:04,716
+And if someone sets a bigger font in their
+browser, rem sizes grow with it. Pixels
+
+108
+00:08:04,716 --> 00:08:07,523
+don't.
+
+109
+00:08:08,248 --> 00:08:12,855
+vw and vh are percentages of the screen.
+One hundred vh is the full height of the
+
+110
+00:08:12,855 --> 00:08:17,461
+screen. Great for a big welcome section.
+
+111
+00:08:18,061 --> 00:08:21,738
+Rule of thumb. rem for font sizes and
+spacing. Percent for widths. vh for full
+
+112
+00:08:21,738 --> 00:08:25,415
+screen sections.
+
+113
+00:08:28,965 --> 00:08:32,510
+Last thing. Say your brand colour appears
+in thirty places. And then your friend
+
+114
+00:08:32,510 --> 00:08:36,056
+says, can we make it a bit more blue?
+
+115
+00:08:36,781 --> 00:08:39,669
+Write it once, as a variable. In colon
+root, write dash dash brand, colon, and
+
+116
+00:08:39,669 --> 00:08:42,557
+your colour.
+
+117
+00:08:43,157 --> 00:08:45,683
+Then anywhere you need it, write var,
+brand.
+
+118
+00:08:46,158 --> 00:08:49,055
+Change the variable once, and all thirty
+places update. Your friend is happy.
+
+119
+00:08:49,055 --> 00:08:51,952
+You're happy.
+
+120
+00:08:52,677 --> 00:08:56,459
+Bonus. This is exactly how websites do
+dark mode. Swap a few variables, and the
+
+121
+00:08:56,459 --> 00:09:00,241
+whole page changes its mood.
+
+122
+00:09:00,966 --> 00:09:04,726
+Try it. Put your page's main colour and
+spacing in variables. Then change the
+
+123
+00:09:04,726 --> 00:09:08,486
+colour, and watch the whole page follow.
+
+124
+00:09:11,836 --> 00:09:12,726
+Quick recap.
+
+125
+00:09:13,451 --> 00:09:17,329
+One. Everything is a box. Content,
+padding, border, margin. And box sizing,
+
+126
+00:09:17,329 --> 00:09:21,206
+border box, keeps the maths simple.
+
+127
+00:09:21,931 --> 00:09:25,165
+Two. Classes for almost everything. Class
+beats element, id beats class, and later
+
+128
+00:09:25,165 --> 00:09:28,399
+wins a tie.
+
+129
+00:09:29,124 --> 00:09:32,159
+Three. rem for sizes, var for reuse, and
+position for when a box needs to leave the
+
+130
+00:09:32,159 --> 00:09:35,194
+queue.
+
+131
+00:09:36,544 --> 00:09:39,258
+Your task. Style your page about you. Make
+a card with padding, a border and a
+
+132
+00:09:39,258 --> 00:09:41,973
+margin.
+
+133
+00:09:42,448 --> 00:09:45,345
+Make the nav sticky, and put your colours
+in variables. Then check every box in
+
+134
+00:09:45,345 --> 00:09:48,242
+DevTools.
+
+135
+00:09:49,592 --> 00:09:53,983
+Next episode: flexbox and grid: modern CSS
+layouts.
+
+136
+00:09:54,583 --> 00:09:55,424
+See you soon.
