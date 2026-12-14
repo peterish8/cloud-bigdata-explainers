@@ -1,0 +1,623 @@
+1
+00:00:00,600 --> 00:00:03,516
+Every app you use does two things, again
+and again.
+
+2
+00:00:04,116 --> 00:00:07,650
+It decides. Is this password right? Is the
+battery low?
+
+3
+00:00:08,375 --> 00:00:12,873
+And it repeats. Check for new messages.
+Again. And again. And again.
+
+4
+00:00:13,723 --> 00:00:18,540
+A program that can't decide or repeat is
+just a very slow calculator.
+
+5
+00:00:19,390 --> 00:00:21,629
+Today, your programs learn to do both.
+
+6
+00:00:23,129 --> 00:00:26,851
+Last time, in episode 2, you learned the
+four basic types, how to convert between
+
+7
+00:00:26,851 --> 00:00:30,573
+them, and every Python operator.
+
+8
+00:00:31,173 --> 00:00:34,515
+Today, your program learns to decide and
+to repeat.
+
+9
+00:00:35,615 --> 00:00:39,213
+By the end, you'll write if, elif and
+else, loop with for and while, and know
+
+10
+00:00:39,213 --> 00:00:42,812
+exactly when to use break, continue and
+pass.
+
+11
+00:00:46,362 --> 00:00:50,787
+Here's the simplest decision. If marks is
+at least 50, print pass.
+
+12
+00:00:51,387 --> 00:00:54,632
+Two things to notice. The line ends with a
+colon. And the next line is pushed in by
+
+13
+00:00:54,632 --> 00:00:57,876
+four spaces.
+
+14
+00:00:58,476 --> 00:01:01,808
+That push is called indentation.
+Everything indented under the if runs only
+
+15
+00:01:01,808 --> 00:01:05,140
+when the condition is True.
+
+16
+00:01:05,865 --> 00:01:09,506
+When it's False, Python skips the whole
+block and carries on below.
+
+17
+00:01:10,481 --> 00:01:15,109
+Add else for the other case. If marks is
+at least 50, pass. Else, fail.
+
+18
+00:01:15,584 --> 00:01:19,013
+Exactly one of them runs. Never both.
+Never neither.
+
+19
+00:01:19,988 --> 00:01:23,640
+Need more than two paths? Use elif. It's
+short for else if.
+
+20
+00:01:24,240 --> 00:01:28,657
+Let's build a grade calculator. 90 and up
+is an A. 75 and up is a B. 50 and up is a
+
+21
+00:01:28,657 --> 00:01:33,074
+C. Anything else, fail.
+
+22
+00:01:33,924 --> 00:01:39,202
+Say marks is 72. Python checks from the
+top. Is 72 at least 90? No. At least 75?
+
+23
+00:01:39,202 --> 00:01:44,479
+No. At least 50? Yes. Print C.
+
+24
+00:01:45,079 --> 00:01:49,127
+And then it stops checking. The first True
+wins, and the rest are skipped.
+
+25
+00:01:50,102 --> 00:01:53,704
+That's why the order matters. Put the 50
+check first, and someone with 95 gets a C.
+
+26
+00:01:53,704 --> 00:01:57,306
+They will not be happy.
+
+27
+00:01:58,406 --> 00:02:04,018
+One more Python bonus. You can chain
+comparisons, just like in maths. 50 less
+
+28
+00:02:04,018 --> 00:02:09,629
+than or equal to marks, less than 75,
+works exactly as it reads.
+
+29
+00:02:10,354 --> 00:02:12,915
+Most languages make you split that into
+two checks with and. Python just lets you
+
+30
+00:02:12,915 --> 00:02:15,476
+write it.
+
+31
+00:02:19,026 --> 00:02:22,594
+You can put an if inside another if.
+That's called nesting.
+
+32
+00:02:23,069 --> 00:02:26,430
+Say a ride at a theme park needs you to be
+at least 12 years old, and at least 140
+
+33
+00:02:26,430 --> 00:02:29,792
+centimetres tall.
+
+34
+00:02:30,392 --> 00:02:36,391
+If age is at least 12, then inside that,
+if height is at least 140, you can ride.
+
+35
+00:02:37,241 --> 00:02:40,474
+It works. But every extra level pushes
+your code further to the right. Like a
+
+36
+00:02:40,474 --> 00:02:43,708
+staircase going sideways.
+
+37
+00:02:44,558 --> 00:02:47,505
+Here's the trick. When both must be True,
+join them with and. One if. One line. Same
+
+38
+00:02:47,505 --> 00:02:50,452
+result.
+
+39
+00:02:51,302 --> 00:02:54,099
+That's last episode's strict parent, back
+at work.
+
+40
+00:02:57,649 --> 00:03:02,195
+Now, repeating. A for loop walks through a
+sequence, one item at a time.
+
+41
+00:03:02,670 --> 00:03:06,386
+For fruit in a list of apple, mango, and
+banana: print fruit.
+
+42
+00:03:07,111 --> 00:03:10,842
+First pass, fruit is apple. Second pass,
+mango. Third pass, banana. Then the list
+
+43
+00:03:10,842 --> 00:03:14,573
+runs out, and the loop ends.
+
+44
+00:03:15,548 --> 00:03:18,926
+Want to repeat something a set number of
+times? Use range.
+
+45
+00:03:19,401 --> 00:03:24,562
+for i in range of 5 gives you 0, 1, 2, 3,
+4. Five numbers.
+
+46
+00:03:25,162 --> 00:03:29,304
+It starts at 0, and stops just before 5.
+Programmers count from zero. You'll get
+
+47
+00:03:29,304 --> 00:03:33,446
+used to it. Eventually. Probably.
+
+48
+00:03:34,421 --> 00:03:39,959
+range can also take a start and a stop.
+range of 1 to 6 gives 1 to 5.
+
+49
+00:03:40,559 --> 00:03:44,361
+And a step. range of 0 to 10, with a step
+of 2, gives the even numbers: 0, 2, 4, 6,
+
+50
+00:03:44,361 --> 00:03:48,163
+8.
+
+51
+00:03:49,138 --> 00:03:54,295
+Let's add up 1 to 5. Start a total at 0.
+On each pass, add i to it.
+
+52
+00:03:54,895 --> 00:03:58,589
+Watch the total. 1. 3. 6. 10. 15.
+
+53
+00:03:59,689 --> 00:04:03,318
+And a for loop can walk through a string
+too, one letter at a time. for letter in
+
+54
+00:04:03,318 --> 00:04:06,946
+hello gives h, e, l, l, o.
+
+55
+00:04:07,671 --> 00:04:10,538
+Lists, ranges, strings. If you can walk
+through it one piece at a time, for can
+
+56
+00:04:10,538 --> 00:04:13,405
+loop over it.
+
+57
+00:04:16,955 --> 00:04:19,451
+A while loop doesn't walk through a list.
+It keeps going as long as a condition is
+
+58
+00:04:19,451 --> 00:04:21,946
+True.
+
+59
+00:04:22,546 --> 00:04:27,815
+Start count at 3. While count is more than
+0, print count, then take 1 away.
+
+60
+00:04:28,415 --> 00:04:33,504
+3, 2, 1. Now count is 0, the condition is
+False, and the loop stops.
+
+61
+00:04:34,479 --> 00:04:37,841
+Here's the danger. Forget the line that
+takes 1 away.
+
+62
+00:04:38,316 --> 00:04:43,217
+count stays 3 forever. The condition never
+turns False. The loop never ends.
+
+63
+00:04:43,817 --> 00:04:46,580
+That's an infinite loop. Your laptop fan
+gets loud, and your screen fills up with
+
+64
+00:04:46,580 --> 00:04:49,343
+threes.
+
+65
+00:04:50,068 --> 00:04:53,472
+If it happens, press Control C in the
+terminal. It stops the program. No shame.
+
+66
+00:04:53,472 --> 00:04:56,875
+Everyone has done it.
+
+67
+00:04:57,850 --> 00:05:02,593
+The rule: something inside a while loop
+must move the condition towards False.
+
+68
+00:05:03,568 --> 00:05:06,684
+So which one when? for, when you know what
+you're walking through. while, when you're
+
+69
+00:05:06,684 --> 00:05:09,800
+waiting for something to change.
+
+70
+00:05:13,350 --> 00:05:16,710
+You can put a loop inside a loop. The
+inner loop runs all the way through, for
+
+71
+00:05:16,710 --> 00:05:20,070
+every single pass of the outer loop.
+
+72
+00:05:20,670 --> 00:05:24,590
+Let's print a small times table. For i in
+1 to 3. Inside it, for j in 1 to 3. Print
+
+73
+00:05:24,590 --> 00:05:28,510
+i times j.
+
+74
+00:05:29,360 --> 00:05:34,208
+i is 1. j goes 1, 2, 3. That's the first
+row: 1, 2, 3.
+
+75
+00:05:34,808 --> 00:05:39,322
+Then i becomes 2, and j starts all over
+again. 2, 4, 6.
+
+76
+00:05:39,922 --> 00:05:42,282
+Then i is 3. 3, 6, 9.
+
+77
+00:05:43,007 --> 00:05:46,766
+Three outer passes, times three inner
+passes. Nine prints.
+
+78
+00:05:47,241 --> 00:05:52,081
+It's like a clock. The minute hand goes
+all the way round, for every single hour.
+
+79
+00:05:55,631 --> 00:05:59,276
+Last part. Three small words that change
+how a loop behaves.
+
+80
+00:05:59,751 --> 00:06:01,509
+break leaves the loop, right now.
+
+81
+00:06:01,984 --> 00:06:05,534
+Loop i from 1 to 5. If i is 3, break. You
+get 1, 2. Then you're out. 4 and 5 never
+
+82
+00:06:05,534 --> 00:06:09,085
+happen.
+
+83
+00:06:09,935 --> 00:06:13,526
+continue skips the rest of this pass, and
+jumps to the next one.
+
+84
+00:06:14,001 --> 00:06:20,053
+Same loop, but if i is 3, continue. You
+get 1, 2, 4, 5. Only 3 is skipped.
+
+85
+00:06:20,903 --> 00:06:23,099
+And pass does... nothing. Really.
+
+86
+00:06:23,699 --> 00:06:26,608
+Python won't let a block be empty. So pass
+is a placeholder that says: I'll write
+
+87
+00:06:26,608 --> 00:06:29,518
+this later.
+
+88
+00:06:30,118 --> 00:06:32,974
+Same loop with pass. You get all five.
+pass changed nothing, which is exactly its
+
+89
+00:06:32,974 --> 00:06:35,830
+job.
+
+90
+00:06:36,805 --> 00:06:41,533
+So. break leaves. continue skips one. pass
+just keeps the seat warm.
+
+91
+00:06:42,633 --> 00:06:47,717
+Here's where break really shines. A loop
+that runs forever on purpose. while True.
+
+92
+00:06:48,317 --> 00:06:51,703
+Inside, ask the user for a command. If
+they type quit, break. Otherwise, do the
+
+93
+00:06:51,703 --> 00:06:55,090
+command and ask again.
+
+94
+00:06:55,815 --> 00:06:58,626
+That's how menus, chat bots and games keep
+going until you're done. while True, plus
+
+95
+00:06:58,626 --> 00:07:01,438
+a break.
+
+96
+00:07:04,988 --> 00:07:08,100
+Let's put it all together and build
+something real. An ATM gives you three
+
+97
+00:07:08,100 --> 00:07:11,211
+tries at your PIN.
+
+98
+00:07:11,811 --> 00:07:16,393
+We store the right PIN, and a counter
+called tries that starts at 3.
+
+99
+00:07:16,868 --> 00:07:19,753
+While tries is more than zero, we ask for
+a guess.
+
+100
+00:07:20,228 --> 00:07:24,610
+If the guess matches, we print welcome,
+and break out of the loop. Job done.
+
+101
+00:07:25,210 --> 00:07:29,482
+If it doesn't, tries goes down by one, and
+we say how many are left.
+
+102
+00:07:30,082 --> 00:07:33,247
+After the loop, if tries reached zero, the
+card is blocked. The machine keeps it, and
+
+103
+00:07:33,247 --> 00:07:36,412
+you walk home sad.
+
+104
+00:07:37,137 --> 00:07:41,825
+Let's run it. One wrong guess. Two tries
+left. Then the right one. Welcome.
+
+105
+00:07:42,425 --> 00:07:45,146
+A loop, an if, a break and a counter.
+That's the skeleton of a lot of real
+
+106
+00:07:45,146 --> 00:07:47,867
+programs.
+
+107
+00:07:51,417 --> 00:07:54,386
+Before you try it yourself, here are four
+mistakes everyone makes. Yes, everyone. Me
+
+108
+00:07:54,386 --> 00:07:57,356
+included.
+
+109
+00:07:57,956 --> 00:08:01,952
+One. A single equals sign inside an if.
+One equals means put this in the box. Two
+
+110
+00:08:01,952 --> 00:08:05,949
+equals means, are these the same?
+
+111
+00:08:06,424 --> 00:08:10,937
+Python even guesses what you meant, and
+asks: maybe you meant double equals?
+
+112
+00:08:11,662 --> 00:08:17,019
+Two. Forgetting the colon. Python says:
+expected colon. Short and honest.
+
+113
+00:08:17,744 --> 00:08:21,112
+Three. Forgetting to indent. You get an
+IndentationError. Python cares about those
+
+114
+00:08:21,112 --> 00:08:24,480
+four spaces a lot.
+
+115
+00:08:25,205 --> 00:08:29,830
+Four. range stops one before the end.
+range 1 to 5 gives 1, 2, 3, 4. Not 5. This
+
+116
+00:08:29,830 --> 00:08:34,455
+one will catch you for years.
+
+117
+00:08:35,180 --> 00:08:39,006
+The good news? Every one of these error
+messages tells you the line and the
+
+118
+00:08:39,006 --> 00:08:42,832
+problem. Read the red text. It's trying to
+help.
+
+119
+00:08:44,982 --> 00:08:48,034
+Your turn. Pause the video, and write
+these yourself.
+
+120
+00:08:48,509 --> 00:08:52,495
+Print every number from 1 to 20 that 3
+divides evenly.
+
+121
+00:08:52,970 --> 00:08:56,811
+A while loop that counts down from 10 to
+1, then prints liftoff.
+
+122
+00:08:57,286 --> 00:09:02,760
+Bonus: ask for a number with input, and
+say if it's positive, negative, or zero.
+
+123
+00:09:04,860 --> 00:09:09,280
+Hint for the first one: range, plus the
+percent trick from last episode.
+
+124
+00:09:12,830 --> 00:09:13,720
+Quick recap.
+
+125
+00:09:14,195 --> 00:09:18,578
+One. if, elif and else pick exactly one
+path, and the first True wins.
+
+126
+00:09:19,053 --> 00:09:23,171
+Two. A colon and four spaces mark the
+block that belongs to it.
+
+127
+00:09:23,646 --> 00:09:28,268
+Three. for walks through a sequence. while
+runs as long as a condition is True.
+
+128
+00:09:28,743 --> 00:09:33,454
+Four. break leaves the loop, continue
+skips one pass, and pass does nothing.
+
+129
+00:09:34,804 --> 00:09:38,595
+Your task: write a number guessing game.
+Pick a secret number, and use a while loop
+
+130
+00:09:38,595 --> 00:09:42,387
+to keep asking until the user gets it.
+
+131
+00:09:42,862 --> 00:09:45,884
+After each wrong guess, tell them too
+high, or too low.
+
+132
+00:09:47,234 --> 00:09:51,963
+Next episode: functions. def, return,
+star-args and lambda.
+
+133
+00:09:52,563 --> 00:09:53,404
+See you soon.

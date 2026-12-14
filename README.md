@@ -18,7 +18,8 @@ Introduction to Computer Programming, from installing Python to object-oriented 
 |---|---|---|---|---|
 | 1 | Python setup: your first program, VS Code and Jupyter | 11:07 | [Watch](sem1/Python/ep01-setup-first-program-vscode-jupyter.mp4) | [srt](sem1/Python/subtitles/ep01-setup-first-program-vscode-jupyter.srt) |
 | 2 | Variables, data types and every Python operator | 10:45 | [Watch](sem1/Python/ep02-variables-types-operators.mp4) | [srt](sem1/Python/subtitles/ep02-variables-types-operators.srt) |
-| 3 | if, elif, else and loops: making Python decide and repeat | | coming soon | |
+| 3 | if, elif, else and loops: making Python decide and repeat | 9:56 | [Watch](sem1/Python/ep03-decisions-loops.mp4) | [srt](sem1/Python/subtitles/ep03-decisions-loops.srt) |
+| 4 | Functions: def, return, *args, **kwargs and lambda | | coming soon | |
 
 ## Frontend from Zero
 
