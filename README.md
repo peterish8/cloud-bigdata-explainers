@@ -8,7 +8,7 @@ Short video lessons for the semester 1 Cloud and Big Data course, drawn on a cha
 
 1. Open an episode from the tables below.
 2. Press **View raw** or the download button. GitHub often won't play big videos in the page.
-3. For subtitles, keep the `.srt` next to the `.mp4` with the same name and open the video in VLC or any player that loads subtitles.
+3. Subtitles live in each folder's `subtitles/` subfolder. Download the `.srt`, put it next to the video and open it in VLC or any player that loads subtitles.
 
 ## Python from Zero
 
@@ -16,7 +16,7 @@ Introduction to Computer Programming, from installing Python to object-oriented 
 
 | # | Episode | Length | Video | Subtitles |
 |---|---|---|---|---|
-| 1 | Python setup: your first program, VS Code and Jupyter | 11:07 | [Watch](sem1/Python/ep01-setup-first-program-vscode-jupyter.mp4) | [srt](sem1/Python/ep01-setup-first-program-vscode-jupyter.srt) |
+| 1 | Python setup: your first program, VS Code and Jupyter | 11:07 | [Watch](sem1/Python/ep01-setup-first-program-vscode-jupyter.mp4) | [srt](sem1/Python/subtitles/ep01-setup-first-program-vscode-jupyter.srt) |
 | 2 | Variables, data types and every Python operator | | coming soon | |
 
 ## Frontend from Zero
@@ -25,7 +25,7 @@ HTML, CSS and JavaScript, from how the web works to talking to real APIs.
 
 | # | Episode | Length | Video | Subtitles |
 |---|---|---|---|---|
-| 1 | How the web works, and setting up VS Code like a pro | 9:17 | [Watch](sem1/Frontend/ep01-how-the-web-works.mp4) | [srt](sem1/Frontend/ep01-how-the-web-works.srt) |
+| 1 | How the web works, and setting up VS Code like a pro | 9:17 | [Watch](sem1/Frontend/ep01-how-the-web-works.mp4) | [srt](sem1/Frontend/subtitles/ep01-how-the-web-works.srt) |
 | 2 | HTML5 essentials: semantic tags, forms, tables, media and accessibility | | coming soon | |
 
 ## GSoC 2027
@@ -34,7 +34,7 @@ A beginner's guide to Google Summer of Code 2027: what it is, how to pick an org
 
 | # | Title | Length | Video | Subtitles |
 |---|---|---|---|---|
-| 1 | GSoC 2027 for beginners: open source, orgs, your first PR, and a real look inside Zulip | 18:25 | [Watch](gsoc-2027/gsoc-2027-for-beginners.mp4) | [srt](gsoc-2027/gsoc-2027-for-beginners.srt) |
+| 1 | GSoC 2027 for beginners: open source, orgs, your first PR, and a real look inside Zulip | 18:25 | [Watch](gsoc-2027/gsoc-2027-for-beginners.mp4) | [srt](gsoc-2027/subtitles/gsoc-2027-for-beginners.srt) |
 
 ### Starter kit
 
@@ -53,9 +53,12 @@ Read these in order. Every date and rule links to the official GSoC site, so che
 assets/          banner and other images for this page
 sem1/
 ├── Python/      Python from Zero
+│   └── subtitles/
 └── Frontend/    Frontend from Zero
+    └── subtitles/
 gsoc-2027/       GSoC 2027 guide
+├── subtitles/
 └── starter-kit/ checklist, links, proposal template and more
 ```
 
-Each episode is a 1080p `.mp4` with a matching `.srt` of the same name. New episodes land here as soon as they're rendered.
+Each episode is a 1080p `.mp4`, with its `.srt` of the same name in the `subtitles/` folder beside it. New episodes land here as soon as they're rendered.
