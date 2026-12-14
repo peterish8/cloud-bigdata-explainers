@@ -1,38 +1,49 @@
-# Cloud and Big Data explainers
+<p align="center">
+  <img src="assets/hero-banner.svg" width="100%" alt="Cloud and Big Data, explained on a chalkboard">
+</p>
 
-Short explainer videos for the semester 1 Cloud and Big Data course. One concept per episode, in plain language, with a chalkboard look and an AI voiceover. Every video comes with an English `.srt` subtitle file.
+Short video lessons for the semester 1 Cloud and Big Data course, drawn on a chalkboard and voiced in plain English. Each video takes one topic and explains it from zero, with no fluff and a few jokes along the way. Every video comes with an English `.srt` subtitle file.
+
+## How to watch
+
+1. Open an episode from the tables below.
+2. Press **View raw** or the download button. GitHub often won't play big videos in the page.
+3. For subtitles, keep the `.srt` next to the `.mp4` with the same name and open the video in VLC or any player that loads subtitles.
+
+## Python from Zero
+
+Introduction to Computer Programming, from installing Python to object-oriented code.
+
+| # | Episode | Length | Video | Subtitles |
+|---|---|---|---|---|
+| 1 | Python setup: your first program, VS Code and Jupyter | 11:07 | [Watch](sem1/Python/ep01-setup-first-program-vscode-jupyter.mp4) | [srt](sem1/Python/ep01-setup-first-program-vscode-jupyter.srt) |
+| 2 | Variables, data types and every Python operator | | coming soon | |
+
+## Frontend from Zero
+
+HTML, CSS and JavaScript, from how the web works to talking to real APIs.
+
+| # | Episode | Length | Video | Subtitles |
+|---|---|---|---|---|
+| 1 | How the web works, and setting up VS Code like a pro | 9:17 | [Watch](sem1/Frontend/ep01-how-the-web-works.mp4) | [srt](sem1/Frontend/ep01-how-the-web-works.srt) |
+| 2 | HTML5 essentials: semantic tags, forms, tables, media and accessibility | | coming soon | |
+
+## GSoC 2027
+
+A beginner's guide to Google Summer of Code 2027: what it is, how to pick an organisation, and how to land your first contribution.
+
+| # | Title | Length | Video | Subtitles |
+|---|---|---|---|---|
+| 1 | GSoC 2027 for beginners | | coming soon | |
 
 ## Folder layout
 
 ```
+assets/          banner and other images for this page
 sem1/
-├── Python/     Python from Zero (Introduction to Computer Programming)
-└── Frontend/   Frontend from Zero (HTML, CSS and JavaScript)
+├── Python/      Python from Zero
+└── Frontend/    Frontend from Zero
+gsoc-2027/       GSoC 2027 guide (coming)
 ```
 
-Each episode is an `.mp4` (1080p) with a matching `.srt` of the same name.
-
-## Episodes
-
-### Python from Zero
-
-| # | Episode | Length | Video | Subtitles |
-|---|---|---|---|---|
-| 1 | Python setup: your first program, VS Code and Jupyter | 11:07 | [mp4](sem1/Python/ep01-setup-first-program-vscode-jupyter.mp4) | [srt](sem1/Python/ep01-setup-first-program-vscode-jupyter.srt) |
-
-### Frontend from Zero
-
-| # | Episode | Length | Video | Subtitles |
-|---|---|---|---|---|
-| 1 | How the web works, and setting up VS Code like a pro | 9:17 | [mp4](sem1/Frontend/ep01-how-the-web-works.mp4) | [srt](sem1/Frontend/ep01-how-the-web-works.srt) |
-
-GitHub may not play a large video in the browser. Open the file and press **View raw** or the download button to watch it.
-
-## Coming next
-
-More episodes follow in both series. Next up:
-
-- Python 2: Variables, data types and every Python operator
-- Frontend 2: HTML5 essentials: semantic tags, forms, tables, media and accessibility
-
-To use subtitles, keep the `.srt` next to the `.mp4` with the same name and open the video in VLC or any player that loads subtitles.
+Each episode is a 1080p `.mp4` with a matching `.srt` of the same name. New episodes land here as soon as they're rendered.
