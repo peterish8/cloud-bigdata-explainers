@@ -35,7 +35,8 @@ HTML, CSS and JavaScript, from how the web works to talking to real APIs.
 | 4 | Flexbox and Grid: modern CSS layouts | 9:57 | [Watch](sem1/Frontend/ep04-flexbox-grid.mp4) | [srt](sem1/Frontend/subtitles/ep04-flexbox-grid.srt) |
 | 5 | Responsive design and CSS animations | 10:00 | [Watch](sem1/Frontend/ep05-responsive-animations.mp4) | [srt](sem1/Frontend/subtitles/ep05-responsive-animations.srt) |
 | 6 | Bootstrap 5 in 10 minutes: grid, utilities and components | 9:57 | [Watch](sem1/Frontend/ep06-bootstrap.mp4) | [srt](sem1/Frontend/subtitles/ep06-bootstrap.srt) |
-| 7 | JavaScript basics: variables, types, coercion and loops | | coming soon | |
+| 7 | JavaScript basics: variables, types, coercion and loops | 9:52 | [Watch](sem1/Frontend/ep07-js-basics.mp4) | [srt](sem1/Frontend/subtitles/ep07-js-basics.srt) |
+| 8 | JavaScript functions, scope and closures | | coming soon | |
 
 ## GSoC 2027
 
