@@ -1,0 +1,590 @@
+1
+00:00:00,600 --> 00:00:04,488
+Picture this. You need a website by
+Friday. It needs a menu, some cards, a few
+
+2
+00:00:04,488 --> 00:00:08,375
+buttons, and it has to work on phones. And
+right now, you have a blank file and a cup
+
+3
+00:00:08,375 --> 00:00:12,263
+of coffee.
+
+4
+00:00:12,988 --> 00:00:17,620
+Writing all of that CSS from zero takes a
+while. Or, you could borrow a whole box of
+
+5
+00:00:17,620 --> 00:00:22,251
+pieces that someone already built, and
+already tested.
+
+6
+00:00:22,976 --> 00:00:27,079
+That box is called Bootstrap. Today, its
+grid, its utility classes and its
+
+7
+00:00:27,079 --> 00:00:31,182
+ready-made components. In about ten
+minutes.
+
+8
+00:00:32,932 --> 00:00:37,250
+Last time, in episode 5, you made the page
+responsive with media queries, and added
+
+9
+00:00:37,250 --> 00:00:41,567
+transitions and keyframe animations.
+
+10
+00:00:42,167 --> 00:00:44,854
+Today, a shortcut for everything we just
+learned.
+
+11
+00:00:45,954 --> 00:00:49,877
+By the end, you'll add Bootstrap to a page
+with two lines, lay out a grid that works
+
+12
+00:00:49,877 --> 00:00:53,801
+on every screen, and drop in buttons,
+cards and a navbar, without writing your
+
+13
+00:00:53,801 --> 00:00:57,724
+own CSS.
+
+14
+00:01:01,274 --> 00:01:05,640
+Bootstrap is a CSS framework. That's a
+fancy name for a big CSS file that someone
+
+15
+00:01:05,640 --> 00:01:10,005
+else wrote, full of classes you can use.
+
+16
+00:01:10,605 --> 00:01:14,418
+Think of it like Lego. You don't carve
+every brick yourself. You get a box of
+
+17
+00:01:14,418 --> 00:01:18,231
+bricks that already fit together, and you
+just build.
+
+18
+00:01:18,956 --> 00:01:23,322
+It's free, it's been around for more than
+ten years, and millions of websites use
+
+19
+00:01:23,322 --> 00:01:27,688
+it. So whenever you get stuck, someone has
+already asked your exact question online.
+
+20
+00:01:27,688 --> 00:01:32,053
+It was first built by two engineers to
+keep their own team's pages looking the
+
+21
+00:01:32,053 --> 00:01:36,419
+same, and then they gave it away to
+everyone.
+
+22
+00:01:37,144 --> 00:01:42,225
+Adding it is the easiest setup you'll ever
+do. Nothing to install. You paste one link
+
+23
+00:01:42,225 --> 00:01:47,305
+tag inside the head. That's all the CSS.
+The file comes from a C D N, which is just
+
+24
+00:01:47,305 --> 00:01:52,386
+a fast server that hands out popular
+files.
+
+25
+00:01:52,986 --> 00:01:57,426
+And one script tag, right before the body
+closes. That's the JavaScript, for things
+
+26
+00:01:57,426 --> 00:02:01,866
+that open and close, like menus and
+pop-ups. Without it, the menu button on a
+
+27
+00:02:01,866 --> 00:02:06,306
+phone just sits there, doing nothing.
+
+28
+00:02:07,031 --> 00:02:10,589
+Copy both from the getting started page on
+the official Bootstrap site. Then refresh
+
+29
+00:02:10,589 --> 00:02:14,146
+your page. If the font and the spacing
+change a little, that's Bootstrap saying
+
+30
+00:02:14,146 --> 00:02:17,704
+hello.
+
+31
+00:02:18,429 --> 00:02:22,187
+One warning. Online, you'll find lots of
+old tutorials for Bootstrap three and
+
+32
+00:02:22,187 --> 00:02:25,944
+four. A lot of class names changed since
+then. So check that you're reading about
+
+33
+00:02:25,944 --> 00:02:29,702
+Bootstrap five.
+
+34
+00:02:32,752 --> 00:02:35,842
+The heart of Bootstrap is the grid. And it
+needs just three class names. container,
+
+35
+00:02:35,842 --> 00:02:38,931
+row and col.
+
+36
+00:02:39,531 --> 00:02:44,759
+container is the outer box. It centres
+your content, and stops it from stretching
+
+37
+00:02:44,759 --> 00:02:49,987
+too wide on a big screen. On a phone, it's
+almost full width. On a big monitor, it
+
+38
+00:02:49,987 --> 00:02:55,215
+leaves space on the sides, so your lines
+of text don't get silly long.
+
+39
+00:02:55,815 --> 00:03:00,602
+Inside it goes a row. A row is one line of
+columns, side by side.
+
+40
+00:03:01,077 --> 00:03:04,819
+And inside the row, the columns. Give
+three divs the class col, and you get
+
+41
+00:03:04,819 --> 00:03:08,561
+three equal columns. Add a fourth, and
+they all squeeze to make room. Zero CSS
+
+42
+00:03:08,561 --> 00:03:12,303
+written.
+
+43
+00:03:13,028 --> 00:03:16,920
+Now the trick. Every row is secretly cut
+into twelve slices.
+
+44
+00:03:17,520 --> 00:03:22,238
+Why twelve? Because twelve splits nicely.
+In half, in thirds, and in quarters. Ten
+
+45
+00:03:22,238 --> 00:03:26,955
+would only give you halves and fifths, and
+nobody wants fifths.
+
+46
+00:03:27,680 --> 00:03:32,118
+You choose how many slices each column
+takes. col six takes six, so that's half
+
+47
+00:03:32,118 --> 00:03:36,555
+the row. col four is a third. col three is
+a quarter.
+
+48
+00:03:37,280 --> 00:03:42,470
+Just keep each row adding up to twelve. If
+it goes over, the column that doesn't fit
+
+49
+00:03:42,470 --> 00:03:47,660
+drops down to the next line. Like the last
+person who can't fit in the lift.
+
+50
+00:03:48,385 --> 00:03:54,135
+Now the responsive part. Put a size in the
+middle. col, m d, six. That means, from
+
+51
+00:03:54,135 --> 00:03:59,886
+medium screens and up, take six slices. On
+anything smaller, take the full width.
+
+52
+00:04:00,611 --> 00:04:05,976
+The sizes are s m, m d, l g and x l.
+Small, medium, large and extra large.
+
+53
+00:04:05,976 --> 00:04:11,342
+Medium starts at seven sixty eight pixels,
+the same number from the last episode.
+
+54
+00:04:11,342 --> 00:04:16,707
+Bootstrap writes the media query for you.
+
+55
+00:04:17,432 --> 00:04:23,370
+And you can stack them. col twelve, col m
+d six, col l g four. Full width on a
+
+56
+00:04:23,370 --> 00:04:29,309
+phone, two in a row on a tablet, three on
+a laptop. All from one line of classes.
+
+57
+00:04:30,034 --> 00:04:32,580
+Quick check. You want four cards in a row
+on a laptop. Which class goes on each
+
+58
+00:04:32,580 --> 00:04:35,126
+card?
+
+59
+00:04:37,726 --> 00:04:42,678
+col, l g, three. Twelve slices, shared by
+four cards, is three each. If you said col
+
+60
+00:04:42,678 --> 00:04:47,629
+four, that's only three cards. Close, but
+one short.
+
+61
+00:04:48,479 --> 00:04:53,706
+Try it. Add Bootstrap to an empty page.
+Make a container, a row, and three columns
+
+62
+00:04:53,706 --> 00:04:58,933
+with col m d four. Then shrink the window,
+and watch them stack.
+
+63
+00:05:02,483 --> 00:05:06,970
+Next, utility classes. These are tiny
+classes that each do one job. Instead of
+
+64
+00:05:06,970 --> 00:05:11,458
+writing CSS, you add a word to your HTML.
+It feels strange at first. Then it feels
+
+65
+00:05:11,458 --> 00:05:15,945
+very fast.
+
+66
+00:05:16,545 --> 00:05:22,544
+m is margin, and p is padding. Then a
+number from zero to five. Zero means none,
+
+67
+00:05:22,544 --> 00:05:28,542
+five means a lot. m three is a medium
+margin. p two is a little padding.
+
+68
+00:05:29,267 --> 00:05:36,028
+Add a letter for the side. m t is margin
+top, m b is margin bottom. And m x auto
+
+69
+00:05:36,028 --> 00:05:42,789
+pushes a block into the centre. And yes, p
+t and p b work the same way, for padding.
+
+70
+00:05:43,514 --> 00:05:47,459
+text center centres the text. f w bold
+makes it bold.
+
+71
+00:05:47,934 --> 00:05:53,016
+Colours have names too. bg primary is a
+blue background. text danger is red text.
+
+72
+00:05:53,016 --> 00:05:58,097
+bg success is green. And the same colour
+names work on buttons and alerts too, so
+
+73
+00:05:58,097 --> 00:06:03,179
+once you know primary, you know it
+everywhere.
+
+74
+00:06:03,779 --> 00:06:08,693
+And d flex turns on flexbox, from episode
+four. Add justify content between, and the
+
+75
+00:06:08,693 --> 00:06:13,607
+items spread out, with no CSS file at all.
+
+76
+00:06:14,332 --> 00:06:19,812
+In real projects, you'll see things like
+this. d flex, justify content between,
+
+77
+00:06:19,812 --> 00:06:25,293
+align items center, p three, m b four. It
+looks like someone fell asleep on the
+
+78
+00:06:25,293 --> 00:06:30,773
+keyboard. But read it slowly, and every
+word says exactly what it does.
+
+79
+00:06:31,623 --> 00:06:36,416
+Try it. Take a plain div, and give it p
+four, m three, bg primary, text white and
+
+80
+00:06:36,416 --> 00:06:41,209
+text center. Watch it turn into a neat
+blue box.
+
+81
+00:06:44,759 --> 00:06:47,672
+Now the best part. Components. Whole
+ready-made pieces, built out of those same
+
+82
+00:06:47,672 --> 00:06:50,585
+classes.
+
+83
+00:06:51,185 --> 00:06:55,792
+A button. class btn and btn primary.
+Instantly a proper blue button, with the
+
+84
+00:06:55,792 --> 00:07:00,398
+hover effect already done. btn success is
+green. btn outline primary is just the
+
+85
+00:07:00,398 --> 00:07:05,005
+outline.
+
+86
+00:07:05,730 --> 00:07:09,605
+A card. A div with class card, then card
+body, card title and card text inside it.
+
+87
+00:07:09,605 --> 00:07:13,480
+Add an image on top if you like. That's
+every product grid you've ever scrolled
+
+88
+00:07:13,480 --> 00:07:17,355
+through.
+
+89
+00:07:18,080 --> 00:07:21,852
+A navbar. A logo, a few links, and on a
+phone, it folds into that three line
+
+90
+00:07:21,852 --> 00:07:25,624
+button, the hamburger. Tap it, and the
+menu drops down. That's what the script
+
+91
+00:07:25,624 --> 00:07:29,396
+tag was for.
+
+92
+00:07:30,121 --> 00:07:34,037
+And a modal. That's a box that pops up
+over the page, like, are you sure you want
+
+93
+00:07:34,037 --> 00:07:37,953
+to delete this? Built in as well. It even
+dims the page behind it, and closes when
+
+94
+00:07:37,953 --> 00:07:41,869
+you press escape.
+
+95
+00:07:42,594 --> 00:07:47,286
+Here's the honest secret. Nobody types
+these from memory. You open the Bootstrap
+
+96
+00:07:47,286 --> 00:07:51,977
+docs, find the component, copy the
+example, and change the words. That's not
+
+97
+00:07:51,977 --> 00:07:56,668
+cheating. That's literally the job. And
+the docs are really good. Every component
+
+98
+00:07:56,668 --> 00:08:01,360
+has a live example, with the code right
+under it.
+
+99
+00:08:02,210 --> 00:08:06,011
+Try it. Copy a navbar from the docs to the
+top of your page. Then put three cards
+
+100
+00:08:06,011 --> 00:08:09,812
+inside your grid, each with a button.
+
+101
+00:08:13,362 --> 00:08:15,194
+So, should you always use Bootstrap?
+
+102
+00:08:15,669 --> 00:08:19,749
+It's great for prototypes, admin
+dashboards, college projects, and anything
+
+103
+00:08:19,749 --> 00:08:23,828
+that has to work by Friday. It's also
+great when there's no designer around
+
+104
+00:08:23,828 --> 00:08:27,908
+telling you what things should look like.
+
+105
+00:08:28,633 --> 00:08:32,328
+The downside. Every Bootstrap site looks a
+bit the same. People can spot that default
+
+106
+00:08:32,328 --> 00:08:36,024
+blue button from across the room.
+
+107
+00:08:36,749 --> 00:08:40,966
+But you can change it. Link your own CSS
+file after Bootstrap's, and your rules
+
+108
+00:08:40,966 --> 00:08:45,183
+win. Change the colours, the fonts, the
+corners. You keep Bootstrap's grid and
+
+109
+00:08:45,183 --> 00:08:49,400
+spacing, just with your own look.
+
+110
+00:08:50,125 --> 00:08:55,323
+And because you learned real CSS first,
+you actually understand what every class
+
+111
+00:08:55,323 --> 00:09:00,522
+does. So when something looks wrong, you
+can open dev tools and find the exact rule
+
+112
+00:09:00,522 --> 00:09:05,720
+that's doing it. Bootstrap is just a
+shortcut. You already know the long way.
+
+113
+00:09:09,070 --> 00:09:09,960
+Quick recap.
+
+114
+00:09:10,685 --> 00:09:13,564
+One. Add Bootstrap with one link tag in
+the head, and one script tag at the end of
+
+115
+00:09:13,564 --> 00:09:16,442
+the body.
+
+116
+00:09:17,167 --> 00:09:20,872
+Two. container, row, col. Every row has
+twelve slices, and col m d six means half,
+
+117
+00:09:20,872 --> 00:09:24,576
+from tablets up.
+
+118
+00:09:25,301 --> 00:09:29,541
+Three. Utility classes like m three and
+text center do one job each. Components
+
+119
+00:09:29,541 --> 00:09:33,780
+give you buttons, cards and a navbar.
+
+120
+00:09:35,130 --> 00:09:39,956
+Your task. Rebuild your about me page with
+Bootstrap, with a navbar at the top.
+
+121
+00:09:40,431 --> 00:09:43,177
+Then show your projects as cards in a
+grid. Three across on a laptop, one on a
+
+122
+00:09:43,177 --> 00:09:45,923
+phone.
+
+123
+00:09:47,273 --> 00:09:52,548
+Next episode: JavaScript basics:
+variables, types, coercion and loops.
+
+124
+00:09:53,148 --> 00:09:53,989
+See you soon.
