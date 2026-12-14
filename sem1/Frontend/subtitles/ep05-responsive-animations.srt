@@ -1,0 +1,619 @@
+1
+00:00:00,600 --> 00:00:05,302
+Open a random small shop's website on your
+phone. Good chance you end up pinching,
+
+2
+00:00:05,302 --> 00:00:10,005
+zooming and scrolling sideways, like
+you're reading a treasure map.
+
+3
+00:00:10,730 --> 00:00:15,193
+More than half of all visits to websites
+now come from phones. If your page only
+
+4
+00:00:15,193 --> 00:00:19,656
+looks right on a laptop, most people see a
+broken page.
+
+5
+00:00:20,381 --> 00:00:25,624
+Today you make your page fit every screen.
+And then, the fun part, you make it move.
+
+6
+00:00:27,374 --> 00:00:31,919
+Last time, in episode 4, you laid out
+pages with flexbox and grid.
+
+7
+00:00:32,519 --> 00:00:35,874
+Today, the page fits every screen, and
+starts to move.
+
+8
+00:00:36,974 --> 00:00:41,600
+By the end, you'll build a page that works
+on a phone, a tablet and a laptop, add
+
+9
+00:00:41,600 --> 00:00:46,227
+smooth hover effects, and make a little
+loading spinner from scratch.
+
+10
+00:00:49,777 --> 00:00:53,634
+Responsive design means one page that fits
+any screen. And the smartest way to build
+
+11
+00:00:53,634 --> 00:00:57,491
+it has a name. Mobile first.
+
+12
+00:00:58,216 --> 00:01:02,707
+You design for the smallest screen first.
+One column, big buttons, nothing fancy.
+
+13
+00:01:02,707 --> 00:01:07,199
+Then, as the screen gets bigger, you add
+things.
+
+14
+00:01:07,924 --> 00:01:12,768
+It's like packing for a trip. Start with a
+tiny bag, and you only take what matters.
+
+15
+00:01:12,768 --> 00:01:17,611
+Get a bigger bag, and you add the extras.
+Going the other way is like stuffing a
+
+16
+00:01:17,611 --> 00:01:22,455
+whole wardrobe into a backpack. Something
+always ends up on the floor.
+
+17
+00:01:23,180 --> 00:01:26,981
+But first, one line that everybody
+forgets. The viewport meta tag. It goes
+
+18
+00:01:26,981 --> 00:01:30,782
+inside the head of your HTML.
+
+19
+00:01:31,382 --> 00:01:34,967
+Without it, a phone pretends to be a
+laptop. It draws your page about nine
+
+20
+00:01:34,967 --> 00:01:38,552
+hundred eighty pixels wide, then shrinks
+the whole thing down. Tiny text,
+
+21
+00:01:38,552 --> 00:01:42,137
+everywhere.
+
+22
+00:01:42,862 --> 00:01:46,588
+With it, the phone uses its real width.
+Copy this line into every page you ever
+
+23
+00:01:46,588 --> 00:01:50,315
+make. Seriously, every one.
+
+24
+00:01:51,165 --> 00:01:55,900
+Now the main tool. Media queries. A media
+query is an if statement for CSS. If the
+
+25
+00:01:55,900 --> 00:02:00,634
+screen is at least this wide, use these
+rules.
+
+26
+00:02:01,359 --> 00:02:05,642
+You write at media, min width, seven sixty
+eight pixels. Everything inside only kicks
+
+27
+00:02:05,642 --> 00:02:09,926
+in when the screen is that wide or wider.
+
+28
+00:02:10,651 --> 00:02:14,770
+So your cards start as one column on a
+phone. Above seven sixty eight pixels, two
+
+29
+00:02:14,770 --> 00:02:18,890
+columns. Above ten twenty four, three.
+
+30
+00:02:19,615 --> 00:02:23,972
+Those numbers are called breakpoints.
+Common ones are around five seventy six
+
+31
+00:02:23,972 --> 00:02:28,329
+for big phones, seven sixty eight for
+tablets, ten twenty four for laptops, and
+
+32
+00:02:28,329 --> 00:02:32,686
+twelve hundred for big screens. They're
+not laws though. Put a breakpoint wherever
+
+33
+00:02:32,686 --> 00:02:37,043
+your design starts to look ugly.
+
+34
+00:02:37,893 --> 00:02:42,132
+And because it's mobile first, you always
+use min width, going up. Small screens get
+
+35
+00:02:42,132 --> 00:02:46,372
+the base rules. Bigger screens just get
+additions.
+
+36
+00:02:47,097 --> 00:02:51,303
+A small tip. Pair your media queries with
+flexible units, like percent, rem and fr,
+
+37
+00:02:51,303 --> 00:02:55,510
+from the last episodes. Then you need
+fewer breakpoints, because the page
+
+38
+00:02:55,510 --> 00:02:59,716
+already stretches on its own.
+
+39
+00:03:00,441 --> 00:03:04,116
+One more classic problem. Images. A photo
+that's two thousand pixels wide will burst
+
+40
+00:03:04,116 --> 00:03:07,790
+right out of a phone screen.
+
+41
+00:03:08,390 --> 00:03:12,889
+The fix is one rule. img, max width one
+hundred percent, height auto. Now the
+
+42
+00:03:12,889 --> 00:03:17,389
+image shrinks to fit its box, but never
+grows past its real size. And height auto
+
+43
+00:03:17,389 --> 00:03:21,888
+stops it from getting squished.
+
+44
+00:03:22,738 --> 00:03:26,211
+To test all this, you don't need ten
+phones. In DevTools, click the little
+
+45
+00:03:26,211 --> 00:03:29,683
+phone and tablet button. Then drag the
+edge of the page, and watch your
+
+46
+00:03:29,683 --> 00:03:33,156
+breakpoints kick in.
+
+47
+00:03:33,881 --> 00:03:38,263
+Quick check. Your page has a media query
+with min width ten twenty four pixels.
+
+48
+00:03:38,263 --> 00:03:42,645
+Someone opens it on a phone. Do those
+rules apply?
+
+49
+00:03:45,245 --> 00:03:49,480
+No. The phone is narrower than ten twenty
+four pixels, so it only gets the base
+
+50
+00:03:49,480 --> 00:03:53,714
+styles. That's the whole idea of mobile
+first.
+
+51
+00:03:54,564 --> 00:03:58,491
+Try it. Add the viewport tag to your page.
+Make your cards one column, then add a
+
+52
+00:03:58,491 --> 00:04:02,418
+media query at seven sixty eight pixels
+for two columns. Drag the window and watch
+
+53
+00:04:02,418 --> 00:04:06,345
+it switch.
+
+54
+00:04:09,895 --> 00:04:13,144
+Your page fits every screen now. But it's
+a bit, still. Like a photo of a website.
+
+55
+00:04:13,144 --> 00:04:16,394
+Let's add some life.
+
+56
+00:04:17,119 --> 00:04:20,282
+When you hover over a button, its colour
+changes. Instantly. Snap. It works, but it
+
+57
+00:04:20,282 --> 00:04:23,445
+feels cheap.
+
+58
+00:04:24,045 --> 00:04:29,000
+transition fixes that. transition,
+background, zero point three seconds. Now
+
+59
+00:04:29,000 --> 00:04:33,954
+the colour fades over three tenths of a
+second, instead of snapping.
+
+60
+00:04:34,679 --> 00:04:39,068
+A transition has three parts. Which
+property to animate. How long it takes.
+
+61
+00:04:39,068 --> 00:04:43,457
+And the easing, which is how it speeds up
+and slows down.
+
+62
+00:04:44,182 --> 00:04:49,510
+linear moves at one flat speed, like a
+robot. ease starts slowly, speeds up, then
+
+63
+00:04:49,510 --> 00:04:54,837
+slows down to stop. Like a real car.
+That's why it feels natural.
+
+64
+00:04:55,562 --> 00:04:59,278
+How long should a transition take? For
+most hover effects, somewhere between a
+
+65
+00:04:59,278 --> 00:05:02,993
+tenth and a third of a second. Make it
+longer than half a second, and your button
+
+66
+00:05:02,993 --> 00:05:06,709
+feels like it's thinking about it.
+
+67
+00:05:07,434 --> 00:05:10,732
+Now let's move things. transform moves,
+grows and spins an element, without
+
+68
+00:05:10,732 --> 00:05:14,031
+pushing anything around it.
+
+69
+00:05:14,631 --> 00:05:19,357
+translate moves it. translate Y, minus
+eight pixels, lifts it up a little.
+
+70
+00:05:19,957 --> 00:05:24,914
+scale makes it bigger or smaller. scale
+one point one is ten percent bigger.
+
+71
+00:05:25,514 --> 00:05:28,839
+And rotate spins it. rotate forty five
+degrees.
+
+72
+00:05:29,564 --> 00:05:33,667
+Put transform and transition together, and
+you get the classic hover card. On hover,
+
+73
+00:05:33,667 --> 00:05:37,771
+it lifts up eight pixels, and the shadow
+grows. Half the websites you use do this.
+
+74
+00:05:37,771 --> 00:05:41,874
+Now you can too.
+
+75
+00:05:42,724 --> 00:05:48,157
+Try it. Give a button transition,
+transform, zero point two seconds. On
+
+76
+00:05:48,157 --> 00:05:53,590
+hover, scale it to one point one. Then
+hover it a hundred times. You will anyway.
+
+77
+00:05:57,140 --> 00:06:00,592
+A transition needs a trigger, like a
+hover. But what about a loading spinner,
+
+78
+00:06:00,592 --> 00:06:04,043
+that moves all by itself, forever?
+
+79
+00:06:04,643 --> 00:06:07,901
+For that, you use keyframes. You give the
+animation a name, and describe what
+
+80
+00:06:07,901 --> 00:06:11,159
+happens from start to finish.
+
+81
+00:06:11,759 --> 00:06:15,509
+at keyframes spin. From, rotate zero
+degrees. To, rotate three hundred sixty
+
+82
+00:06:15,509 --> 00:06:19,259
+degrees. One full turn.
+
+83
+00:06:19,984 --> 00:06:23,772
+Then you attach it to an element.
+animation, spin, one second, linear,
+
+84
+00:06:23,772 --> 00:06:27,560
+infinite. The name, how long, the easing,
+and how many times. Infinite means it
+
+85
+00:06:27,560 --> 00:06:31,348
+never stops.
+
+86
+00:06:32,073 --> 00:06:36,411
+Put that on a circle with one coloured
+edge, and that's a loading spinner. The
+
+87
+00:06:36,411 --> 00:06:40,749
+same one you've stared at a thousand
+times, waiting for a video.
+
+88
+00:06:41,599 --> 00:06:45,888
+Keyframes can have steps in between too,
+with percentages. Zero percent, normal
+
+89
+00:06:45,888 --> 00:06:50,176
+size. Fifty percent, a bit bigger. A
+hundred percent, back to normal. That's a
+
+90
+00:06:50,176 --> 00:06:54,465
+pulse, like a heartbeat.
+
+91
+00:06:55,190 --> 00:07:00,278
+There's more. alternate plays it forwards,
+then backwards. delay waits before it
+
+92
+00:07:00,278 --> 00:07:05,365
+starts. But name, time, easing and count
+will cover most of what you need.
+
+93
+00:07:06,090 --> 00:07:08,908
+Now a tip that separates beginners from
+pros. Not every property is cheap to
+
+94
+00:07:08,908 --> 00:07:11,726
+animate.
+
+95
+00:07:12,326 --> 00:07:17,492
+If you animate width, height, or top, the
+browser has to redo the layout of the
+
+96
+00:07:17,492 --> 00:07:22,659
+page, every single frame. That makes
+things stutter, especially on a phone.
+
+97
+00:07:23,384 --> 00:07:27,625
+transform and opacity are different. The
+browser hands them to the graphics chip,
+
+98
+00:07:27,625 --> 00:07:31,867
+and they stay smooth. So to move
+something, use translate, not top or left.
+
+99
+00:07:31,867 --> 00:07:36,108
+To fade it, use opacity.
+
+100
+00:07:36,958 --> 00:07:41,312
+Quick check. You want a box to slide in
+from the left. Which is smoother?
+
+101
+00:07:41,312 --> 00:07:45,667
+Animating left, or animating transform,
+translate X?
+
+102
+00:07:48,267 --> 00:07:51,351
+transform. The browser doesn't have to
+redo the layout, so it stays smooth, even
+
+103
+00:07:51,351 --> 00:07:54,435
+on a cheap phone.
+
+104
+00:07:55,285 --> 00:07:59,406
+And will change tells the browser ahead of
+time, this element is going to move, get
+
+105
+00:07:59,406 --> 00:08:03,526
+ready. Use it only on things that animate.
+Putting it on everything is like everyone
+
+106
+00:08:03,526 --> 00:08:07,647
+at a party announcing they're about to
+dance. Once everyone says it, it means
+
+107
+00:08:07,647 --> 00:08:11,768
+nothing.
+
+108
+00:08:12,618 --> 00:08:17,292
+One kind thing to do. Some people feel
+dizzy from motion. The prefers reduced
+
+109
+00:08:17,292 --> 00:08:21,966
+motion media query lets you switch
+animations off for them.
+
+110
+00:08:22,816 --> 00:08:27,221
+Try it. Make a square, round it with
+border radius fifty percent, give it a
+
+111
+00:08:27,221 --> 00:08:31,626
+grey border with one coloured edge, and
+add the spin animation. Then make it pulse
+
+112
+00:08:31,626 --> 00:08:36,031
+instead, with a fifty percent step.
+
+113
+00:08:39,581 --> 00:08:42,894
+Let's build one small thing with
+everything. A grid of cards. Mobile first,
+
+114
+00:08:42,894 --> 00:08:46,207
+so it starts as one column.
+
+115
+00:08:46,807 --> 00:08:49,846
+A media query at seven sixty eight for two
+columns, and another at ten twenty four
+
+116
+00:08:49,846 --> 00:08:52,884
+for three.
+
+117
+00:08:53,484 --> 00:08:57,562
+Images with max width one hundred percent,
+so they never burst out.
+
+118
+00:08:58,162 --> 00:09:01,601
+And each card gets a transition, and lifts
+when you hover. A page that fits every
+
+119
+00:09:01,601 --> 00:09:05,040
+screen, and feels alive.
+
+120
+00:09:08,390 --> 00:09:09,280
+Quick recap.
+
+121
+00:09:10,005 --> 00:09:13,920
+One. Mobile first. Add the viewport tag,
+write the base styles for phones, then add
+
+122
+00:09:13,920 --> 00:09:17,836
+min width media queries going up.
+
+123
+00:09:18,561 --> 00:09:22,943
+Two. max width one hundred percent keeps
+images inside their box.
+
+124
+00:09:23,668 --> 00:09:29,004
+Three. transition for smooth changes like
+hover, keyframes for animations that run
+
+125
+00:09:29,004 --> 00:09:34,341
+by themselves. And animate transform and
+opacity to stay smooth.
+
+126
+00:09:35,691 --> 00:09:38,904
+Your task. Make your about me page
+responsive. One column on phones, more on
+
+127
+00:09:38,904 --> 00:09:42,116
+bigger screens.
+
+128
+00:09:42,591 --> 00:09:45,450
+Then add a hover lift to your cards, and a
+small loading spinner somewhere. Just
+
+129
+00:09:45,450 --> 00:09:48,308
+because you can.
+
+130
+00:09:49,658 --> 00:09:55,550
+Next episode: Bootstrap 5: a responsive
+page without writing your own CSS.
+
+131
+00:09:56,150 --> 00:09:56,991
+See you soon.
