@@ -1,0 +1,1270 @@
+1
+00:00:00,600 --> 00:00:03,272
+Meet Roshini. First year, CSE.
+
+2
+00:00:03,872 --> 00:00:07,379
+Her senior walks past and says, "I got
+into GSoC."
+
+3
+00:00:08,104 --> 00:00:12,920
+Roshini nods. Very confidently. Like she
+knows exactly what that is.
+
+4
+00:00:13,895 --> 00:00:14,745
+She does not.
+
+5
+00:00:15,970 --> 00:00:18,308
+If you just nodded along too, don't worry.
+
+6
+00:00:18,783 --> 00:00:23,194
+By the end of this video, you'll know what
+GSoC is, how it really works inside a real
+
+7
+00:00:23,194 --> 00:00:27,605
+project, and how to start for 2027.
+
+8
+00:00:28,080 --> 00:00:29,157
+Starting this week.
+
+9
+00:00:32,707 --> 00:00:34,045
+First, open source.
+
+10
+00:00:34,520 --> 00:00:39,118
+Most apps are like a restaurant. You get
+the food, but you never see the kitchen.
+
+11
+00:00:39,718 --> 00:00:42,440
+Open source is a kitchen with glass walls.
+
+12
+00:00:42,915 --> 00:00:45,932
+Anyone can watch how it's made, use the
+recipe, and even walk in and help chop
+
+13
+00:00:45,932 --> 00:00:48,948
+onions.
+
+14
+00:00:49,673 --> 00:00:52,695
+And this isn't some side thing. Linux,
+Python, Git, Android. All built in glass
+
+15
+00:00:52,695 --> 00:00:55,717
+kitchens.
+
+16
+00:00:56,317 --> 00:00:58,328
+The best part? They let students in.
+
+17
+00:00:58,803 --> 00:01:00,395
+Yes, even first years.
+
+18
+00:01:03,945 --> 00:01:06,851
+Google Summer of Code. GSoC for short.
+
+19
+00:01:07,326 --> 00:01:09,983
+Every year, Google pairs new contributors
+with open source groups, for about three
+
+20
+00:01:09,983 --> 00:01:12,641
+months.
+
+21
+00:01:13,116 --> 00:01:17,868
+You work on one real project, with a
+mentor who's been doing this for years.
+
+22
+00:01:18,343 --> 00:01:23,583
+And Google pays you a stipend for it. Yes,
+real money, for writing real code.
+
+23
+00:01:24,058 --> 00:01:27,990
+You get it when you pass your mentor's
+check-ins, called evaluations.
+
+24
+00:01:28,590 --> 00:01:35,413
+Projects come in three sizes. About 90
+hours, 175, or 350.
+
+25
+00:01:36,013 --> 00:01:39,798
+Who can apply? You need to be 18 or older
+when you register.
+
+26
+00:01:40,273 --> 00:01:43,754
+And you need to be a student, or a
+beginner in open source.
+
+27
+00:01:44,354 --> 00:01:48,540
+Roshini checks. Eighteen? Yes. Student?
+Painfully, yes.
+
+28
+00:01:49,015 --> 00:01:49,678
+She's in.
+
+29
+00:01:53,228 --> 00:01:57,095
+Three words you'll hear all the time. Org.
+Repo. Issue.
+
+30
+00:01:57,695 --> 00:02:02,175
+An org, short for organization, is the
+team that runs a project.
+
+31
+00:02:02,525 --> 00:02:05,336
+Think of it as a club with a very long
+to-do list.
+
+32
+00:02:05,936 --> 00:02:10,056
+Their mentors write the project ideas and
+pick who gets selected.
+
+33
+00:02:10,656 --> 00:02:13,696
+A repo, short for repository, is the
+folder where the code lives. Usually on
+
+34
+00:02:13,696 --> 00:02:16,737
+GitHub.
+
+35
+00:02:17,212 --> 00:02:20,865
+It remembers everything. Every change, who
+made it, and why.
+
+36
+00:02:21,215 --> 00:02:24,491
+The club's diary, except nobody can tear
+out a page.
+
+37
+00:02:25,216 --> 00:02:28,980
+An issue is one task or one bug, written
+down in the repo.
+
+38
+00:02:29,330 --> 00:02:33,054
+It's not a problem with you. It's just a
+job waiting for someone.
+
+39
+00:02:33,654 --> 00:02:38,884
+Some issues carry a label for newcomers,
+like "good first issue" or "help wanted".
+
+40
+00:02:39,234 --> 00:02:41,044
+That's the club saying, start here.
+
+41
+00:02:41,644 --> 00:02:46,999
+So. Orgs have repos. Repos have issues.
+You pick one issue. That's your way in.
+
+42
+00:02:50,549 --> 00:02:53,592
+Now, how does one small fix travel from
+your laptop into a project used by
+
+43
+00:02:53,592 --> 00:02:56,635
+thousands of people?
+
+44
+00:02:57,235 --> 00:02:59,878
+Step one. Fork. Not the one you eat with.
+
+45
+00:03:00,228 --> 00:03:02,817
+You make your own copy of the repo on
+GitHub.
+
+46
+00:03:03,292 --> 00:03:06,986
+Step two. Clone. You download your copy to
+your laptop.
+
+47
+00:03:07,461 --> 00:03:10,378
+Step three. Branch. A separate line of
+work, so your change doesn't get mixed up
+
+48
+00:03:10,378 --> 00:03:13,296
+with anything else.
+
+49
+00:03:13,771 --> 00:03:17,408
+Step four. Change the code. And run the
+tests. Every time.
+
+50
+00:03:17,883 --> 00:03:20,516
+Step five. Commit. You save the change
+with a short message that says what you
+
+51
+00:03:20,516 --> 00:03:23,150
+did.
+
+52
+00:03:23,500 --> 00:03:25,639
+Please, not "final final v2".
+
+53
+00:03:26,364 --> 00:03:30,420
+Step six. Push. Your change goes up to
+your copy on GitHub.
+
+54
+00:03:30,895 --> 00:03:35,804
+Step seven. Pull request, or PR. You're
+asking the org, "Would you take this?"
+
+55
+00:03:36,404 --> 00:03:40,265
+A maintainer reviews it. They'll usually
+ask for a few changes.
+
+56
+00:03:40,615 --> 00:03:43,320
+That's not rejection. That's the review
+working.
+
+57
+00:03:43,920 --> 00:03:48,489
+When they're happy, they merge it. Your
+code is now part of the real project.
+
+58
+00:03:48,839 --> 00:03:51,103
+Screenshot that moment. Seriously.
+
+59
+00:03:51,828 --> 00:03:58,289
+But in 2027, there's a step zero, before
+any of this. Talk to the community first.
+
+60
+00:03:58,639 --> 00:04:01,258
+You'll see why in a minute, in a real
+project.
+
+61
+00:04:04,808 --> 00:04:08,619
+Enough diagrams. Let's open a real org and
+look inside.
+
+62
+00:04:09,094 --> 00:04:15,760
+This is Zulip. It's an open source team
+chat app, and it took part in GSoC 2026.
+
+63
+00:04:16,235 --> 00:04:22,334
+One honest note. The 2027 org list only
+comes out on February 18.
+
+64
+00:04:22,684 --> 00:04:28,298
+So we're using Zulip as a real example,
+not a promise that it's in 2027.
+
+65
+00:04:28,898 --> 00:04:31,897
+This is Zulip's page on the official GSoC
+site.
+
+66
+00:04:32,247 --> 00:04:36,479
+Two things to notice. The technologies.
+Python, Django, Flutter, CSS, TypeScript.
+
+67
+00:04:36,479 --> 00:04:40,711
+That's what you'd actually be writing.
+
+68
+00:04:41,186 --> 00:04:44,981
+And this button. View ideas list. That's
+where the projects are.
+
+69
+00:04:45,581 --> 00:04:48,624
+Click it, and the very first thing Zulip
+tells you is this.
+
+70
+00:04:49,099 --> 00:04:51,742
+"Your first priority should be figuring
+out how to become an effective Zulip
+
+71
+00:04:51,742 --> 00:04:54,385
+contributor.
+
+72
+00:04:54,610 --> 00:04:57,689
+Start developing your project proposal
+only once you have experience with
+
+73
+00:04:57,689 --> 00:05:00,768
+iterating on your PRs."
+
+74
+00:05:01,493 --> 00:05:06,642
+Read that again. Contribute first.
+Proposal later. Not the other way round.
+
+75
+00:05:07,242 --> 00:05:11,889
+Projects here are 175 or 350 hours. No
+small ones, because learning a codebase
+
+76
+00:05:11,889 --> 00:05:16,536
+this big takes real time.
+
+77
+00:05:17,136 --> 00:05:18,931
+And the ideas are called "seeds".
+
+78
+00:05:19,281 --> 00:05:24,401
+You do the research, read the issues, talk
+to people, and grow it into a full plan.
+
+79
+00:05:24,751 --> 00:05:28,146
+Nobody hands you a finished project.
+That's the job.
+
+80
+00:05:30,096 --> 00:05:34,826
+Now the repo itself. github dot com, slash
+zulip, slash zulip.
+
+81
+00:05:35,301 --> 00:05:38,444
+Twenty-six thousand stars. Almost eleven
+thousand forks. More than seventy-two
+
+82
+00:05:38,444 --> 00:05:41,587
+thousand commits.
+
+83
+00:05:42,187 --> 00:05:44,661
+Don't panic. Nobody reads all of those.
+
+84
+00:05:45,011 --> 00:05:46,670
+Not even the people who wrote them.
+
+85
+00:05:47,395 --> 00:05:50,868
+Look at the right side instead. Readme.
+License. Code of conduct. Contributing.
+
+86
+00:05:50,868 --> 00:05:54,342
+Security policy.
+
+87
+00:05:54,817 --> 00:05:56,960
+These little files are the club rules.
+
+88
+00:05:57,310 --> 00:06:01,004
+And one of them matters more than all the
+rest for you. Contributing.
+
+89
+00:06:02,954 --> 00:06:06,119
+CONTRIBUTING dot M D. The M D means
+Markdown, a plain text file with simple
+
+90
+00:06:06,119 --> 00:06:09,284
+formatting.
+
+91
+00:06:09,759 --> 00:06:14,270
+Almost every serious repo has one. And
+almost every beginner skips it.
+
+92
+00:06:14,620 --> 00:06:17,890
+Which is exactly why reading it puts you
+ahead of most people.
+
+93
+00:06:18,490 --> 00:06:23,435
+Zulip's runs to 689 lines. And the first
+big line says it all.
+
+94
+00:06:23,910 --> 00:06:28,241
+"Reading and following our written
+guidelines to the very best of your
+
+95
+00:06:28,241 --> 00:06:32,572
+ability is the only way to become a
+successful Zulip contributor."
+
+96
+00:06:33,172 --> 00:06:36,290
+The only way. Not "a nice idea". The only
+way.
+
+97
+00:06:37,015 --> 00:06:41,056
+Next, how to be a successful contributor.
+Learn from the docs. Zulip has about
+
+98
+00:06:41,056 --> 00:06:45,098
+185,000 words of them.
+
+99
+00:06:45,448 --> 00:06:48,912
+That's two whole novels, except every
+chapter is useful.
+
+100
+00:06:49,512 --> 00:06:52,383
+Aim for understanding. And I love this
+line.
+
+101
+00:06:52,733 --> 00:06:55,221
+"Vibe coding until things seem to work
+does not help." They actually wrote that
+
+102
+00:06:55,221 --> 00:06:57,709
+down.
+
+103
+00:06:58,309 --> 00:07:03,147
+Communicate with intention. "Don't waste
+the community's time with AI slop."
+
+104
+00:07:03,497 --> 00:07:05,960
+Also written down. In a real rulebook.
+
+105
+00:07:06,685 --> 00:07:08,042
+And then the AI section.
+
+106
+00:07:08,392 --> 00:07:11,153
+"The answer to 'Why is X an improvement?'
+should never be 'I'm not sure. The AI did
+
+107
+00:07:11,153 --> 00:07:13,914
+it.'"
+
+108
+00:07:14,639 --> 00:07:18,124
+There's a warning box too. Don't submit an
+AI-generated PR you haven't personally
+
+109
+00:07:18,124 --> 00:07:21,610
+understood and tested.
+
+110
+00:07:21,960 --> 00:07:24,398
+If you do, it gets closed without review.
+
+111
+00:07:24,998 --> 00:07:27,882
+A few more rules worth stealing for life.
+Don't trust an AI's claims about how Zulip
+
+112
+00:07:27,882 --> 00:07:30,767
+works.
+
+113
+00:07:31,117 --> 00:07:34,838
+Don't point an AI at the code and ask it
+to find problems.
+
+114
+00:07:35,188 --> 00:07:37,873
+Split your changes into clean, separate
+commits. And don't post AI-written
+
+115
+00:07:37,873 --> 00:07:40,558
+messages.
+
+116
+00:07:41,158 --> 00:07:43,980
+Then the friendly part. Join the community
+chat and introduce yourself in the new
+
+117
+00:07:43,980 --> 00:07:46,802
+members channel.
+
+118
+00:07:47,402 --> 00:07:51,058
+And finally, getting started. Learn Git
+the Zulip way. Set up the development
+
+119
+00:07:51,058 --> 00:07:54,713
+environment. Try the tutorial.
+
+120
+00:07:55,313 --> 00:07:58,180
+See the pattern? Every rule here is about
+one thing.
+
+121
+00:07:58,530 --> 00:08:00,280
+Can the maintainers trust your work?
+
+122
+00:08:02,230 --> 00:08:05,836
+Okay. You've read the rules. Now, which
+issue do you work on?
+
+123
+00:08:06,311 --> 00:08:09,282
+First surprise. Zulip says maintainers
+can't personally recommend issues to new
+
+124
+00:08:09,282 --> 00:08:12,252
+contributors.
+
+125
+00:08:12,602 --> 00:08:15,353
+There are too many of you. So you find one
+yourself.
+
+126
+00:08:15,828 --> 00:08:18,037
+Where? Look for the label "help wanted".
+
+127
+00:08:18,637 --> 00:08:21,556
+And their advice is, start small. Many
+first contributions change fewer than ten
+
+128
+00:08:21,556 --> 00:08:24,474
+lines.
+
+129
+00:08:24,824 --> 00:08:26,052
+Ten. Lines.
+
+130
+00:08:26,777 --> 00:08:29,449
+Here's their process, in short. Find a
+help wanted issue that nobody's assigned
+
+131
+00:08:29,449 --> 00:08:32,122
+to.
+
+132
+00:08:32,472 --> 00:08:35,566
+Read it until you actually understand it.
+Look around in their chat. If something's
+
+133
+00:08:35,566 --> 00:08:38,661
+confusing, ask.
+
+134
+00:08:39,136 --> 00:08:42,865
+Then search the code. They literally say,
+git grep is your friend.
+
+135
+00:08:43,215 --> 00:08:47,800
+And then my favourite line on the whole
+page. "If you feel lost, that's OK!"
+
+136
+00:08:48,525 --> 00:08:51,815
+Let's try it for real. On GitHub, filter
+the issues by label "help wanted", open,
+
+137
+00:08:51,815 --> 00:08:55,105
+and no assignee.
+
+138
+00:08:55,455 --> 00:08:59,116
+Today that gave seven issues. Small list,
+real work.
+
+139
+00:08:59,716 --> 00:09:02,375
+Here's one. Issue 34985.
+
+140
+00:09:02,725 --> 00:09:06,573
+Only a few emojis can be set for your user
+status, with the plain-text emoji theme. A
+
+141
+00:09:06,573 --> 00:09:10,421
+real bug, in a real app.
+
+142
+00:09:10,896 --> 00:09:14,306
+See the labels? Area emoji. Bug. Help
+wanted.
+
+143
+00:09:14,656 --> 00:09:17,970
+The area label tells you which part of the
+code it lives in.
+
+144
+00:09:18,570 --> 00:09:21,182
+Now, how do you claim it? At Zulip, you
+write a comment that says, at zulipbot
+
+145
+00:09:21,182 --> 00:09:23,793
+claim.
+
+146
+00:09:24,268 --> 00:09:27,096
+A bot assigns it to you and marks it "in
+progress". It's like putting your towel on
+
+147
+00:09:27,096 --> 00:09:29,924
+a beach chair.
+
+148
+00:09:30,274 --> 00:09:32,037
+Except you only get one towel.
+
+149
+00:09:32,637 --> 00:09:35,678
+Because new contributors can claim just
+one issue, until their first couple of
+
+150
+00:09:35,678 --> 00:09:38,720
+pull requests are merged.
+
+151
+00:09:39,195 --> 00:09:41,926
+And don't claim it in the first minute.
+Zulip says do the reading and digging
+
+152
+00:09:41,926 --> 00:09:44,656
+first, then claim.
+
+153
+00:09:45,256 --> 00:09:48,902
+The bot also sends you a welcome. It
+reminds you that picking up an issue is a
+
+154
+00:09:48,902 --> 00:09:52,549
+promise to follow their guidelines.
+
+155
+00:09:52,899 --> 00:09:56,053
+And if you can't finish, you write at
+zulipbot abandon, so someone else can take
+
+156
+00:09:56,053 --> 00:09:59,207
+it. No shame in that.
+
+157
+00:09:59,807 --> 00:10:04,767
+One more thing. Look at this sidebar. Six
+pull requests, for this one issue.
+
+158
+00:10:05,242 --> 00:10:08,496
+So it's not a race to be first. It's about
+being the one whose work is clear, tested
+
+159
+00:10:08,496 --> 00:10:11,749
+and easy to review.
+
+160
+00:10:12,099 --> 00:10:15,435
+In Zulip's words, "not a sprint, but an
+endurance race."
+
+161
+00:10:17,385 --> 00:10:20,642
+Now let's watch a real pull request go all
+the way. This one was merged in Zulip
+
+162
+00:10:20,642 --> 00:10:23,899
+about two weeks ago.
+
+163
+00:10:24,374 --> 00:10:29,233
+The title follows their style. The part of
+the code, a colon, then what it does.
+
+164
+00:10:29,583 --> 00:10:33,899
+"custom profile fields: Parse date field
+values as local dates."
+
+165
+00:10:34,499 --> 00:10:37,596
+The description starts with "Fixes" and
+the issue number.
+
+166
+00:10:37,946 --> 00:10:43,314
+Then what was broken. Date fields showed
+one day early for people west of UTC.
+
+167
+00:10:43,789 --> 00:10:46,826
+Then, how the change was tested. Step by
+step.
+
+168
+00:10:47,176 --> 00:10:49,442
+This is what "easy to review" looks like.
+
+169
+00:10:50,042 --> 00:10:52,810
+Then the review. The reviewer asked for a
+small note in a code comment. The author
+
+170
+00:10:52,810 --> 00:10:55,578
+added it.
+
+171
+00:10:56,053 --> 00:10:59,469
+The reviewer asked, do we need this fix in
+other places too?
+
+172
+00:10:59,819 --> 00:11:04,384
+The author said yes, found the other place
+that needed it, and fixed that too.
+
+173
+00:11:04,859 --> 00:11:08,254
+Then the reviewer said, I'm not sure we
+need this extra test file. The author
+
+174
+00:11:08,254 --> 00:11:11,649
+said, makes sense, and deleted it.
+
+175
+00:11:12,249 --> 00:11:15,123
+Deleting code you wrote, because someone
+made a good point. That's the real senior
+
+176
+00:11:15,123 --> 00:11:17,997
+developer move.
+
+177
+00:11:18,722 --> 00:11:20,646
+All twelve automated checks passed.
+
+178
+00:11:21,121 --> 00:11:22,949
+"Looks good to me." Merged.
+
+179
+00:11:23,424 --> 00:11:26,197
+And then, "Merged. Thanks." Two words.
+Honestly, the best two words in open
+
+180
+00:11:26,197 --> 00:11:28,970
+source.
+
+181
+00:11:29,570 --> 00:11:33,030
+One commit. Fifteen lines added, three
+removed. Small, and that's exactly why it
+
+182
+00:11:33,030 --> 00:11:36,489
+got merged fast.
+
+183
+00:11:37,089 --> 00:11:42,646
+That's the whole loop. Small change. Clear
+description. Tested. Responds to feedback.
+
+184
+00:11:42,996 --> 00:11:46,282
+Zulip's own best practices list says
+exactly this.
+
+185
+00:11:46,632 --> 00:11:51,065
+And it adds, "It's OK if your first issue
+takes you a while; that's normal!"
+
+186
+00:11:53,015 --> 00:11:58,168
+Last stop at Zulip. Their "How to apply"
+page. This is where all of that pays off.
+
+187
+00:11:58,643 --> 00:12:02,750
+They look for people who follow their AI
+use policy. Always.
+
+188
+00:12:03,225 --> 00:12:08,178
+They look for five or more merged, or
+nearly merged, pull requests. Five.
+
+189
+00:12:08,778 --> 00:12:13,732
+And, in their own words, "no AI slop!"
+With an exclamation mark. They mean it.
+
+190
+00:12:14,332 --> 00:12:18,926
+Then the big one. They don't allow AI for
+writing GSoC applications.
+
+191
+00:12:19,276 --> 00:12:24,303
+An AI-written application gets rejected
+without review. Without even being read.
+
+192
+00:12:24,903 --> 00:12:27,932
+They also tell you exactly what to put in
+your application, and they ask you to
+
+193
+00:12:27,932 --> 00:12:30,961
+share your draft for feedback.
+
+194
+00:12:31,561 --> 00:12:34,613
+So here's the honest secret of GSoC. By
+the time you apply, the mentors should
+
+195
+00:12:34,613 --> 00:12:37,665
+already know you.
+
+196
+00:12:38,015 --> 00:12:41,626
+From your pull requests, your questions,
+and how you took feedback.
+
+197
+00:12:42,101 --> 00:12:46,296
+The proposal doesn't introduce you. It
+confirms what they've already seen.
+
+198
+00:12:49,846 --> 00:12:53,648
+Quick update, because GSoC changed some
+rules for 2027. Six of them. All small,
+
+199
+00:12:53,648 --> 00:12:57,451
+all sensible.
+
+200
+00:12:58,051 --> 00:13:02,722
+One. You can send at most two proposals
+now. And only one can be accepted.
+
+201
+00:13:03,072 --> 00:13:05,673
+So no more spray and pray. Pick carefully.
+
+202
+00:13:06,273 --> 00:13:09,930
+Two. Every org has to link its AI policy.
+You just saw Zulip's. Read your org's
+
+203
+00:13:09,930 --> 00:13:13,587
+before you write a single line.
+
+204
+00:13:14,187 --> 00:13:18,120
+Three. Project ideas will be shorter. Less
+hand-holding. You'll be expected to ask
+
+205
+00:13:18,120 --> 00:13:22,054
+questions and fill the gaps yourself.
+
+206
+00:13:22,654 --> 00:13:26,639
+Four. Reach out to the org before you open
+pull requests. Say hi first. Like Zulip's
+
+207
+00:13:26,639 --> 00:13:30,624
+step zero, just official now.
+
+208
+00:13:31,224 --> 00:13:34,414
+Five. Orgs are encouraged to set three or
+four small tasks before you apply, and to
+
+209
+00:13:34,414 --> 00:13:37,603
+interview people.
+
+210
+00:13:37,953 --> 00:13:42,317
+So the contribution work isn't optional
+anymore. It's the entry ticket.
+
+211
+00:13:42,917 --> 00:13:46,614
+Six. Community work can count as much as
+code. Writing docs, helping new people in
+
+212
+00:13:46,614 --> 00:13:50,312
+the chat, triaging bugs.
+
+213
+00:13:50,662 --> 00:13:53,252
+That's real work, and now it's treated
+like it.
+
+214
+00:13:53,727 --> 00:13:57,386
+So if you're not the strongest coder in
+your class, this one's for you.
+
+215
+00:14:00,936 --> 00:14:04,284
+Okay. Let's walk through the year the way
+Roshini lived it.
+
+216
+00:14:04,759 --> 00:14:07,977
+December. She doesn't wait. She picks two
+or three orgs from last year's list that
+
+217
+00:14:07,977 --> 00:14:11,195
+use a language she knows.
+
+218
+00:14:11,545 --> 00:14:14,487
+She sets up the code, joins their chat,
+says hi.
+
+219
+00:14:14,962 --> 00:14:22,676
+GSoC runs free info sessions this winter.
+December 21, and January 7, 13 and 21.
+
+220
+00:14:23,026 --> 00:14:28,245
+She joins one. Mostly to hear people ask
+the questions she was too shy to ask.
+
+221
+00:14:28,845 --> 00:14:32,834
+January 18 to February 2, the orgs apply
+to GSoC. Not her. The orgs. She keeps
+
+222
+00:14:32,834 --> 00:14:36,824
+fixing small issues.
+
+223
+00:14:37,424 --> 00:14:43,428
+February 18. The list of accepted orgs
+comes out. Her org is on it. Huge relief.
+
+224
+00:14:43,778 --> 00:14:46,455
+If it hadn't been, she'd still have her
+merged PRs, and she'd move to a similar
+
+225
+00:14:46,455 --> 00:14:49,132
+org.
+
+226
+00:14:49,732 --> 00:14:54,552
+February 18 to March 14. Talking time. She
+asks mentors about project ideas, shares
+
+227
+00:14:54,552 --> 00:14:59,371
+her draft, gets it torn apart, fixes it.
+
+228
+00:14:59,721 --> 00:15:00,612
+That's the point.
+
+229
+00:15:01,212 --> 00:15:08,858
+March 15 to March 30. Applications open.
+The deadline is March 30, 18:00 UTC.
+
+230
+00:15:09,208 --> 00:15:13,083
+In India that's 11:30 at night. Not 11:59.
+
+231
+00:15:13,683 --> 00:15:17,440
+Roshini submits two days early anyway,
+because the GSoC website on deadline day
+
+232
+00:15:17,440 --> 00:15:21,197
+is a very popular place.
+
+233
+00:15:21,922 --> 00:15:24,528
+April 29. Results. She's in.
+
+234
+00:15:25,128 --> 00:15:31,008
+Until May 23, community bonding. She gets
+to know her mentor and plans the work.
+
+235
+00:15:31,483 --> 00:15:35,674
+May 24, coding starts. July 5 to 9, the
+midterm check. August 16 to 23, final
+
+236
+00:15:35,674 --> 00:15:39,866
+submissions.
+
+237
+00:15:40,341 --> 00:15:44,509
+Some projects run longer, up to November
+1, if the org agrees.
+
+238
+00:15:45,109 --> 00:15:47,560
+And that's one year. From "what is a
+repo?" to merged code that real people
+
+239
+00:15:47,560 --> 00:15:50,010
+use.
+
+240
+00:15:53,560 --> 00:15:56,885
+Now, AI. Because you're going to use it.
+Everyone is.
+
+241
+00:15:57,360 --> 00:16:01,573
+The rule is simple. Use AI to understand.
+Not to pretend.
+
+242
+00:16:02,298 --> 00:16:05,188
+Good use. Paste a confusing function and
+ask, what does this do? Ask it to explain
+
+243
+00:16:05,188 --> 00:16:08,078
+an error.
+
+244
+00:16:08,428 --> 00:16:13,028
+Ask it where in a big repo a feature
+probably lives, then go and check.
+
+245
+00:16:13,628 --> 00:16:18,522
+Good use. Write your own fix, then ask AI
+to review it before a human does.
+
+246
+00:16:18,872 --> 00:16:23,259
+Tools like Claude Code can do that, and
+add-ons like Ponytail can add a review
+
+247
+00:16:23,259 --> 00:16:27,646
+step. Treat it as a second pair of eyes,
+not the author.
+
+248
+00:16:28,246 --> 00:16:32,406
+Bad use. Letting AI write a fix you don't
+understand. Remember the mentor asking
+
+249
+00:16:32,406 --> 00:16:36,566
+why. "The AI did it" is not an answer.
+
+250
+00:16:37,166 --> 00:16:41,369
+Bad use. Letting AI write your proposal.
+Zulip rejects those without reading them.
+
+251
+00:16:41,369 --> 00:16:45,572
+Expect other orgs to be strict too.
+
+252
+00:16:46,172 --> 00:16:51,472
+Follow your org's AI policy. If they want
+AI-assisted PRs marked, mark them. In
+
+253
+00:16:51,472 --> 00:16:56,771
+Zulip, you'll see an "[ai]" tag in some PR
+titles.
+
+254
+00:16:57,371 --> 00:17:00,494
+Here's a simple test. If the AI
+disappeared tomorrow, could you still
+
+255
+00:17:00,494 --> 00:17:03,618
+explain every line you sent?
+
+256
+00:17:03,968 --> 00:17:05,158
+If yes, you're fine.
+
+257
+00:17:08,708 --> 00:17:11,951
+Okay. Here's everything, in order, as a
+checklist. It's also in the starter kit,
+
+258
+00:17:11,951 --> 00:17:15,194
+linked in the description.
+
+259
+00:17:15,794 --> 00:17:18,774
+One. Learn Git basics and make a GitHub
+account.
+
+260
+00:17:19,249 --> 00:17:22,440
+Two. Open the GSoC website and look at
+last year's orgs. Pick two or three that
+
+261
+00:17:22,440 --> 00:17:25,630
+use something you know.
+
+262
+00:17:26,105 --> 00:17:29,539
+Three. Read each org's GSoC page,
+contributing guide and AI policy. Yes, the
+
+263
+00:17:29,539 --> 00:17:32,974
+long one.
+
+264
+00:17:33,449 --> 00:17:36,987
+Four. Join their chat and say hi in the
+place they ask.
+
+265
+00:17:37,462 --> 00:17:39,986
+Five. Set up the project on your laptop.
+
+266
+00:17:40,461 --> 00:17:44,632
+Six. Find a beginner issue, ask before you
+claim, then claim one.
+
+267
+00:17:45,107 --> 00:17:50,133
+Seven. Open a small, tested pull request.
+Reply to every review comment.
+
+268
+00:17:50,608 --> 00:17:52,881
+Eight. Repeat until you have a few merged.
+
+269
+00:17:53,356 --> 00:17:57,222
+Nine. When the org list comes out on
+February 18, check your org is in it, and
+
+270
+00:17:57,222 --> 00:18:01,089
+start talking about project ideas.
+
+271
+00:18:01,564 --> 00:18:05,390
+Ten. Write your own proposal. Share a
+draft early. Submit before March 30, 11:30
+
+272
+00:18:05,390 --> 00:18:09,217
+PM India time.
+
+273
+00:18:09,942 --> 00:18:12,544
+Roshini started in December, knowing
+nothing. You can start tonight. Just step
+
+274
+00:18:12,544 --> 00:18:15,146
+one.
+
+275
+00:18:15,871 --> 00:18:16,710
+See you soon.

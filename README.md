@@ -34,7 +34,18 @@ A beginner's guide to Google Summer of Code 2027: what it is, how to pick an org
 
 | # | Title | Length | Video | Subtitles |
 |---|---|---|---|---|
-| 1 | GSoC 2027 for beginners | | coming soon | |
+| 1 | GSoC 2027 for beginners: open source, orgs, your first PR, and a real look inside Zulip | 18:25 | [Watch](gsoc-2027/gsoc-2027-for-beginners.mp4) | [srt](gsoc-2027/gsoc-2027-for-beginners.srt) |
+
+### Starter kit
+
+Read these in order. Every date and rule links to the official GSoC site, so check it before each step.
+
+- [Start here: the GSoC 2027 checklist](gsoc-2027/starter-kit/00-start-here-gsoc-2027-checklist.md)
+- [Official links](gsoc-2027/starter-kit/01-official-links.md)
+- [Zulip walkthrough](gsoc-2027/starter-kit/02-zulip-walkthrough.md)
+- [Proposal template](gsoc-2027/starter-kit/03-proposal-template.md)
+- [Git cheat sheet](gsoc-2027/starter-kit/04-git-cheat-sheet.md)
+- [Using AI responsibly](gsoc-2027/starter-kit/05-using-ai-responsibly.md)
 
 ## Folder layout
 
@@ -43,7 +54,8 @@ assets/          banner and other images for this page
 sem1/
 ├── Python/      Python from Zero
 └── Frontend/    Frontend from Zero
-gsoc-2027/       GSoC 2027 guide (coming)
+gsoc-2027/       GSoC 2027 guide
+└── starter-kit/ checklist, links, proposal template and more
 ```
 
 Each episode is a 1080p `.mp4` with a matching `.srt` of the same name. New episodes land here as soon as they're rendered.
