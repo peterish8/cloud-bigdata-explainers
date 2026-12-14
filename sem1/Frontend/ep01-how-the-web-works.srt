@@ -1,0 +1,581 @@
+1
+00:00:00,600 --> 00:00:05,195
+You type a website name. Let's say,
+YouTube dot com. And you press Enter.
+
+2
+00:00:05,920 --> 00:00:08,877
+Less than a second later, the page is on
+your screen.
+
+3
+00:00:09,476 --> 00:00:12,133
+In that one second, your laptop found a
+computer that could be thousands of
+
+4
+00:00:12,133 --> 00:00:14,790
+kilometres away,
+
+5
+00:00:15,014 --> 00:00:19,359
+asked it for a page, got the page back,
+and painted every single pixel.
+
+6
+00:00:20,209 --> 00:00:22,858
+Nobody ever tells you how. You just get
+your videos. Which, to be fair, is the
+
+7
+00:00:22,858 --> 00:00:25,508
+point.
+
+8
+00:00:26,358 --> 00:00:29,944
+Today, we follow that one second, step by
+step. Then we set up your laptop, so you
+
+9
+00:00:29,944 --> 00:00:33,529
+can build pages yourself.
+
+10
+00:00:34,879 --> 00:00:39,851
+By the end, you'll be able to explain what
+happens when you open a website, set up VS
+
+11
+00:00:39,851 --> 00:00:44,823
+Code the way developers do, and look
+inside any page with DevTools.
+
+12
+00:00:48,373 --> 00:00:52,226
+Every website you have ever opened is just
+two computers talking.
+
+13
+00:00:52,826 --> 00:00:55,178
+Your side is called the client. That's
+your browser, on your laptop or your
+
+14
+00:00:55,178 --> 00:00:57,530
+phone.
+
+15
+00:00:58,005 --> 00:01:01,261
+The other side is called the server. It's
+a computer that keeps the website, and
+
+16
+00:01:01,261 --> 00:01:04,516
+waits for people to ask for it.
+
+17
+00:01:05,116 --> 00:01:08,652
+Think of a restaurant. You're the
+customer. And the server is, well, the
+
+18
+00:01:08,652 --> 00:01:12,189
+server. For once, the name actually makes
+sense.
+
+19
+00:01:13,039 --> 00:01:15,931
+The client asks. That ask is called a
+request.
+
+20
+00:01:16,406 --> 00:01:19,645
+The server answers. That answer is called
+a response.
+
+21
+00:01:20,245 --> 00:01:24,054
+Client asks, server answers. Every single
+time. Hold on to that, because everything
+
+22
+00:01:24,054 --> 00:01:27,862
+else today sits on top of it.
+
+23
+00:01:31,412 --> 00:01:35,839
+But there's a problem. Computers on the
+internet don't find each other by name.
+
+24
+00:01:36,314 --> 00:01:44,376
+They use numbers, called IP addresses.
+Something like 142.250.183.14.
+
+25
+00:01:45,101 --> 00:01:48,422
+You are not going to remember that. Nobody
+is. Most of us can't even remember our own
+
+26
+00:01:48,422 --> 00:01:51,744
+WiFi password.
+
+27
+00:01:52,594 --> 00:01:57,384
+So the internet keeps a phonebook. It's
+called DNS, the Domain Name System.
+
+28
+00:01:57,984 --> 00:02:02,119
+Your browser asks DNS: what's the number
+for YouTube dot com?
+
+29
+00:02:02,594 --> 00:02:05,055
+DNS replies with the IP address.
+
+30
+00:02:05,530 --> 00:02:09,015
+Now your browser knows exactly which
+computer to talk to.
+
+31
+00:02:09,740 --> 00:02:12,838
+And your laptop keeps that answer for a
+while, so next time it skips the
+
+32
+00:02:12,838 --> 00:02:15,937
+phonebook. That's called caching.
+
+33
+00:02:19,487 --> 00:02:25,081
+Next, the browser and the server need a
+shared language. That language is HTTP.
+
+34
+00:02:25,681 --> 00:02:30,079
+An HTTP request is just a short text
+message. Here's one.
+
+35
+00:02:30,804 --> 00:02:34,746
+The first word is the method. GET means:
+please give me something.
+
+36
+00:02:35,221 --> 00:02:38,858
+Then comes the path. A single slash means
+the home page.
+
+37
+00:02:39,583 --> 00:02:43,245
+The other method you'll see all the time
+is POST. POST means: here, take this. Like
+
+38
+00:02:43,245 --> 00:02:46,906
+when you submit a login form.
+
+39
+00:02:47,881 --> 00:02:51,759
+The server sends back a response. It
+starts with a status code.
+
+40
+00:02:52,359 --> 00:02:55,015
+200 means OK. Here's your page.
+
+41
+00:02:55,615 --> 00:02:58,752
+404 means not found. You've seen this one.
+Usually on the one link your teacher
+
+42
+00:02:58,752 --> 00:03:01,889
+shared.
+
+43
+00:03:02,614 --> 00:03:07,331
+And 500 means the server itself broke. Not
+your fault. For once.
+
+44
+00:03:08,056 --> 00:03:12,605
+So, a quick rule. Codes in the 200s are
+good news. 400s mean the ask was wrong.
+
+45
+00:03:12,605 --> 00:03:17,154
+500s mean the server messed up.
+
+46
+00:03:18,004 --> 00:03:23,306
+After the status line comes the body. For
+a web page, the body is HTML.
+
+47
+00:03:24,406 --> 00:03:28,351
+One more thing. Plain HTTP sends
+everything as readable text. Anyone on the
+
+48
+00:03:28,351 --> 00:03:32,296
+same WiFi could read it.
+
+49
+00:03:32,771 --> 00:03:37,180
+HTTPS fixes that. The S stands for secure.
+It locks the message, so only your browser
+
+50
+00:03:37,180 --> 00:03:41,588
+and the server can read it.
+
+51
+00:03:42,063 --> 00:03:44,612
+That's the little padlock next to the
+address. If you're typing a password, you
+
+52
+00:03:44,612 --> 00:03:47,161
+want to see it.
+
+53
+00:03:50,711 --> 00:03:54,726
+So the browser has the HTML. Now it has to
+turn that text into a page you can see. It
+
+54
+00:03:54,726 --> 00:03:58,742
+does this in five steps.
+
+55
+00:03:59,467 --> 00:04:04,406
+Step one. It reads the HTML and builds the
+DOM. The DOM is a tree. Every tag becomes
+
+56
+00:04:04,406 --> 00:04:09,346
+a box, and boxes sit inside other boxes.
+
+57
+00:04:09,821 --> 00:04:13,455
+html holds head and body. body holds a
+heading and a paragraph. It's a family
+
+58
+00:04:13,455 --> 00:04:17,090
+tree, but for tags.
+
+59
+00:04:17,940 --> 00:04:22,559
+Step two. It reads the CSS and builds the
+CSSOM. Same idea, a tree of styles. Which
+
+60
+00:04:22,559 --> 00:04:27,178
+colour, which size, which font.
+
+61
+00:04:27,778 --> 00:04:31,866
+Step three. It joins the two into the
+render tree. Only things that will
+
+62
+00:04:31,866 --> 00:04:35,954
+actually show up go in. Hidden things are
+left out.
+
+63
+00:04:36,554 --> 00:04:39,901
+Step four, layout. The browser works out
+where every box goes, and how big it is,
+
+64
+00:04:39,901 --> 00:04:43,248
+for your exact screen.
+
+65
+00:04:43,848 --> 00:04:48,324
+Step five, paint. It fills in the pixels.
+Text, colours, images.
+
+66
+00:04:49,049 --> 00:04:53,465
+All five steps, often in a few
+milliseconds. Faster than you can blink.
+
+67
+00:04:53,940 --> 00:04:58,076
+And when something on the page changes,
+the browser runs parts of this again.
+
+68
+00:04:58,076 --> 00:05:02,213
+That's why some sites feel smooth, and
+some feel laggy.
+
+69
+00:05:05,763 --> 00:05:09,276
+Now, a quick bit of history, because your
+syllabus asks for it.
+
+70
+00:05:09,751 --> 00:05:14,031
+Web 1.0 was the early web, in the 1990s.
+Pages were read only. Someone wrote a
+
+71
+00:05:14,031 --> 00:05:18,311
+page, and you read it. That's it.
+
+72
+00:05:18,786 --> 00:05:21,990
+Like a notice board. You can look. You
+can't write on it.
+
+73
+00:05:22,715 --> 00:05:26,182
+Web 2.0 is the web you grew up with.
+People make the content. Comments, posts,
+
+74
+00:05:26,182 --> 00:05:29,648
+videos, reviews.
+
+75
+00:05:30,123 --> 00:05:34,006
+Think about it. YouTube doesn't make the
+videos. People like you do.
+
+76
+00:05:34,731 --> 00:05:39,478
+So the big change was this: the web went
+from read only, to read and write.
+
+77
+00:05:43,028 --> 00:05:47,272
+Okay. Enough watching. Let's set up your
+laptop to build pages.
+
+78
+00:05:47,747 --> 00:05:52,153
+You write web pages in a code editor. The
+most popular one is VS Code. It's free,
+
+79
+00:05:52,153 --> 00:05:56,558
+and it runs on Windows, Mac and Linux.
+
+80
+00:05:57,158 --> 00:06:00,351
+VS Code gets better with extensions. Open
+the Extensions panel on the left. We'll
+
+81
+00:06:00,351 --> 00:06:03,544
+add three.
+
+82
+00:06:04,269 --> 00:06:07,604
+One. Prettier. It formats your code. Messy
+spacing, uneven lines, it cleans all of it
+
+83
+00:06:07,604 --> 00:06:10,938
+when you save.
+
+84
+00:06:11,413 --> 00:06:16,254
+Turn on Format On Save in the settings,
+and you'll never fix spaces by hand again.
+
+85
+00:06:16,979 --> 00:06:21,702
+Two. ESLint. It reads your JavaScript and
+underlines mistakes before you even run
+
+86
+00:06:21,702 --> 00:06:26,424
+it. Like a friend who reads your message
+before you send it.
+
+87
+00:06:27,149 --> 00:06:31,071
+Three. Live Server. Right click your HTML
+file, pick Open with Live Server, and your
+
+88
+00:06:31,071 --> 00:06:34,992
+page opens in the browser.
+
+89
+00:06:35,467 --> 00:06:38,774
+And every time you save, the page reloads
+by itself. No more pressing refresh four
+
+90
+00:06:38,774 --> 00:06:42,080
+hundred times.
+
+91
+00:06:45,630 --> 00:06:49,889
+Next, where your files go. Here's what a
+first project often looks like.
+
+92
+00:06:50,364 --> 00:06:58,161
+final dot html. final 2 dot html. final
+final real dot html. We've all been there.
+
+93
+00:06:59,011 --> 00:07:02,063
+Here's how developers do it. One project
+folder.
+
+94
+00:07:02,538 --> 00:07:05,707
+index dot html sits at the top. It's the
+home page. Servers look for this name
+
+95
+00:07:05,707 --> 00:07:08,876
+first.
+
+96
+00:07:09,351 --> 00:07:11,557
+A css folder, for your styles.
+
+97
+00:07:11,907 --> 00:07:14,336
+A js folder, for your JavaScript.
+
+98
+00:07:14,686 --> 00:07:18,132
+And an assets folder, for images, icons
+and fonts.
+
+99
+00:07:18,857 --> 00:07:22,881
+Why bother? When your project has fifty
+files, you'll know exactly where
+
+100
+00:07:22,881 --> 00:07:26,905
+everything is. And so will anyone who
+reads your code.
+
+101
+00:07:30,455 --> 00:07:34,275
+Last tool, and it's already in your
+browser. Press F12, or right click any
+
+102
+00:07:34,275 --> 00:07:38,095
+page and pick Inspect. That's DevTools.
+
+103
+00:07:38,695 --> 00:07:43,162
+The Elements tab shows the page's HTML.
+That's the DOM tree we just talked about.
+
+104
+00:07:43,162 --> 00:07:47,629
+Hover a line, and that part of the page
+lights up.
+
+105
+00:07:48,104 --> 00:07:51,552
+You can even change the text right there.
+It only changes on your screen. So no, you
+
+106
+00:07:51,552 --> 00:07:54,999
+can't edit your marks.
+
+107
+00:07:55,849 --> 00:07:59,262
+The Console tab is where JavaScript prints
+messages and errors. When something
+
+108
+00:07:59,262 --> 00:08:02,675
+breaks, look here first.
+
+109
+00:08:03,275 --> 00:08:07,767
+And the Network tab shows every request
+the page makes. Reload, and watch them
+
+110
+00:08:07,767 --> 00:08:12,259
+come in. The HTML, the CSS, the images.
+
+111
+00:08:12,734 --> 00:08:16,494
+Each one with its status code. 200, 200,
+200. Remember Part 3? That's it, happening
+
+112
+00:08:16,494 --> 00:08:20,253
+live.
+
+113
+00:08:23,603 --> 00:08:24,493
+Quick recap.
+
+114
+00:08:25,218 --> 00:08:29,672
+One. The client asks and the server
+answers. DNS turns the name into an IP
+
+115
+00:08:29,672 --> 00:08:34,127
+address, and HTTP carries the messages.
+
+116
+00:08:34,852 --> 00:08:38,120
+Two. The browser builds the DOM and the
+CSSOM, joins them, works out the layout,
+
+117
+00:08:38,120 --> 00:08:41,389
+and paints.
+
+118
+00:08:42,114 --> 00:08:45,636
+Three. VS Code with Prettier, ESLint and
+Live Server, a clean folder, and DevTools
+
+119
+00:08:45,636 --> 00:08:49,157
+to look inside.
+
+120
+00:08:50,507 --> 00:08:53,568
+Your task. Open any website, press F12,
+and go to the Network tab. Reload the
+
+121
+00:08:53,568 --> 00:08:56,630
+page.
+
+122
+00:08:57,105 --> 00:09:01,250
+Find the very first request and check its
+status code. Then visit a page that
+
+123
+00:09:01,250 --> 00:09:05,394
+doesn't exist, and find your first 404.
+
+124
+00:09:06,744 --> 00:09:12,762
+Next episode: HTML5 essentials: the right
+tags for every part of a page.
+
+125
+00:09:13,362 --> 00:09:14,201
+See you soon.

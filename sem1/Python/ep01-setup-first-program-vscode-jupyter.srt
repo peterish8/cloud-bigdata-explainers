@@ -1,0 +1,750 @@
+1
+00:00:00,600 --> 00:00:04,780
+Every programmer you've ever heard of
+started with the same tiny program.
+
+2
+00:00:05,255 --> 00:00:07,690
+Two words on a screen. Hello, world.
+
+3
+00:00:08,540 --> 00:00:12,097
+Some of those people went on to build apps
+you use every single day.
+
+4
+00:00:12,697 --> 00:00:14,079
+Today, it's your turn.
+
+5
+00:00:14,929 --> 00:00:18,130
+In the next thirteen minutes, you'll go
+from no Python on your laptop to running
+
+6
+00:00:18,130 --> 00:00:21,330
+your own program in two places.
+
+7
+00:00:21,805 --> 00:00:24,200
+A code editor, and a Jupyter notebook.
+
+8
+00:00:24,800 --> 00:00:28,338
+No experience needed. If you can type, you
+can do this.
+
+9
+00:00:29,688 --> 00:00:33,988
+By the end of this video, you'll have
+Python installed, VS Code set up, your
+
+10
+00:00:33,988 --> 00:00:38,289
+first program running, and a notebook you
+actually understand.
+
+11
+00:00:41,839 --> 00:00:43,058
+So, what is Python?
+
+12
+00:00:43,533 --> 00:00:46,355
+Your computer only understands ones and
+zeros. You don't. And honestly, that's
+
+13
+00:00:46,355 --> 00:00:49,177
+fine.
+
+14
+00:00:49,777 --> 00:00:51,823
+A programming language sits in the middle.
+
+15
+00:00:52,298 --> 00:00:55,484
+You write instructions in something close
+to English, and Python turns them into
+
+16
+00:00:55,484 --> 00:00:58,671
+something the computer can run.
+
+17
+00:00:59,521 --> 00:01:02,551
+Here's how close to English. To show a
+message, you write print, then the
+
+18
+00:01:02,551 --> 00:01:05,581
+message. One line. Done.
+
+19
+00:01:06,306 --> 00:01:09,175
+In C, the same message takes five lines,
+and two of them are about things you
+
+20
+00:01:09,175 --> 00:01:12,044
+haven't learned yet.
+
+21
+00:01:12,894 --> 00:01:17,801
+That's why Python is a favourite first
+language. But it's not just for beginners.
+
+22
+00:01:18,276 --> 00:01:22,084
+Python runs small scripts that rename a
+thousand files for you.
+
+23
+00:01:22,434 --> 00:01:24,735
+It runs big websites, like Instagram.
+
+24
+00:01:25,085 --> 00:01:26,727
+It cleans and studies data.
+
+25
+00:01:27,077 --> 00:01:29,832
+And it's the main language behind today's
+AI.
+
+26
+00:01:30,932 --> 00:01:33,772
+Fun fact. Python isn't named after the
+snake.
+
+27
+00:01:34,247 --> 00:01:37,512
+It's named after Monty Python, a British
+comedy group. Its creator was reading
+
+28
+00:01:37,512 --> 00:01:40,776
+their scripts when he started.
+
+29
+00:01:41,376 --> 00:01:44,588
+So if you came here for snakes, I'm sorry.
+Wrong channel.
+
+30
+00:01:48,138 --> 00:01:52,239
+Let's install it. Open your browser and go
+to python.org.
+
+31
+00:01:52,714 --> 00:01:55,520
+Click Downloads. The site picks the right
+version for your laptop. Click the big
+
+32
+00:01:55,520 --> 00:01:58,325
+yellow button.
+
+33
+00:01:59,050 --> 00:02:03,858
+On a Mac, open the installer and keep
+clicking Continue. That's honestly it.
+
+34
+00:02:04,458 --> 00:02:07,818
+On Windows, stop for one second before you
+click Install.
+
+35
+00:02:08,293 --> 00:02:13,672
+At the bottom there's a small checkbox.
+Add python.exe to PATH. Tick it.
+
+36
+00:02:14,272 --> 00:02:17,056
+This one tiny box causes more first-day
+problems than anything else in this whole
+
+37
+00:02:17,056 --> 00:02:19,841
+course.
+
+38
+00:02:20,941 --> 00:02:23,698
+So what is PATH? When you type a command,
+your computer has to find the program that
+
+39
+00:02:23,698 --> 00:02:26,454
+runs it.
+
+40
+00:02:26,929 --> 00:02:29,500
+PATH is the list of folders it searches.
+Think of it like the contacts on your
+
+41
+00:02:29,500 --> 00:02:32,071
+phone.
+
+42
+00:02:32,546 --> 00:02:37,155
+If Python isn't in the list, you type
+python, and your computer goes: who?
+
+43
+00:02:38,005 --> 00:02:42,137
+Ticking the box adds Python's folder to
+that list. That's all it does.
+
+44
+00:02:43,237 --> 00:02:46,993
+Now let's check that it worked. Open a
+terminal. On Windows, search for Command
+
+45
+00:02:46,993 --> 00:02:50,749
+Prompt. On a Mac, open Terminal.
+
+46
+00:02:51,224 --> 00:02:54,724
+Type python, then a space, then dash dash
+version, and press Enter. On a Mac, type
+
+47
+00:02:54,724 --> 00:02:58,225
+python3 instead.
+
+48
+00:02:59,325 --> 00:03:02,760
+If you see Python 3 and some numbers,
+you're in. Any version that starts with a
+
+49
+00:03:02,760 --> 00:03:06,194
+3 is fine for this course.
+
+50
+00:03:06,919 --> 00:03:10,510
+If it says not recognized, or command not
+found, or Windows opens the Microsoft
+
+51
+00:03:10,510 --> 00:03:14,101
+Store, it's PATH again.
+
+52
+00:03:14,576 --> 00:03:17,689
+Run the installer one more time, and tick
+that box.
+
+53
+00:03:21,239 --> 00:03:23,368
+Next, we need a place to write code.
+
+54
+00:03:23,843 --> 00:03:27,925
+You could write Python in Notepad. You
+could also eat soup with a fork.
+
+55
+00:03:28,775 --> 00:03:32,238
+We'll use VS Code. It's a free code editor
+from Microsoft, and it's what most
+
+56
+00:03:32,238 --> 00:03:35,702
+developers use every day.
+
+57
+00:03:36,177 --> 00:03:41,432
+Download it from code.visualstudio.com and
+install it like any other app.
+
+58
+00:03:42,157 --> 00:03:44,869
+Open it, and click the Extensions icon on
+the left. It looks like four little
+
+59
+00:03:44,869 --> 00:03:47,581
+squares.
+
+60
+00:03:48,056 --> 00:03:51,716
+Search for Python, and install the one
+made by Microsoft.
+
+61
+00:03:52,441 --> 00:03:55,269
+This extension colours your code, points
+out mistakes while you type, and gives you
+
+62
+00:03:55,269 --> 00:03:58,096
+a run button.
+
+63
+00:03:59,196 --> 00:04:02,545
+Now make a folder for this course. Call it
+python-course.
+
+64
+00:04:03,020 --> 00:04:06,603
+In VS Code, click File, then Open Folder,
+and pick it.
+
+65
+00:04:07,078 --> 00:04:10,330
+Make a new file called hello.py. The .py
+at the end tells everyone this is a Python
+
+66
+00:04:10,330 --> 00:04:13,581
+file.
+
+67
+00:04:17,131 --> 00:04:20,905
+Time for your first program. In hello.py,
+type this.
+
+68
+00:04:21,505 --> 00:04:26,779
+print, an open bracket, a quote, Hello,
+world, another quote, and a close bracket.
+
+69
+00:04:27,629 --> 00:04:30,870
+print is a function. A function is a
+ready-made action, and print's action is:
+
+70
+00:04:30,870 --> 00:04:34,112
+show this on the screen.
+
+71
+00:04:34,587 --> 00:04:37,222
+The words inside the quotes are a string.
+String is just the programmer word for
+
+72
+00:04:37,222 --> 00:04:39,857
+text.
+
+73
+00:04:40,707 --> 00:04:44,321
+Save the file. Control S, or Command S on
+a Mac.
+
+74
+00:04:44,796 --> 00:04:48,686
+Now open the terminal inside VS Code.
+Click Terminal, then New Terminal. It
+
+75
+00:04:48,686 --> 00:04:52,576
+opens right inside your folder.
+
+76
+00:04:53,051 --> 00:04:55,976
+Type python hello.py, and press Enter.
+
+77
+00:04:57,826 --> 00:04:58,838
+Hello, world.
+
+78
+00:04:59,688 --> 00:05:03,319
+That's it. You're officially a programmer.
+Go update your LinkedIn.
+
+79
+00:05:04,669 --> 00:05:08,588
+So what actually happened? Python opened
+your file and read it from the top, one
+
+80
+00:05:08,588 --> 00:05:12,506
+line at a time, doing each line as it
+went.
+
+81
+00:05:13,231 --> 00:05:17,366
+Let's add a second line. print, I am
+learning Python. Run it again.
+
+82
+00:05:19,216 --> 00:05:22,086
+Two lines in, two lines out, in the same
+order.
+
+83
+00:05:23,186 --> 00:05:27,180
+Now let's break it on purpose. Change
+print to prnt, with no i.
+
+84
+00:05:28,780 --> 00:05:32,885
+Python stops, and says NameError. Name
+prnt is not defined.
+
+85
+00:05:33,485 --> 00:05:37,941
+Newer Python even asks: did you mean
+print? But it won't fix it for you.
+
+86
+00:05:38,416 --> 00:05:42,230
+Python doesn't guess what you meant. It
+does exactly what you wrote.
+
+87
+00:05:42,830 --> 00:05:47,447
+And see the line number? Errors are not
+insults. They're directions. Read them.
+
+88
+00:05:50,997 --> 00:05:54,168
+Every language has grammar rules. In code,
+we call them syntax. Python has three you
+
+89
+00:05:54,168 --> 00:05:57,339
+need today.
+
+90
+00:05:58,064 --> 00:05:59,967
+Rule one. No semicolons.
+
+91
+00:06:00,442 --> 00:06:03,846
+In C or Java, every line ends with a
+semicolon. In Python, the end of the line
+
+92
+00:06:03,846 --> 00:06:07,249
+is the end.
+
+93
+00:06:07,849 --> 00:06:10,010
+Your little finger can finally relax.
+
+94
+00:06:11,110 --> 00:06:16,958
+Rule two. Indentation matters. Indentation
+means the spaces at the start of a line.
+
+95
+00:06:17,558 --> 00:06:21,163
+Look at this. If age is eighteen or more,
+print, you can vote.
+
+96
+00:06:21,638 --> 00:06:26,150
+Don't worry about if yet. It gets its own
+episode. Just look at the shape.
+
+97
+00:06:26,750 --> 00:06:29,857
+The colon says: a block is coming. The
+four spaces say: this line belongs inside
+
+98
+00:06:29,857 --> 00:06:32,964
+that block.
+
+99
+00:06:33,564 --> 00:06:36,215
+In most languages, spaces are only for
+looks. In Python, they're part of the
+
+100
+00:06:36,215 --> 00:06:38,865
+meaning.
+
+101
+00:06:39,590 --> 00:06:43,055
+Take the spaces away, and Python refuses
+to run. IndentationError. Expected an
+
+102
+00:06:43,055 --> 00:06:46,520
+indented block.
+
+103
+00:06:47,245 --> 00:06:51,466
+Python is that friend who notices when you
+move one thing on their desk.
+
+104
+00:06:52,316 --> 00:06:55,101
+Good news: VS Code adds the four spaces
+for you when you press Enter after a
+
+105
+00:06:55,101 --> 00:06:57,886
+colon.
+
+106
+00:06:58,986 --> 00:07:02,178
+Rule three. Comments. Anything after a
+hash sign is a comment, and Python skips
+
+107
+00:07:02,178 --> 00:07:05,371
+it completely.
+
+108
+00:07:05,971 --> 00:07:09,124
+Comments are notes for humans. Mostly for
+future you, who will have no idea what
+
+109
+00:07:09,124 --> 00:07:12,276
+past you was thinking.
+
+110
+00:07:15,826 --> 00:07:19,539
+Now the second place to run Python: a
+Jupyter notebook.
+
+111
+00:07:20,014 --> 00:07:25,509
+A .py file runs from top to bottom, all in
+one go. A notebook works differently.
+
+112
+00:07:25,984 --> 00:07:30,383
+It's split into small boxes called cells,
+and you run one cell at a time.
+
+113
+00:07:30,858 --> 00:07:34,186
+Each cell shows its result right under it.
+So your code, your notes, and your output
+
+114
+00:07:34,186 --> 00:07:37,514
+all live on one page.
+
+115
+00:07:38,114 --> 00:07:41,544
+That's why people who work with data and
+AI love notebooks. Try something, look at
+
+116
+00:07:41,544 --> 00:07:44,973
+the result, try again.
+
+117
+00:07:46,073 --> 00:07:49,989
+To install it, go to your terminal and
+type pip install notebook.
+
+118
+00:07:50,464 --> 00:07:53,440
+pip is Python's app store. It downloads
+tools that other people wrote, and it came
+
+119
+00:07:53,440 --> 00:07:56,417
+with Python.
+
+120
+00:07:57,017 --> 00:08:00,520
+Then type jupyter notebook. It opens in
+your browser.
+
+121
+00:08:01,245 --> 00:08:05,130
+The other way is Anaconda. It's one big
+download with Python, Jupyter and lots of
+
+122
+00:08:05,130 --> 00:08:09,016
+data tools already inside.
+
+123
+00:08:09,491 --> 00:08:13,300
+If your college lab uses Anaconda, use
+that. Both work.
+
+124
+00:08:14,400 --> 00:08:17,258
+In Jupyter, click New, then Notebook.
+Here's your first cell. Type print, hello
+
+125
+00:08:17,258 --> 00:08:20,117
+from Jupyter.
+
+126
+00:08:20,717 --> 00:08:22,597
+Now press Shift and Enter together.
+
+127
+00:08:23,697 --> 00:08:27,300
+The output shows up right below, and you
+get a fresh cell. You'll press Shift Enter
+
+128
+00:08:27,300 --> 00:08:30,904
+about a thousand times this semester.
+
+129
+00:08:32,004 --> 00:08:35,624
+Cells come in two types. Code cells run
+Python. Markdown cells hold text:
+
+130
+00:08:35,624 --> 00:08:39,245
+headings, notes and lists.
+
+131
+00:08:39,845 --> 00:08:43,077
+Switch a cell to Markdown, type a hash and
+a title, press Shift Enter, and it turns
+
+132
+00:08:43,077 --> 00:08:46,309
+into a clean heading.
+
+133
+00:08:46,909 --> 00:08:50,360
+Use them to explain your code. Your
+teacher will notice.
+
+134
+00:08:53,910 --> 00:08:57,551
+Now the one thing that confuses almost
+everyone with notebooks.
+
+135
+00:08:58,026 --> 00:09:00,787
+See the number next to each cell? That's
+the order the cells were run. Not the
+
+136
+00:09:00,787 --> 00:09:03,549
+order on the page.
+
+137
+00:09:04,149 --> 00:09:09,731
+Say cell one sets x to 5. Cell two prints
+x. You run both. You get 5.
+
+138
+00:09:10,581 --> 00:09:14,931
+Then you go back and change cell one to x
+equals 10. But you don't run it.
+
+139
+00:09:15,531 --> 00:09:18,217
+You run cell two again. It still says 5.
+
+140
+00:09:19,067 --> 00:09:21,872
+Python remembers what you ran, not what
+you see.
+
+141
+00:09:22,722 --> 00:09:25,141
+It's like watching a web series out of
+order, and wondering why the villain is
+
+142
+00:09:25,141 --> 00:09:27,560
+already dead.
+
+143
+00:09:28,660 --> 00:09:33,200
+The fix is one click. Kernel, then Restart
+Kernel and Run All Cells.
+
+144
+00:09:33,675 --> 00:09:38,431
+It wipes Python's memory and runs every
+cell from top to bottom, in order.
+
+145
+00:09:39,031 --> 00:09:43,939
+Do this before you submit anything. It's
+the turn it off and on again of notebooks.
+
+146
+00:09:45,289 --> 00:09:49,171
+Your notebook saves as a .ipynb file. That
+one file keeps your code, your notes and
+
+147
+00:09:49,171 --> 00:09:53,054
+your outputs together.
+
+148
+00:09:53,654 --> 00:09:57,401
+To share it, go to File, then Save and
+Export Notebook As.
+
+149
+00:09:57,876 --> 00:10:02,945
+Pick PDF to print it, or Executable Script
+to get a plain .py file.
+
+150
+00:10:03,545 --> 00:10:08,182
+PDF sometimes needs one extra tool
+installed. If it complains, export as
+
+151
+00:10:08,182 --> 00:10:12,819
+HTML, open it, and print that to PDF.
+
+152
+00:10:16,369 --> 00:10:17,259
+Quick recap.
+
+153
+00:10:17,734 --> 00:10:23,165
+One. Install Python, tick Add to PATH, and
+check it with python dash dash version.
+
+154
+00:10:23,640 --> 00:10:29,572
+Two. Write code in a .py file in VS Code,
+and run it with python and the file name.
+
+155
+00:10:30,047 --> 00:10:35,889
+Three. Indentation is grammar in Python. A
+colon starts a block, and spaces fill it.
+
+156
+00:10:36,364 --> 00:10:40,124
+Four. In Jupyter, Shift Enter runs a cell,
+and the run order matters. Restart and run
+
+157
+00:10:40,124 --> 00:10:43,884
+all before you submit.
+
+158
+00:10:45,234 --> 00:10:48,534
+Your task: make a file called me.py that
+prints your name, your college, and one
+
+159
+00:10:48,534 --> 00:10:51,834
+thing you want to build.
+
+160
+00:10:52,309 --> 00:10:56,218
+Then do the same thing in a notebook, with
+a Markdown title on top.
+
+161
+00:10:57,568 --> 00:11:02,441
+Next episode: variables, data types, and
+every operator Python has.
+
+162
+00:11:03,041 --> 00:11:03,882
+See you soon.
