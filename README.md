@@ -29,7 +29,8 @@ HTML, CSS and JavaScript, from how the web works to talking to real APIs.
 | 1 | How the web works, and setting up VS Code like a pro | 9:17 | [Watch](sem1/Frontend/ep01-how-the-web-works.mp4) | [srt](sem1/Frontend/subtitles/ep01-how-the-web-works.srt) |
 | 2 | HTML5 essentials: semantic tags, forms, tables, media and accessibility | 10:13 | [Watch](sem1/Frontend/ep02-html5-essentials.mp4) | [srt](sem1/Frontend/subtitles/ep02-html5-essentials.srt) |
 | 3 | CSS3 fundamentals: selectors, the box model, position and units | 9:58 | [Watch](sem1/Frontend/ep03-css-fundamentals.mp4) | [srt](sem1/Frontend/subtitles/ep03-css-fundamentals.srt) |
-| 4 | Flexbox and Grid: modern CSS layouts | | coming soon | |
+| 4 | Flexbox and Grid: modern CSS layouts | 9:57 | [Watch](sem1/Frontend/ep04-flexbox-grid.mp4) | [srt](sem1/Frontend/subtitles/ep04-flexbox-grid.srt) |
+| 5 | Responsive design and CSS animations | | coming soon | |
 
 ## GSoC 2027
 
