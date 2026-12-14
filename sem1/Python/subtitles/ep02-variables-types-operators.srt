@@ -1,0 +1,690 @@
+1
+00:00:00,600 --> 00:00:04,369
+Open Python and type 0.1 plus 0.2.
+
+2
+00:00:05,094 --> 00:00:11,457
+You'd expect 0.3. Python says
+0.30000000000000004.
+
+3
+00:00:12,432 --> 00:00:16,815
+Now type 7 divided by 2. You get 3.5.
+Fine.
+
+4
+00:00:17,415 --> 00:00:20,075
+Now 7, two slashes, 2. You get 3.
+
+5
+00:00:21,050 --> 00:00:24,642
+Is Python broken? No. It's doing exactly
+what you asked. You just asked something
+
+6
+00:00:24,642 --> 00:00:28,234
+different from what you think.
+
+7
+00:00:28,959 --> 00:00:31,767
+By the end of this video, you'll know
+exactly why.
+
+8
+00:00:33,267 --> 00:00:36,682
+Last time, in episode 1, you installed
+Python, ran your first program, and used a
+
+9
+00:00:36,682 --> 00:00:40,097
+Jupyter notebook.
+
+10
+00:00:40,697 --> 00:00:44,120
+Today, we learn how Python stores and
+combines data.
+
+11
+00:00:45,220 --> 00:00:49,874
+Today: variables, the four basic types,
+converting between them, and every
+
+12
+00:00:49,874 --> 00:00:54,529
+operator Python has. Yes, every one. Even
+the weird ones.
+
+13
+00:00:58,079 --> 00:01:02,488
+Let's start with the simplest line in
+Python. age equals 19.
+
+14
+00:01:03,088 --> 00:01:06,157
+Most people picture a box called age, with
+19 inside it. That picture is a little bit
+
+15
+00:01:06,157 --> 00:01:09,226
+wrong.
+
+16
+00:01:09,951 --> 00:01:14,565
+Here's the better picture. Python makes
+the value 19 somewhere in memory.
+
+17
+00:01:15,040 --> 00:01:17,959
+Then it sticks a name tag on it. The tag
+says age.
+
+18
+00:01:18,809 --> 00:01:21,861
+A variable is just a name tag stuck on a
+value.
+
+19
+00:01:23,086 --> 00:01:27,892
+Now say age equals 20. Python doesn't open
+a box and swap the number.
+
+20
+00:01:28,367 --> 00:01:31,929
+It makes a new value, 20, and moves the
+tag over to it.
+
+21
+00:01:32,779 --> 00:01:36,146
+And one value can wear two tags. Say
+my_age equals age. Now both names point at
+
+22
+00:01:36,146 --> 00:01:39,512
+the same 20.
+
+23
+00:01:40,737 --> 00:01:43,990
+The equals sign here is not maths. It
+means: take the value on the right, and
+
+24
+00:01:43,990 --> 00:01:47,243
+stick the name on the left.
+
+25
+00:01:47,968 --> 00:01:51,050
+So x equals x plus 1 makes perfect sense
+in Python, and zero sense in your maths
+
+26
+00:01:51,050 --> 00:01:54,131
+class.
+
+27
+00:01:57,681 --> 00:02:00,647
+You can name a variable almost anything.
+Almost.
+
+28
+00:02:01,247 --> 00:02:04,304
+Rule one. Use letters, digits and
+underscores. Nothing else. No spaces, no
+
+29
+00:02:04,304 --> 00:02:07,362
+dashes.
+
+30
+00:02:07,962 --> 00:02:11,318
+Rule two. A name can't start with a digit.
+2nd_place is not allowed. second_place is
+
+31
+00:02:11,318 --> 00:02:14,673
+fine.
+
+32
+00:02:15,523 --> 00:02:19,278
+Rule three. Names are case sensitive. age
+with a small a, and Age with a capital A,
+
+33
+00:02:19,278 --> 00:02:23,034
+are two different variables.
+
+34
+00:02:23,509 --> 00:02:25,206
+They're cousins. They don't talk.
+
+35
+00:02:26,181 --> 00:02:30,200
+Rule four. You can't use Python's own
+keywords, like if, for, or True. Python
+
+36
+00:02:30,200 --> 00:02:34,220
+has thirty five of them, and it wants them
+back.
+
+37
+00:02:35,195 --> 00:02:38,366
+Python programmers write names in small
+letters, with underscores between words,
+
+38
+00:02:38,366 --> 00:02:41,537
+like total_marks.
+
+39
+00:02:42,012 --> 00:02:45,561
+It's called snake case. And this time, the
+snake is real.
+
+40
+00:02:49,111 --> 00:02:53,724
+Every value in Python has a type. The type
+decides what you can do with it.
+
+41
+00:02:54,324 --> 00:02:58,159
+int is a whole number. 19. Minus 4. A
+billion.
+
+42
+00:02:58,634 --> 00:03:03,138
+float is a number with a decimal point.
+3.14. 0.5. Even 2.0 is a float, because of
+
+43
+00:03:03,138 --> 00:03:07,642
+the point.
+
+44
+00:03:08,242 --> 00:03:12,503
+str is text, inside quotes. Single or
+double, both work.
+
+45
+00:03:12,978 --> 00:03:17,005
+And bool is just True or False. Capital T,
+capital F.
+
+46
+00:03:17,980 --> 00:03:21,348
+Not sure what something is? Ask Python.
+type of 19 says int. type of 19 in quotes
+
+47
+00:03:21,348 --> 00:03:24,715
+says str.
+
+48
+00:03:25,315 --> 00:03:27,858
+Same digits, different type. One is a
+number. The other is a picture of a
+
+49
+00:03:27,858 --> 00:03:30,402
+number.
+
+50
+00:03:31,627 --> 00:03:34,886
+Now, that 0.1 plus 0.2 mystery.
+
+51
+00:03:35,361 --> 00:03:39,404
+Your computer stores floats in binary, as
+ones and zeros. And in binary, 0.1 can't
+
+52
+00:03:39,404 --> 00:03:43,447
+be written exactly.
+
+53
+00:03:44,047 --> 00:03:47,844
+It's like one third in decimal. 0.333,
+forever. You have to stop somewhere, so
+
+54
+00:03:47,844 --> 00:03:51,642
+you're a tiny bit off.
+
+55
+00:03:52,242 --> 00:03:56,582
+Add two tiny errors, and now you can see
+them. That's the 4 at the end.
+
+56
+00:03:57,307 --> 00:04:01,364
+Every language does this, not just Python.
+That's why banking apps count money in
+
+57
+00:04:01,364 --> 00:04:05,421
+whole paise, not in rupees with decimals.
+
+58
+00:04:08,971 --> 00:04:12,071
+Changing a value from one type to another
+is called casting. You use the type's name
+
+59
+00:04:12,071 --> 00:04:15,171
+like a function.
+
+60
+00:04:15,771 --> 00:04:18,375
+int of the string 5 gives you the number
+5.
+
+61
+00:04:18,850 --> 00:04:21,577
+str of the number 5 gives you the text 5.
+
+62
+00:04:22,052 --> 00:04:26,026
+float of the string 3.14 gives you 3.14.
+
+63
+00:04:26,876 --> 00:04:29,846
+But int of the word ten gives a
+ValueError. Python can read digits. It
+
+64
+00:04:29,846 --> 00:04:32,816
+can't read your mind.
+
+65
+00:04:33,666 --> 00:04:39,586
+And int of 3.9 gives 3. It doesn't round.
+It just chops off the decimal part.
+
+66
+00:04:40,811 --> 00:04:44,152
+This matters the moment you use input.
+input always gives you a string, even when
+
+67
+00:04:44,152 --> 00:04:47,492
+the user types a number.
+
+68
+00:04:48,092 --> 00:04:52,985
+So the string 18 plus 1 is a TypeError.
+Python won't add text to a number.
+
+69
+00:04:53,585 --> 00:04:56,436
+Wrap the input in int first, and you get
+19.
+
+70
+00:04:57,661 --> 00:05:02,522
+bool works differently. It asks one
+question: is this empty, or zero?
+
+71
+00:05:02,997 --> 00:05:06,090
+Zero, an empty string, an empty list, and
+None are all False. Almost everything else
+
+72
+00:05:06,090 --> 00:05:09,184
+is True.
+
+73
+00:05:09,784 --> 00:05:12,986
+Which means bool of the string False is...
+True. The string isn't empty, and that's
+
+74
+00:05:12,986 --> 00:05:16,188
+all Python checks.
+
+75
+00:05:18,338 --> 00:05:21,968
+Your turn. Pause the video, guess these
+first, then type them in.
+
+76
+00:05:22,443 --> 00:05:24,065
+int of 7.99.
+
+77
+00:05:24,540 --> 00:05:26,478
+str of 10, plus str of 10.
+
+78
+00:05:26,953 --> 00:05:29,352
+bool of a string with just one space in
+it.
+
+79
+00:05:31,452 --> 00:05:36,974
+Answers. 7, the text 1010, and True. A
+space is still something.
+
+80
+00:05:40,524 --> 00:05:43,975
+Now the operators. First, maths. Plus,
+minus, and star for multiply. No surprises
+
+81
+00:05:43,975 --> 00:05:47,425
+there.
+
+82
+00:05:47,900 --> 00:05:51,625
+One slash is normal division, and it
+always gives a float. Even 10 divided by 5
+
+83
+00:05:51,625 --> 00:05:55,350
+gives 2.0.
+
+84
+00:05:55,950 --> 00:05:59,609
+Two slashes is floor division. It divides,
+then rounds down to a whole number. 7
+
+85
+00:05:59,609 --> 00:06:03,268
+floor 2 is 3.
+
+86
+00:06:03,868 --> 00:06:08,338
+Rounds down means towards minus infinity.
+So minus 7 floor 2 is minus 4, not minus
+
+87
+00:06:08,338 --> 00:06:12,808
+3. That one catches everyone.
+
+88
+00:06:13,658 --> 00:06:17,081
+Percent gives the remainder. 7 percent 2
+is 1.
+
+89
+00:06:17,556 --> 00:06:21,088
+The classic use: if n percent 2 is 0, n is
+even.
+
+90
+00:06:21,688 --> 00:06:26,519
+And two stars is power. 2 star star 10 is
+1024.
+
+91
+00:06:27,744 --> 00:06:32,836
+Then the shortcuts. x plus equals 5 means
+x equals x plus 5.
+
+92
+00:06:33,311 --> 00:06:37,567
+Same for minus equals, star equals, slash
+equals, and the rest.
+
+93
+00:06:38,167 --> 00:06:41,408
+And Python has no plus plus. If you come
+from C, you'll try it anyway. Everyone
+
+94
+00:06:41,408 --> 00:06:44,648
+does. It won't work.
+
+95
+00:06:48,198 --> 00:06:53,271
+Comparison operators ask a question, and
+the answer is always True or False.
+
+96
+00:06:53,746 --> 00:06:57,142
+Greater than, less than, greater or equal,
+less or equal.
+
+97
+00:06:57,617 --> 00:07:00,303
+Double equals asks: are these equal?
+Exclamation equals asks: are they
+
+98
+00:07:00,303 --> 00:07:02,989
+different?
+
+99
+00:07:03,589 --> 00:07:08,214
+Don't mix up one equals and two. One
+equals gives. Two equals asks.
+
+100
+00:07:09,439 --> 00:07:12,241
+To join questions, use and, or, and not.
+
+101
+00:07:12,716 --> 00:07:17,078
+and is a strict parent. Both things must
+be True, or the answer is no.
+
+102
+00:07:17,553 --> 00:07:19,928
+or is a chill parent. One True is enough.
+
+103
+00:07:20,403 --> 00:07:22,601
+not just flips it. not True is False.
+
+104
+00:07:23,326 --> 00:07:26,129
+So, can you go to the movie? age is at
+least 18, and you have a ticket. You need
+
+105
+00:07:26,129 --> 00:07:28,932
+both.
+
+106
+00:07:32,482 --> 00:07:35,390
+Bitwise operators look scary. They're not.
+They work on the ones and zeros inside a
+
+107
+00:07:35,390 --> 00:07:38,297
+number.
+
+108
+00:07:38,772 --> 00:07:45,125
+5 in binary is 0 1 0 1. 3 is 0 0 1 1.
+Let's line them up.
+
+109
+00:07:45,850 --> 00:07:50,430
+And, the ampersand, checks each column. It
+gives 1 only where both have a 1. That's 0
+
+110
+00:07:50,430 --> 00:07:55,009
+0 0 1. So 5 and 3 is 1.
+
+111
+00:07:55,859 --> 00:08:01,609
+Or, the straight bar, gives 1 where either
+one has a 1. 0 1 1 1. That's 7.
+
+112
+00:08:02,334 --> 00:08:07,993
+X or, the little hat, gives 1 where
+they're different. 0 1 1 0. That's 6.
+
+113
+00:08:08,843 --> 00:08:13,774
+Left shift slides every bit one place
+left. 0 1 0 1 becomes 1 0 1 0. That's 10.
+
+114
+00:08:13,774 --> 00:08:18,704
+Shifting left doubles a number.
+
+115
+00:08:19,429 --> 00:08:22,768
+Right shift slides them right, and the
+last bit falls off the edge. 0 0 1 0.
+
+116
+00:08:22,768 --> 00:08:26,108
+That's 2.
+
+117
+00:08:26,833 --> 00:08:31,479
+And the squiggle, tilde, flips every bit.
+In Python, tilde 5 is minus 6. The rule
+
+118
+00:08:31,479 --> 00:08:36,125
+is: tilde x is minus x, minus 1.
+
+119
+00:08:36,975 --> 00:08:39,740
+You won't use these every day. But they
+show up in interviews, and in fast, low
+
+120
+00:08:39,740 --> 00:08:42,505
+level code.
+
+121
+00:08:46,055 --> 00:08:49,513
+Last two. in checks if something is inside
+something else.
+
+122
+00:08:49,988 --> 00:08:53,950
+py in python is True. 3 in the list 1, 2,
+3 is True.
+
+123
+00:08:54,800 --> 00:08:59,430
+And then there's is. It looks like double
+equals, but it asks a different question.
+
+124
+00:09:00,030 --> 00:09:03,256
+Double equals asks: same value? is asks:
+same object? The exact same thing in
+
+125
+00:09:03,256 --> 00:09:06,481
+memory?
+
+126
+00:09:07,206 --> 00:09:11,924
+Make a list a, with 1 and 2 in it. And a
+list b, also with 1 and 2.
+
+127
+00:09:12,399 --> 00:09:15,196
+a double equals b is True. Same values.
+
+128
+00:09:15,671 --> 00:09:19,028
+But a is b is False. They're two separate
+lists. Like identical twins. Same face,
+
+129
+00:09:19,028 --> 00:09:22,386
+two different people.
+
+130
+00:09:23,236 --> 00:09:27,202
+Now say c equals a. Remember the name
+tags? c is just a second tag on the same
+
+131
+00:09:27,202 --> 00:09:31,169
+list. So c is a, is True.
+
+132
+00:09:32,019 --> 00:09:34,980
+The rule: use double equals to compare
+values. Use is only for None, like x is
+
+133
+00:09:34,980 --> 00:09:37,941
+None.
+
+134
+00:09:40,091 --> 00:09:42,369
+One more. Pause, and predict first.
+
+135
+00:09:42,844 --> 00:09:44,317
+minus 7 floor 2.
+
+136
+00:09:44,792 --> 00:09:46,855
+6 and 3, with the ampersand.
+
+137
+00:09:47,330 --> 00:09:48,440
+a, in banana.
+
+138
+00:09:50,540 --> 00:09:55,287
+Minus 4, 2, and True. If you got minus 4,
+you were paying attention.
+
+139
+00:09:58,837 --> 00:09:59,727
+Quick recap.
+
+140
+00:10:00,202 --> 00:10:04,837
+One. A variable is a name tag on a value,
+and equals sticks the tag on.
+
+141
+00:10:05,312 --> 00:10:08,254
+Two. The four basic types are int, float,
+str and bool, and you convert with their
+
+142
+00:10:08,254 --> 00:10:11,196
+names.
+
+143
+00:10:11,671 --> 00:10:14,516
+Three. One slash gives a float, two
+slashes round down, and percent gives the
+
+144
+00:10:14,516 --> 00:10:17,360
+remainder.
+
+145
+00:10:17,835 --> 00:10:22,254
+Four. Double equals compares values. is
+checks for the same object.
+
+146
+00:10:23,604 --> 00:10:26,926
+Your task: write a program that asks for a
+birth year with input, converts it with
+
+147
+00:10:26,926 --> 00:10:30,249
+int, and prints the age.
+
+148
+00:10:30,724 --> 00:10:33,778
+Then print True if that age is even, using
+percent.
+
+149
+00:10:35,128 --> 00:10:40,104
+Next episode: if, elif, else, and loops:
+how Python decides and repeats.
+
+150
+00:10:40,704 --> 00:10:41,544
+See you soon.
