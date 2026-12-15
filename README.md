@@ -27,7 +27,7 @@ Introduction to Computer Programming, from installing Python to object-oriented 
 | 9 | Git and GitHub from scratch: commit, push, branch and pull request | 9:45 | [Watch](sem1/Python/ep09-git-github.mp4) | [srt](sem1/Python/subtitles/ep09-git-github.srt) |
 | 10 | Classes and objects: OOP part 1, with encapsulation | 10:08 | [Watch](sem1/Python/ep10-classes-objects.mp4) | [srt](sem1/Python/subtitles/ep10-classes-objects.srt) |
 | 11 | Inheritance and polymorphism: OOP part 2 | 9:50 | [Watch](sem1/Python/ep11-inheritance-polymorphism.mp4) | [srt](sem1/Python/subtitles/ep11-inheritance-polymorphism.srt) |
-| 12 | Magic methods, operator overloading and abstract classes: OOP part 3 | | coming soon | |
+| 12 | Magic methods, operator overloading and abstract classes: OOP part 3 | 9:59 | [Watch](sem1/Python/ep12-magic-methods-abc.mp4) | [srt](sem1/Python/subtitles/ep12-magic-methods-abc.srt) |
 
 ## Frontend from Zero
 

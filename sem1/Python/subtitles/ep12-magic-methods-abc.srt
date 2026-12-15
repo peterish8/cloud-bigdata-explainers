@@ -1,0 +1,644 @@
+1
+00:00:00,600 --> 00:00:02,801
+Two plus three is five. Fine.
+
+2
+00:00:03,276 --> 00:00:07,028
+But the string a b, plus the string c d,
+gives you a b c d. And two lists, plus
+
+3
+00:00:07,028 --> 00:00:10,780
+each other, become one long list.
+
+4
+00:00:11,505 --> 00:00:14,238
+Same plus sign. Three completely different
+jobs. How does Python know which one to
+
+5
+00:00:14,238 --> 00:00:16,971
+do?
+
+6
+00:00:17,572 --> 00:00:21,174
+The answer is a set of special methods,
+with double underscores on both sides.
+
+7
+00:00:21,174 --> 00:00:24,776
+People call them magic methods.
+
+8
+00:00:25,376 --> 00:00:29,932
+Today you'll make plus work for your own
+class, and you'll learn how to force a
+
+9
+00:00:29,932 --> 00:00:34,488
+rule that every class must follow. Last
+piece of OOP. Let's go.
+
+10
+00:00:35,988 --> 00:00:40,043
+Last time, in episode 11, you used
+inheritance and super, and saw
+
+11
+00:00:40,043 --> 00:00:44,097
+polymorphism through overriding and duck
+typing.
+
+12
+00:00:44,697 --> 00:00:47,447
+Today, your classes learn Python's secret
+hooks.
+
+13
+00:00:48,547 --> 00:00:52,082
+By the end, your objects will print
+nicely, work with len and double equals,
+
+14
+00:00:52,082 --> 00:00:55,617
+add together with plus, and you'll build
+an abstract class that nobody can skip the
+
+15
+00:00:55,617 --> 00:00:59,152
+rules of.
+
+16
+00:01:02,702 --> 00:01:06,439
+You've already met one magic method.
+Dunder init. You never call it yourself.
+
+17
+00:01:06,439 --> 00:01:10,176
+Python calls it, when you make an object.
+
+18
+00:01:10,776 --> 00:01:13,766
+All the magic methods work like that.
+They're hooks. Python calls them for you,
+
+19
+00:01:13,766 --> 00:01:16,755
+at the right moment.
+
+20
+00:01:17,355 --> 00:01:22,186
+When you write two plus three, Python
+really runs, two, dot, dunder add, three.
+
+21
+00:01:22,786 --> 00:01:26,654
+Try it in the shell. Type five in
+brackets, dot, dunder add, three, and you
+
+22
+00:01:26,654 --> 00:01:30,523
+get eight. Plus was a method all along.
+
+23
+00:01:31,123 --> 00:01:34,446
+When you write len of x, Python runs x dot
+dunder len.
+
+24
+00:01:34,921 --> 00:01:38,303
+And when you print something, Python looks
+for dunder str.
+
+25
+00:01:38,903 --> 00:01:42,774
+So if your class has these methods, your
+objects can join in. Plus, len, print,
+
+26
+00:01:42,774 --> 00:01:46,645
+double equals. They all start working.
+
+27
+00:01:47,245 --> 00:01:50,651
+That's the whole trick. No new syntax.
+Just methods with special names that
+
+28
+00:01:50,651 --> 00:01:54,057
+Python already knows to look for.
+
+29
+00:01:57,357 --> 00:02:00,054
+Let's start with printing. Here's a simple
+Book class, with a title and a number of
+
+30
+00:02:00,054 --> 00:02:02,750
+pages.
+
+31
+00:02:03,350 --> 00:02:07,298
+Make a book, print it, and you get, Book
+object at, and a weird memory address. We
+
+32
+00:02:07,298 --> 00:02:11,246
+saw this last episode too. Not helpful.
+
+33
+00:02:11,971 --> 00:02:15,531
+Add a method called dunder str. It returns
+a string. Let's say, the title, a comma,
+
+34
+00:02:15,531 --> 00:02:19,091
+and the pages.
+
+35
+00:02:19,691 --> 00:02:22,144
+Now print the book, and you get, Dune,
+four hundred and twelve pages. Much
+
+36
+00:02:22,144 --> 00:02:24,597
+better.
+
+37
+00:02:25,197 --> 00:02:28,517
+dunder str is for people. It's what print
+shows.
+
+38
+00:02:28,992 --> 00:02:34,038
+Its cousin is dunder repr. That one is for
+developers. It's what you see when you
+
+39
+00:02:34,038 --> 00:02:39,085
+type the object in the Python shell, or
+when the object sits inside a list.
+
+40
+00:02:39,810 --> 00:02:43,320
+A good repr looks like the code you'd
+write to make that object again. Book,
+
+41
+00:02:43,320 --> 00:02:46,830
+open bracket, Dune, four twelve.
+
+42
+00:02:47,430 --> 00:02:50,961
+Watch this. Print a list with one book in
+it. Python uses repr, not str, for things
+
+43
+00:02:50,961 --> 00:02:54,492
+inside a list.
+
+44
+00:02:55,092 --> 00:03:00,660
+Easy way to remember. str is the friendly
+name tag. repr is the ID card.
+
+45
+00:03:01,260 --> 00:03:04,789
+And if you only have time to write one,
+write repr. When str is missing, print
+
+46
+00:03:04,789 --> 00:03:08,318
+falls back to repr anyway.
+
+47
+00:03:11,618 --> 00:03:14,586
+Next, len. Try len of a book right now,
+and Python says, object of type Book has
+
+48
+00:03:14,586 --> 00:03:17,554
+no len.
+
+49
+00:03:18,154 --> 00:03:21,618
+Python doesn't know what length means for
+a book. So you tell it.
+
+50
+00:03:22,093 --> 00:03:25,664
+def dunder len, self, and return self dot
+pages.
+
+51
+00:03:26,139 --> 00:03:29,061
+Now len of the book gives four hundred and
+twelve. Your object fits right in with
+
+52
+00:03:29,061 --> 00:03:31,983
+strings and lists.
+
+53
+00:03:32,583 --> 00:03:36,156
+And notice, you never called b dot dunder
+len yourself. You wrote len, like always,
+
+54
+00:03:36,156 --> 00:03:39,730
+and Python found your method.
+
+55
+00:03:40,455 --> 00:03:44,104
+Now equality. Make two books, both called
+Dune, both four twelve pages. Are they
+
+56
+00:03:44,104 --> 00:03:47,753
+equal? Python says, False.
+
+57
+00:03:48,478 --> 00:03:52,426
+Because by default, double equals checks
+if they're the very same object in memory.
+
+58
+00:03:52,426 --> 00:03:56,374
+Two separate books, so, not equal.
+
+59
+00:03:56,974 --> 00:04:01,784
+It's like asking, are these two the same
+person? Not, do they have the same name?
+
+60
+00:04:02,384 --> 00:04:07,184
+Add dunder eq. It takes self and other,
+and returns whether the titles match.
+
+61
+00:04:07,784 --> 00:04:12,356
+Now double equals says True. You decided
+what equal means for your class.
+
+62
+00:04:15,656 --> 00:04:18,594
+Now the big one. Making plus work for your
+own class. This is called operator
+
+63
+00:04:18,594 --> 00:04:21,531
+overloading.
+
+64
+00:04:22,006 --> 00:04:27,167
+Here's a Vector class. It has an x and a
+y. Think of it as an arrow on a graph.
+
+65
+00:04:27,767 --> 00:04:31,422
+Make two vectors, and try to add them.
+Python says, unsupported operand types for
+
+66
+00:04:31,422 --> 00:04:35,077
+plus. It has no idea.
+
+67
+00:04:35,802 --> 00:04:38,510
+So we add dunder add. It takes self and
+other.
+
+68
+00:04:38,985 --> 00:04:43,286
+Inside, it makes a brand new Vector. Its x
+is the two x's added, and its y is the two
+
+69
+00:04:43,286 --> 00:04:47,586
+y's added. Then it returns it.
+
+70
+00:04:48,311 --> 00:04:53,312
+Now, two comma three, plus, one comma
+five, gives Vector three comma eight.
+
+71
+00:04:53,912 --> 00:04:56,556
+That's operator overloading. You gave the
+plus sign a new meaning, just for your
+
+72
+00:04:56,556 --> 00:04:59,201
+class.
+
+73
+00:04:59,676 --> 00:05:04,036
+And plus isn't special. Minus is dunder
+sub. Times is dunder mul. Less than is
+
+74
+00:05:04,036 --> 00:05:08,396
+dunder lt. Same idea every time.
+
+75
+00:05:08,996 --> 00:05:12,762
+One tip. Return a new object. Don't change
+self. Two plus three doesn't change the
+
+76
+00:05:12,762 --> 00:05:16,529
+two. Your vectors shouldn't either.
+
+77
+00:05:19,829 --> 00:05:21,762
+Last idea. Abstraction.
+
+78
+00:05:22,237 --> 00:05:26,017
+Say you're building a drawing app. Every
+shape must be able to tell you its area.
+
+79
+00:05:26,017 --> 00:05:29,797
+Circles, squares, triangles, all of them.
+
+80
+00:05:30,397 --> 00:05:35,487
+But what's the area of just a shape? No
+idea. A plain shape is too vague to draw.
+
+81
+00:05:36,087 --> 00:05:39,304
+Shape is like the word fruit. You can buy
+a mango, or a banana. But no shop sells
+
+82
+00:05:39,304 --> 00:05:42,521
+you just, a fruit.
+
+83
+00:05:43,121 --> 00:05:47,662
+So we make Shape an abstract class. It's a
+rule book, not a real thing.
+
+84
+00:05:48,137 --> 00:05:51,266
+From a b c, import A B C and
+abstractmethod. A B C stands for abstract
+
+85
+00:05:51,266 --> 00:05:54,396
+base class.
+
+86
+00:05:54,996 --> 00:05:58,501
+class Shape, with A B C in brackets. Then
+put at abstractmethod above def area. The
+
+87
+00:05:58,501 --> 00:06:02,006
+body is just pass.
+
+88
+00:06:02,606 --> 00:06:08,038
+Now try to make a Shape. Python refuses.
+Can't instantiate abstract class Shape.
+
+89
+00:06:08,638 --> 00:06:12,495
+Instantiate is just a fancy word for, make
+an object from.
+
+90
+00:06:12,970 --> 00:06:16,434
+Now a Square that inherits Shape, but
+forgets to write area. Python refuses that
+
+91
+00:06:16,434 --> 00:06:19,899
+too. You broke the rule.
+
+92
+00:06:20,499 --> 00:06:25,487
+Write area properly, side times side, and
+now Square works. Same for Circle.
+
+93
+00:06:26,087 --> 00:06:28,842
+Loop over a square and a circle, and print
+each area. Nine, and twelve point five
+
+94
+00:06:28,842 --> 00:06:31,598
+six.
+
+95
+00:06:32,198 --> 00:06:36,756
+So the abstract class is a promise.
+Anything that calls itself a Shape is
+
+96
+00:06:36,756 --> 00:06:41,314
+guaranteed to have an area. You can trust
+it in a loop without checking.
+
+97
+00:06:44,614 --> 00:06:49,535
+Let's build something small that uses the
+magic methods together. A Money class.
+
+98
+00:06:50,010 --> 00:06:51,779
+It holds an amount in rupees.
+
+99
+00:06:52,254 --> 00:06:55,741
+dunder add returns a new Money, with both
+amounts added.
+
+100
+00:06:56,216 --> 00:07:00,409
+dunder eq compares the amounts. dunder str
+shows it like, R s one fifty. And dunder
+
+101
+00:07:00,409 --> 00:07:04,602
+repr shows the code version.
+
+102
+00:07:05,202 --> 00:07:10,240
+Now lunch is a hundred and twenty, chai is
+thirty, and total is lunch plus chai.
+
+103
+00:07:10,840 --> 00:07:15,278
+Run it. Print total gives R s one fifty.
+total double equals Money one fifty is
+
+104
+00:07:15,278 --> 00:07:19,715
+True. And the list shows the repr of each.
+
+105
+00:07:20,440 --> 00:07:24,879
+Your own class now behaves like a built in
+type. That's the moment OOP stops feeling
+
+106
+00:07:24,879 --> 00:07:29,318
+like homework and starts feeling like a
+superpower.
+
+107
+00:07:32,618 --> 00:07:36,898
+And with that, you've seen all four
+pillars of object oriented programming.
+
+108
+00:07:37,373 --> 00:07:40,165
+Encapsulation. Keep data inside, and guard
+it with methods. That was the bank
+
+109
+00:07:40,165 --> 00:07:42,957
+account.
+
+110
+00:07:43,557 --> 00:07:49,211
+Inheritance. A child class reuses what the
+parent has. That was Animal and Dog.
+
+111
+00:07:49,811 --> 00:07:52,929
+Polymorphism. One call, different
+behaviour for each object. That was speak,
+
+112
+00:07:52,929 --> 00:07:56,047
+and today, plus.
+
+113
+00:07:56,647 --> 00:07:59,458
+Abstraction. Hide the details, and force
+the rules everyone must follow. That was
+
+114
+00:07:59,458 --> 00:08:02,269
+Shape.
+
+115
+00:08:02,869 --> 00:08:06,499
+Four big words. Four small ideas. You know
+all of them now.
+
+116
+00:08:09,799 --> 00:08:11,868
+Three mistakes almost everyone makes.
+
+117
+00:08:12,343 --> 00:08:17,759
+One. Printing inside dunder str, instead
+of returning. Python says, dunder str
+
+118
+00:08:17,759 --> 00:08:23,175
+returned non string. str must return the
+text, not print it.
+
+119
+00:08:23,900 --> 00:08:27,612
+Two. Forgetting return in dunder add. Then
+a plus b quietly gives None, and you only
+
+120
+00:08:27,612 --> 00:08:31,324
+find out three lines later.
+
+121
+00:08:32,049 --> 00:08:35,878
+Three. Comparing with the wrong type.
+Money of five double equals five crashes,
+
+122
+00:08:35,878 --> 00:08:39,707
+because the number five has no rupees.
+
+123
+00:08:41,732 --> 00:08:43,803
+Your turn. Pause, and try these.
+
+124
+00:08:44,278 --> 00:08:46,812
+Make a class Point, with an x and a y.
+
+125
+00:08:47,287 --> 00:08:52,136
+Give it a repr that shows, Point, x, y,
+and an eq that checks both numbers.
+
+126
+00:08:52,611 --> 00:08:56,149
+Then add dunder add, so two points add up
+into a new point.
+
+127
+00:08:58,249 --> 00:09:01,402
+Bonus. Make an abstract class Animal with
+an abstract speak, and two animals that
+
+128
+00:09:01,402 --> 00:09:04,555
+follow the rule.
+
+129
+00:09:08,105 --> 00:09:08,996
+Quick recap.
+
+130
+00:09:09,471 --> 00:09:13,436
+One. Magic methods are hooks Python calls
+for you. str and repr for printing, len
+
+131
+00:09:13,436 --> 00:09:17,401
+for length, eq for double equals.
+
+132
+00:09:17,876 --> 00:09:22,483
+Two. dunder add teaches plus a new trick.
+That's operator overloading.
+
+133
+00:09:22,958 --> 00:09:28,927
+Three. A B C plus at abstractmethod makes
+a rule that every child class must follow.
+
+134
+00:09:30,277 --> 00:09:33,759
+Your task: make a class Playlist that
+holds a list of songs.
+
+135
+00:09:34,234 --> 00:09:38,917
+Give it len, a nice str, and make plus
+join two playlists into one.
+
+136
+00:09:40,017 --> 00:09:44,960
+And that's the whole Python series.
+Variables, loops, functions, files, Git,
+
+137
+00:09:44,960 --> 00:09:49,903
+and now objects. Keep building small
+things, one file at a time.
+
+138
+00:09:51,253 --> 00:09:54,278
+That's the end of this series. Thanks for
+learning with me.
+
+139
+00:09:54,878 --> 00:09:55,719
+See you soon.
