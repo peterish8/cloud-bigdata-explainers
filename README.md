@@ -48,7 +48,7 @@ HTML, CSS and JavaScript, from how the web works to talking to real APIs.
 | 11 | Forms, validation and browser storage | 9:53 | [Watch](sem1/Frontend/ep11-forms-storage.mp4) | [srt](sem1/Frontend/subtitles/ep11-forms-storage.srt) |
 | 12 | The event loop, callbacks and promises | 9:08 | [Watch](sem1/Frontend/ep12-event-loop.mp4) | [srt](sem1/Frontend/subtitles/ep12-event-loop.srt) |
 | 13 | async/await and fetch: talking to real APIs | 9:29 | [Watch](sem1/Frontend/ep13-async-fetch.mp4) | [srt](sem1/Frontend/subtitles/ep13-async-fetch.srt) |
-| 14 | Modules, npm, Vite and making your site fast | | coming soon | |
+| 14 | Modules, npm, Vite and making your site fast | 9:22 | [Watch](sem1/Frontend/ep14-modules-vite-speed.mp4) | [srt](sem1/Frontend/subtitles/ep14-modules-vite-speed.srt) |
 
 ## GSoC 2027
 

@@ -1,0 +1,556 @@
+1
+00:00:00,600 --> 00:00:05,894
+Your site works on your laptop. Fast wifi,
+fast machine, everything's perfect.
+
+2
+00:00:06,494 --> 00:00:10,758
+Now open it on an old phone, on a train,
+with one bar of signal. Suddenly it takes
+
+3
+00:00:10,758 --> 00:00:15,023
+eight seconds, and people leave after
+three.
+
+4
+00:00:15,747 --> 00:00:19,288
+Today, we ship it, and make it fast.
+Organise code with modules, build it with
+
+5
+00:00:19,288 --> 00:00:22,829
+Vite, and score it with Lighthouse.
+
+6
+00:00:24,579 --> 00:00:29,357
+Last time, in episode 13, you fetched real
+data with async and await, built URLs with
+
+7
+00:00:29,357 --> 00:00:34,135
+query strings, and ran requests in
+parallel.
+
+8
+00:00:34,735 --> 00:00:36,846
+Today, we ship it, and make it fast.
+
+9
+00:00:37,946 --> 00:00:42,833
+By the end, you'll split code into
+modules, set up a real project with npm
+
+10
+00:00:42,833 --> 00:00:47,720
+and Vite, keep secrets out of GitHub, and
+make a slow page load fast.
+
+11
+00:00:51,270 --> 00:00:55,305
+So far, all our JavaScript lived in one
+file. That's fine for a to do list. But a
+
+12
+00:00:55,305 --> 00:00:59,340
+real app in one file is like keeping all
+your clothes, books and snacks in one
+
+13
+00:00:59,340 --> 00:01:03,375
+giant bag.
+
+14
+00:01:04,100 --> 00:01:07,910
+Modules let you split code into small
+files, each with one job. And each file
+
+15
+00:01:07,910 --> 00:01:11,721
+decides what it shares with the others.
+
+16
+00:01:12,571 --> 00:01:17,473
+In math dot js, you write export before a
+function. Now other files are allowed to
+
+17
+00:01:17,473 --> 00:01:22,375
+use it. Everything without export stays
+private to that file.
+
+18
+00:01:23,225 --> 00:01:26,354
+In main dot js, you import it, with curly
+braces and the file path. Then use it like
+
+19
+00:01:26,354 --> 00:01:29,484
+normal.
+
+20
+00:01:30,334 --> 00:01:34,637
+A file can also have one default export,
+its main thing. You import that without
+
+21
+00:01:34,637 --> 00:01:38,940
+curly braces, and you can name it whatever
+you like.
+
+22
+00:01:39,790 --> 00:01:44,937
+To make the browser understand imports,
+add type equals module to your script tag.
+
+23
+00:01:44,937 --> 00:01:50,085
+Module scripts also run after the page is
+parsed, like defer, and they keep their
+
+24
+00:01:50,085 --> 00:01:55,232
+variables to themselves. No more
+accidental globals.
+
+25
+00:01:56,082 --> 00:02:00,350
+And remember top level await from last
+episode? This is where it works. At the
+
+26
+00:02:00,350 --> 00:02:04,618
+top of a module, you can await without an
+async function.
+
+27
+00:02:07,668 --> 00:02:11,528
+You don't have to write everything
+yourself. Millions of developers share
+
+28
+00:02:11,528 --> 00:02:15,388
+code as packages. A date formatter, a
+chart library, a confetti cannon. Yes,
+
+29
+00:02:15,388 --> 00:02:19,248
+that exists.
+
+30
+00:02:19,973 --> 00:02:24,080
+npm, the node package manager, downloads
+them for you. It comes with Node, which
+
+31
+00:02:24,080 --> 00:02:28,188
+you install once from the Node website.
+
+32
+00:02:29,038 --> 00:02:33,414
+In a new folder, run npm init, dash y. It
+creates package dot json. Think of it as
+
+33
+00:02:33,414 --> 00:02:37,790
+your project's ID card. Its name, its
+scripts, and the list of packages it
+
+34
+00:02:37,790 --> 00:02:42,166
+depends on.
+
+35
+00:02:43,016 --> 00:02:47,864
+It also holds scripts. Little shortcuts
+with names like dev and build, that you
+
+36
+00:02:47,864 --> 00:02:52,711
+run with npm run, and the name. We'll use
+them in a minute.
+
+37
+00:02:53,561 --> 00:02:58,812
+Then run npm install, and a package name.
+npm downloads it into a folder called node
+
+38
+00:02:58,812 --> 00:03:04,064
+modules, and writes it into package dot
+json.
+
+39
+00:03:04,914 --> 00:03:08,238
+node modules gets big. Really big. It's a
+famous joke that it's the heaviest object
+
+40
+00:03:08,238 --> 00:03:11,562
+in the universe.
+
+41
+00:03:12,412 --> 00:03:17,266
+So never commit node modules to GitHub.
+Put it in a file called dot gitignore.
+
+42
+00:03:17,266 --> 00:03:22,120
+Anyone who clones your project just runs
+npm install, and package dot json tells
+
+43
+00:03:22,120 --> 00:03:26,974
+npm exactly what to fetch.
+
+44
+00:03:30,024 --> 00:03:33,056
+Now the tool that ties it all together.
+Vite. It's French for fast, and it lives
+
+45
+00:03:33,056 --> 00:03:36,087
+up to the name.
+
+46
+00:03:36,812 --> 00:03:41,602
+Run npm create vite, at latest. Pick a
+name, pick vanilla, pick JavaScript. Then
+
+47
+00:03:41,602 --> 00:03:46,391
+cd into the folder, and npm install.
+
+48
+00:03:47,241 --> 00:03:52,786
+Run npm run dev. Vite starts a local
+server, usually at localhost five one
+
+49
+00:03:52,786 --> 00:03:58,332
+seven three. Open it, change your code,
+hit save, and the page updates instantly.
+
+50
+00:03:58,332 --> 00:04:03,877
+No refresh button. It feels like magic,
+the first time.
+
+51
+00:04:04,727 --> 00:04:09,731
+When you're ready to ship, run npm run
+build. Vite bundles and shrinks everything
+
+52
+00:04:09,731 --> 00:04:14,735
+into a folder called dist. That's the
+folder you upload to a host.
+
+53
+00:04:15,585 --> 00:04:18,771
+And npm run preview lets you test that
+final build on your laptop, before the
+
+54
+00:04:18,771 --> 00:04:21,956
+world sees it.
+
+55
+00:04:22,806 --> 00:04:26,541
+Try it. Create a Vite project, run the dev
+server, and change the heading text. Watch
+
+56
+00:04:26,541 --> 00:04:30,276
+it update the moment you save.
+
+57
+00:04:33,826 --> 00:04:37,078
+Some APIs need a key, like a password for
+your app. Where do you put it? Definitely
+
+58
+00:04:37,078 --> 00:04:40,329
+not straight in your code.
+
+59
+00:04:41,054 --> 00:04:46,507
+Put it in a file called dot env. One line,
+the name, an equals sign, and the value.
+
+60
+00:04:47,357 --> 00:04:51,616
+In Vite, the name must start with VITE
+underscore. Then you read it with import
+
+61
+00:04:51,616 --> 00:04:55,876
+dot meta dot env, and the name. Vite only
+shares variables with that prefix, so
+
+62
+00:04:55,876 --> 00:05:00,135
+other secrets on your machine stay hidden.
+
+63
+00:05:00,985 --> 00:05:05,220
+And add dot env to dot gitignore, right
+now, before your first commit. Bots scan
+
+64
+00:05:05,220 --> 00:05:09,456
+GitHub all day looking for keys. People
+have woken up to huge cloud bills because
+
+65
+00:05:09,456 --> 00:05:13,691
+of one pushed file.
+
+66
+00:05:14,541 --> 00:05:19,558
+One honest warning. Anything in your
+frontend code ends up in the user's
+
+67
+00:05:19,558 --> 00:05:24,576
+browser. Anyone can open dev tools and
+read it. So truly secret keys, like
+
+68
+00:05:24,576 --> 00:05:29,593
+payment keys, belong on a server, never in
+frontend code.
+
+69
+00:05:32,643 --> 00:05:36,087
+Now, speed. Every extra second of loading,
+more people give up. And Google ranks
+
+70
+00:05:36,087 --> 00:05:39,531
+faster pages higher.
+
+71
+00:05:40,256 --> 00:05:45,148
+The biggest win is usually images. A photo
+straight from a phone can be five
+
+72
+00:05:45,148 --> 00:05:50,041
+megabytes. Your page shows it in a box
+three hundred pixels wide.
+
+73
+00:05:50,891 --> 00:05:56,269
+So resize it to the size you actually
+show, and save it as WebP. Same picture,
+
+74
+00:05:56,269 --> 00:06:01,647
+often a tenth of the size. Free tools like
+Squoosh do it in the browser.
+
+75
+00:06:02,497 --> 00:06:06,945
+Next, lazy loading. Add loading equals
+lazy to images further down the page. The
+
+76
+00:06:06,945 --> 00:06:11,393
+browser only downloads them when you
+scroll near. Why load the footer photo for
+
+77
+00:06:11,393 --> 00:06:15,841
+someone who never scrolls that far?
+
+78
+00:06:16,691 --> 00:06:20,678
+And always give images a width and a
+height, so the page saves their space
+
+79
+00:06:20,678 --> 00:06:24,666
+before they arrive. Otherwise the text
+jumps around while you're reading. Very
+
+80
+00:06:24,666 --> 00:06:28,653
+annoying. We'll measure that in a moment.
+
+81
+00:06:29,503 --> 00:06:33,587
+Vite's build also helps. It minifies your
+code, removing spaces and shortening
+
+82
+00:06:33,587 --> 00:06:37,672
+names, and bundles many files into a few.
+Fewer, smaller files mean fewer trips to
+
+83
+00:06:37,672 --> 00:06:41,756
+the server.
+
+84
+00:06:42,606 --> 00:06:47,366
+And fonts count too. Every font weight is
+another download. Two weights is usually
+
+85
+00:06:47,366 --> 00:06:52,126
+plenty. Nobody needs ultra light italic
+for a to do app.
+
+86
+00:06:55,176 --> 00:06:58,877
+So how do you know it's fast? Open dev
+tools, find the Lighthouse tab, and click
+
+87
+00:06:58,877 --> 00:07:02,578
+analyse. It loads your page like a slow
+phone would, and gives you scores out of a
+
+88
+00:07:02,578 --> 00:07:06,279
+hundred.
+
+89
+00:07:07,004 --> 00:07:09,497
+Google's Core Web Vitals are three
+numbers.
+
+90
+00:07:10,097 --> 00:07:14,311
+LCP, Largest Contentful Paint. How long
+until the biggest thing on screen appears.
+
+91
+00:07:14,311 --> 00:07:18,525
+Aim for under two and a half seconds.
+
+92
+00:07:19,375 --> 00:07:23,704
+INP, Interaction to Next Paint. When you
+tap a button, how quickly the page reacts.
+
+93
+00:07:23,704 --> 00:07:28,034
+Under two hundred milliseconds feels
+instant.
+
+94
+00:07:28,884 --> 00:07:32,885
+And CLS, Cumulative Layout Shift. How much
+things jump around while loading. You know
+
+95
+00:07:32,885 --> 00:07:36,885
+when you go to tap a link, an ad loads,
+and you tap the wrong thing? That. Aim for
+
+96
+00:07:36,885 --> 00:07:40,886
+nearly zero.
+
+97
+00:07:41,736 --> 00:07:47,308
+Each fix we just did moves a score.
+Smaller images help LCP. Width and height
+
+98
+00:07:47,308 --> 00:07:52,881
+fix CLS. Less JavaScript on the main
+thread helps INP.
+
+99
+00:07:53,731 --> 00:07:58,326
+And always check the mobile score, not
+just desktop. Most of your visitors are on
+
+100
+00:07:58,326 --> 00:08:02,920
+phones. Probably that same old phone, on
+that same train.
+
+101
+00:08:03,770 --> 00:08:07,196
+Try it. Run Lighthouse on a site you use
+every day. Then run it on your own
+
+102
+00:08:07,196 --> 00:08:10,623
+project. Don't take it personally.
+
+103
+00:08:13,973 --> 00:08:14,863
+Quick recap.
+
+104
+00:08:15,588 --> 00:08:20,509
+One. Modules use export and import, with
+type equals module. npm installs packages,
+
+105
+00:08:20,509 --> 00:08:25,430
+and package dot json remembers them.
+
+106
+00:08:26,155 --> 00:08:30,448
+Two. Vite gives you a dev server and a
+build. Secrets go in dot env with the VITE
+
+107
+00:08:30,448 --> 00:08:34,740
+prefix, and dot env goes in dot gitignore.
+
+108
+00:08:35,465 --> 00:08:39,439
+Three. Resize images, use WebP and lazy
+loading, and check LCP, INP and CLS with
+
+109
+00:08:39,439 --> 00:08:43,413
+Lighthouse.
+
+110
+00:08:44,763 --> 00:08:48,070
+Your task. Move your weather app from last
+episode into a Vite project, split into at
+
+111
+00:08:48,070 --> 00:08:51,376
+least two modules.
+
+112
+00:08:51,851 --> 00:08:55,003
+Then run Lighthouse, fix the worst score,
+and run it again.
+
+113
+00:08:58,353 --> 00:09:03,046
+And that's the end of the Frontend series.
+Fourteen episodes. From what happens when
+
+114
+00:09:03,046 --> 00:09:07,740
+you type a web address, to a fast app that
+talks to real servers.
+
+115
+00:09:08,590 --> 00:09:12,237
+The best way to keep it now is to build
+something. A portfolio, a tool for your
+
+116
+00:09:12,237 --> 00:09:15,884
+class, anything you'd actually use.
+
+117
+00:09:16,984 --> 00:09:18,303
+Thanks for learning with me.
+
+118
+00:09:19,154 --> 00:09:19,994
+See you soon.
