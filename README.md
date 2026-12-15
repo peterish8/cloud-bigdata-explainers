@@ -24,7 +24,8 @@ Introduction to Computer Programming, from installing Python to object-oriented 
 | 6 | Sets and dictionaries: fast lookups in Python | 9:51 | [Watch](sem1/Python/ep06-sets-dicts.mp4) | [srt](sem1/Python/subtitles/ep06-sets-dicts.srt) |
 | 7 | Files and exceptions: saving data and handling errors | 9:54 | [Watch](sem1/Python/ep07-files-exceptions.mp4) | [srt](sem1/Python/subtitles/ep07-files-exceptions.srt) |
 | 8 | Modules, pip and Python's built-in libraries | 10:02 | [Watch](sem1/Python/ep08-modules-pip-libraries.mp4) | [srt](sem1/Python/subtitles/ep08-modules-pip-libraries.srt) |
-| 9 | Git and GitHub from scratch: commit, push, branch and pull request | | coming soon | |
+| 9 | Git and GitHub from scratch: commit, push, branch and pull request | 9:45 | [Watch](sem1/Python/ep09-git-github.mp4) | [srt](sem1/Python/subtitles/ep09-git-github.srt) |
+| 10 | Classes and objects: OOP part 1, with encapsulation | | coming soon | |
 
 ## Frontend from Zero
 

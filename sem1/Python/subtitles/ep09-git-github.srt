@@ -1,0 +1,654 @@
+1
+00:00:00,600 --> 00:00:03,902
+It's two in the morning. Your project
+worked at midnight. You changed one small
+
+2
+00:00:03,902 --> 00:00:07,204
+thing, and now nothing runs.
+
+3
+00:00:07,804 --> 00:00:11,493
+You press undo forty times. It doesn't go
+back far enough.
+
+4
+00:00:12,218 --> 00:00:15,990
+So you start saving copies. project final.
+project final two. project final, really
+
+5
+00:00:15,990 --> 00:00:19,763
+final, this time.
+
+6
+00:00:20,613 --> 00:00:24,878
+There's a better way, and nearly every
+software team on the planet uses it.
+
+7
+00:00:25,478 --> 00:00:29,047
+Today, you get a time machine for your
+code. It's called Git.
+
+8
+00:00:30,547 --> 00:00:35,206
+Last time, in episode 8, you imported
+modules, made your own, installed packages
+
+9
+00:00:35,206 --> 00:00:39,866
+with pip, and used math, random, datetime
+and os.
+
+10
+00:00:40,466 --> 00:00:42,835
+Today, you get a time machine for your
+code.
+
+11
+00:00:43,935 --> 00:00:48,184
+By the end, you'll save snapshots of your
+code, jump back to any of them, try ideas
+
+12
+00:00:48,184 --> 00:00:52,432
+on a safe copy, and put your project on
+GitHub.
+
+13
+00:00:55,982 --> 00:00:58,778
+First, two names that sound the same, but
+aren't.
+
+14
+00:00:59,253 --> 00:01:03,188
+Git is a program on your laptop. It keeps
+the full history of your project, every
+
+15
+00:01:03,188 --> 00:01:07,122
+saved version, even with no internet.
+
+16
+00:01:07,722 --> 00:01:11,410
+GitHub is a website. It keeps a copy of
+that history online, so you can back it
+
+17
+00:01:11,410 --> 00:01:15,099
+up, share it, and work with other people.
+
+18
+00:01:15,699 --> 00:01:19,816
+Think of Git as your camera, and GitHub as
+the photo album online.
+
+19
+00:01:20,416 --> 00:01:26,069
+You can use Git without GitHub. But GitHub
+without Git is an album with no photos.
+
+20
+00:01:29,369 --> 00:01:34,246
+A project that Git watches is called a
+repository. Repo, for short.
+
+21
+00:01:34,721 --> 00:01:38,512
+Before anything else, tell Git who you
+are. You do this once per laptop. git
+
+22
+00:01:38,512 --> 00:01:42,302
+config, dash dash global, user dot name,
+and your name. Then the same for user dot
+
+23
+00:01:42,302 --> 00:01:46,093
+email.
+
+24
+00:01:46,818 --> 00:01:51,144
+Now open the terminal inside your project
+folder, and type git init.
+
+25
+00:01:51,744 --> 00:01:56,254
+Git says, initialized empty Git
+repository. It made a hidden folder called
+
+26
+00:01:56,254 --> 00:02:00,763
+dot git, where all the history lives.
+Don't touch it.
+
+27
+00:02:01,488 --> 00:02:04,194
+Next, git status. This is the command
+you'll type most. It tells you what's
+
+28
+00:02:04,194 --> 00:02:06,901
+going on.
+
+29
+00:02:07,501 --> 00:02:10,468
+Right now it says app dot py is untracked.
+Git can see the file, but it isn't saving
+
+30
+00:02:10,468 --> 00:02:13,434
+it yet.
+
+31
+00:02:14,159 --> 00:02:17,432
+And if a project already lives on GitHub,
+git clone and its link downloads the whole
+
+32
+00:02:17,432 --> 00:02:20,704
+thing, history and all.
+
+33
+00:02:24,004 --> 00:02:26,391
+Saving a version in Git takes two steps.
+
+34
+00:02:26,866 --> 00:02:29,878
+Think of moving house. First you put
+things in a box. Then you seal the box,
+
+35
+00:02:29,878 --> 00:02:32,889
+and write a label on it.
+
+36
+00:02:33,489 --> 00:02:39,149
+git add app dot py puts the file in the
+box. Git calls that box the staging area.
+
+37
+00:02:39,749 --> 00:02:44,290
+git commit dash m, and a message, seals
+the box. That's a commit. A saved snapshot
+
+38
+00:02:44,290 --> 00:02:48,832
+of your project, with a label that says
+what changed.
+
+39
+00:02:49,557 --> 00:02:53,825
+Git replies with a short code, like nine
+three zero d a e d. That's the commit's
+
+40
+00:02:53,825 --> 00:02:58,093
+ID. Every snapshot gets its own.
+
+41
+00:02:58,818 --> 00:03:01,564
+Change a line, add it, and commit again.
+Now you have two snapshots, one after the
+
+42
+00:03:01,564 --> 00:03:04,311
+other.
+
+43
+00:03:04,911 --> 00:03:08,578
+Type git status now, and it says, nothing
+to commit, working tree clean. That's Git
+
+44
+00:03:08,578 --> 00:03:12,245
+for, relax, everything's saved.
+
+45
+00:03:12,970 --> 00:03:17,116
+git log, dash dash oneline, shows your
+history. Newest on top.
+
+46
+00:03:17,716 --> 00:03:21,228
+Write messages your future self can
+understand. Say hello world, good. Stuff,
+
+47
+00:03:21,228 --> 00:03:24,741
+bad. Fixed it, very bad.
+
+48
+00:03:28,041 --> 00:03:29,735
+Now, the time machine part.
+
+49
+00:03:30,210 --> 00:03:34,068
+Say you edit app dot py, and break it. You
+haven't committed yet.
+
+50
+00:03:34,668 --> 00:03:37,714
+git diff shows exactly what you changed.
+Red lines were taken out. Green lines were
+
+51
+00:03:37,714 --> 00:03:40,760
+put in.
+
+52
+00:03:41,360 --> 00:03:44,746
+Don't like it? git restore app dot py
+throws your changes away, and puts back
+
+53
+00:03:44,746 --> 00:03:48,132
+the last committed version.
+
+54
+00:03:48,857 --> 00:03:52,472
+Careful, though. The changes you throw
+away are gone for good.
+
+55
+00:03:53,072 --> 00:03:56,164
+And to look at an older snapshot, git
+checkout and its ID takes your whole
+
+56
+00:03:56,164 --> 00:03:59,257
+folder back to that moment.
+
+57
+00:03:59,857 --> 00:04:04,244
+git switch main brings you back to the
+present. Marty McFly would be proud.
+
+58
+00:04:07,544 --> 00:04:10,906
+So far, everything is on your laptop. If
+your laptop falls into a cup of chai, the
+
+59
+00:04:10,906 --> 00:04:14,269
+history goes with it.
+
+60
+00:04:14,869 --> 00:04:17,752
+On GitHub, click new repository, give it a
+name, and create it. GitHub gives you a
+
+61
+00:04:17,752 --> 00:04:20,636
+link.
+
+62
+00:04:21,236 --> 00:04:24,992
+Connect your project to it, once. git
+remote add origin, and the link. origin is
+
+63
+00:04:24,992 --> 00:04:28,748
+just a nickname for that address.
+
+64
+00:04:29,473 --> 00:04:34,289
+Then git push, dash u, origin main. That
+uploads your commits to GitHub.
+
+65
+00:04:34,889 --> 00:04:37,562
+The first time, GitHub asks you to sign
+in. After that, a plain git push is
+
+66
+00:04:37,562 --> 00:04:40,234
+enough.
+
+67
+00:04:40,834 --> 00:04:44,610
+One more thing. Some files should never go
+online, like passwords, or big junk
+
+68
+00:04:44,610 --> 00:04:48,387
+folders. List them in a file called dot
+gitignore, and Git acts like they don't
+
+69
+00:04:48,387 --> 00:04:52,163
+exist.
+
+70
+00:04:52,888 --> 00:04:57,001
+Push sends your commits up. Pull brings
+new commits down. git pull.
+
+71
+00:04:57,601 --> 00:05:00,908
+So if you code on a lab computer and on
+your laptop, push from one, pull on the
+
+72
+00:05:00,908 --> 00:05:04,214
+other, and both stay in sync.
+
+73
+00:05:07,514 --> 00:05:10,385
+Now say you want to try a dark mode. But
+your main code works, and you really don't
+
+74
+00:05:10,385 --> 00:05:13,256
+want to break it.
+
+75
+00:05:13,856 --> 00:05:16,470
+Make a branch. A branch is a separate line
+of commits, where you can experiment
+
+76
+00:05:16,470 --> 00:05:19,083
+safely.
+
+77
+00:05:19,683 --> 00:05:22,494
+git switch, dash c, dark mode, creates a
+branch called dark mode, and moves you
+
+78
+00:05:22,494 --> 00:05:25,304
+onto it.
+
+79
+00:05:25,904 --> 00:05:29,363
+Commit on it as much as you like. Main
+doesn't change at all.
+
+80
+00:05:29,963 --> 00:05:34,242
+Here's the secret. A branch is just a
+label pointing at a commit. That's why
+
+81
+00:05:34,242 --> 00:05:38,521
+making one is instant, even in a giant
+project.
+
+82
+00:05:39,246 --> 00:05:42,839
+git branch lists your branches. The star
+shows where you are.
+
+83
+00:05:43,439 --> 00:05:46,359
+Idea didn't work? Switch back to main, and
+it's like it never happened. Idea worked?
+
+84
+00:05:46,359 --> 00:05:49,279
+You merge it.
+
+85
+00:05:52,579 --> 00:05:55,113
+Merging brings a branch's commits into
+main.
+
+86
+00:05:55,588 --> 00:06:00,206
+Switch to main, then git merge dark mode.
+If main hasn't changed since you branched,
+
+87
+00:06:00,206 --> 00:06:04,825
+Git simply moves main forward. That's
+called a fast forward.
+
+88
+00:06:05,550 --> 00:06:09,215
+But sometimes you changed the same line on
+both branches. Main says theme is light.
+
+89
+00:06:09,215 --> 00:06:12,879
+Dark mode says theme is dark.
+
+90
+00:06:13,479 --> 00:06:16,818
+Git can't read your mind, so it stops, and
+says conflict.
+
+91
+00:06:17,418 --> 00:06:21,458
+It marks the file. Between the arrows and
+the equals signs is main's version. Below
+
+92
+00:06:21,458 --> 00:06:25,497
+the equals signs is the branch's version.
+
+93
+00:06:26,222 --> 00:06:28,665
+You keep what you want, delete the
+markers, then add and commit. Conflict
+
+94
+00:06:28,665 --> 00:06:31,109
+solved.
+
+95
+00:06:31,834 --> 00:06:35,218
+After merging, you can tidy up with git
+branch, dash d, dark mode. Its commits are
+
+96
+00:06:35,218 --> 00:06:38,603
+safe in main now.
+
+97
+00:06:39,328 --> 00:06:44,100
+It looks scary the first time. It's really
+just Git asking, which one did you mean?
+
+98
+00:06:47,400 --> 00:06:52,014
+On a team, nobody merges straight into
+main. They open a pull request.
+
+99
+00:06:52,489 --> 00:06:56,284
+You push your branch to GitHub, and click
+compare and pull request.
+
+100
+00:06:56,884 --> 00:06:59,473
+It's a page that says, here are my
+changes, please check them before they go
+
+101
+00:06:59,473 --> 00:07:02,062
+into main.
+
+102
+00:07:02,662 --> 00:07:06,342
+Teammates read the code, leave comments,
+and ask for fixes. You push more commits,
+
+103
+00:07:06,342 --> 00:07:10,023
+and the page updates by itself.
+
+104
+00:07:10,748 --> 00:07:14,556
+When everyone's happy, someone clicks
+merge pull request. Done.
+
+105
+00:07:15,156 --> 00:07:19,543
+This is also how open source works. People
+fix bugs in huge projects by sending pull
+
+106
+00:07:19,543 --> 00:07:23,930
+requests. One day, that could be you.
+
+107
+00:07:27,230 --> 00:07:31,268
+Let's put it all together. Here's the
+routine you'll use almost every day.
+
+108
+00:07:31,743 --> 00:07:34,050
+Start with git pull, to get anything new.
+
+109
+00:07:34,525 --> 00:07:37,765
+Write your code. Then git status, to see
+what changed.
+
+110
+00:07:38,240 --> 00:07:41,191
+git add dot adds every changed file at
+once. The dot means, everything in this
+
+111
+00:07:41,191 --> 00:07:44,142
+folder.
+
+112
+00:07:44,742 --> 00:07:47,297
+git commit, dash m, with a clear message.
+
+113
+00:07:47,772 --> 00:07:49,889
+git push. Your work is safe online.
+
+114
+00:07:50,489 --> 00:07:53,554
+Pull, code, add, commit, push. Do it a few
+times, and your fingers will start typing
+
+115
+00:07:53,554 --> 00:07:56,620
+it on their own.
+
+116
+00:07:57,220 --> 00:08:00,253
+And whenever you're lost, type git status.
+It's the answer to almost every, wait,
+
+117
+00:08:00,253 --> 00:08:03,286
+what is going on.
+
+118
+00:08:06,836 --> 00:08:08,224
+Three mistakes to dodge.
+
+119
+00:08:08,699 --> 00:08:11,981
+One. Forgetting git add. You commit, and
+Git says, no changes added to commit. The
+
+120
+00:08:11,981 --> 00:08:15,263
+box was empty.
+
+121
+00:08:15,988 --> 00:08:20,140
+Two. Pushing passwords or secret keys.
+Once it's on GitHub, assume the whole
+
+122
+00:08:20,140 --> 00:08:24,291
+world has seen it. Keep secrets out of
+your files.
+
+123
+00:08:25,016 --> 00:08:29,421
+Three. Running git init in the wrong
+folder, like your whole home folder. Now
+
+124
+00:08:29,421 --> 00:08:33,825
+Git is watching your entire laptop. Check
+where you are first.
+
+125
+00:08:35,850 --> 00:08:37,922
+Your turn. Pause, and try these.
+
+126
+00:08:38,397 --> 00:08:41,996
+Make a folder, run git init, and commit
+one Python file.
+
+127
+00:08:42,471 --> 00:08:46,728
+Change the file, commit again, and look at
+git log, dash dash oneline.
+
+128
+00:08:47,203 --> 00:08:49,849
+Make a branch, change something there,
+then switch back to main, and watch your
+
+129
+00:08:49,849 --> 00:08:52,495
+change vanish.
+
+130
+00:08:54,595 --> 00:08:58,236
+Bonus. Make a free GitHub account, and
+push your project.
+
+131
+00:09:01,786 --> 00:09:02,676
+Quick recap.
+
+132
+00:09:03,151 --> 00:09:07,800
+One. Git keeps your history on your
+laptop. GitHub keeps a copy online.
+
+133
+00:09:08,275 --> 00:09:13,224
+Two. git add puts changes in the box. git
+commit seals it as a snapshot.
+
+134
+00:09:13,699 --> 00:09:16,110
+Three. Push uploads, and pull downloads.
+
+135
+00:09:16,585 --> 00:09:19,680
+Four. Branch to try ideas, merge to keep
+them, and pull requests let a team review
+
+136
+00:09:19,680 --> 00:09:22,776
+first.
+
+137
+00:09:24,126 --> 00:09:26,994
+Your task: put the exam countdown from
+episode 8 on GitHub, with at least three
+
+138
+00:09:26,994 --> 00:09:29,863
+commits.
+
+139
+00:09:30,338 --> 00:09:34,210
+Then add a README file that explains what
+it does, and push again.
+
+140
+00:09:35,560 --> 00:09:40,884
+Next episode: classes and objects, the
+start of object-oriented programming.
+
+141
+00:09:41,484 --> 00:09:42,325
+See you soon.
