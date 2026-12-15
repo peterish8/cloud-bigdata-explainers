@@ -36,7 +36,8 @@ HTML, CSS and JavaScript, from how the web works to talking to real APIs.
 | 5 | Responsive design and CSS animations | 10:00 | [Watch](sem1/Frontend/ep05-responsive-animations.mp4) | [srt](sem1/Frontend/subtitles/ep05-responsive-animations.srt) |
 | 6 | Bootstrap 5 in 10 minutes: grid, utilities and components | 9:57 | [Watch](sem1/Frontend/ep06-bootstrap.mp4) | [srt](sem1/Frontend/subtitles/ep06-bootstrap.srt) |
 | 7 | JavaScript basics: variables, types, coercion and loops | 9:52 | [Watch](sem1/Frontend/ep07-js-basics.mp4) | [srt](sem1/Frontend/subtitles/ep07-js-basics.srt) |
-| 8 | JavaScript functions, scope and closures | | coming soon | |
+| 8 | JavaScript functions, scope and closures | 9:40 | [Watch](sem1/Frontend/ep08-functions-closures.mp4) | [srt](sem1/Frontend/subtitles/ep08-functions-closures.srt) |
+| 9 | Arrays, objects and error handling in JavaScript | | coming soon | |
 
 ## GSoC 2027
 

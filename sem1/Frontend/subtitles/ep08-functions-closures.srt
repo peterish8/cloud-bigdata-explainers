@@ -1,0 +1,593 @@
+1
+00:00:00,600 --> 00:00:04,091
+A closure is a function that remembers
+where it was born.
+
+2
+00:00:04,816 --> 00:00:09,362
+It sounds strange, like something from a
+fantasy novel. But you'll use closures
+
+3
+00:00:09,362 --> 00:00:13,909
+every single day in JavaScript, usually
+without noticing.
+
+4
+00:00:14,634 --> 00:00:18,481
+So today, we build up to it, one small
+step at a time. Functions, arrows, scope,
+
+5
+00:00:18,481 --> 00:00:22,328
+and then, the function with a backpack.
+
+6
+00:00:24,078 --> 00:00:27,188
+Last time, in episode 7, you learned
+JavaScript's types, coercion, conditions
+
+7
+00:00:27,188 --> 00:00:30,298
+and loops.
+
+8
+00:00:30,898 --> 00:00:32,784
+Today, functions that remember.
+
+9
+00:00:33,884 --> 00:00:38,034
+By the end, you'll write functions three
+different ways, know exactly which
+
+10
+00:00:38,034 --> 00:00:42,185
+variables a function can see, and build a
+closure from scratch.
+
+11
+00:00:45,735 --> 00:00:50,490
+A function is a little machine. You give
+it some input, it does a job, and it hands
+
+12
+00:00:50,490 --> 00:00:55,244
+back a result. Write it once, use it as
+many times as you like.
+
+13
+00:00:55,969 --> 00:01:00,734
+Here's the classic way, a function
+declaration. The word function, a name,
+
+14
+00:01:00,734 --> 00:01:05,500
+greet, then the inputs in brackets, then
+the body in curly braces.
+
+15
+00:01:06,225 --> 00:01:10,473
+Inside, return hands the answer back.
+return, hi, plus name.
+
+16
+00:01:11,198 --> 00:01:15,605
+Defining it does nothing yet. To run it,
+you call it. greet, with brackets, and the
+
+17
+00:01:15,605 --> 00:01:20,012
+text Asha inside. And out comes, hi Asha.
+
+18
+00:01:20,737 --> 00:01:25,860
+Quick vocabulary. name, up in the
+definition, is a parameter. It's the empty
+
+19
+00:01:25,860 --> 00:01:30,984
+slot. Asha, in the call, is an argument.
+It's what you put in the slot.
+
+20
+00:01:31,834 --> 00:01:35,635
+You can also give a parameter a default
+value. name equals friend. Now if someone
+
+21
+00:01:35,635 --> 00:01:39,436
+calls greet with nothing in the brackets,
+they get hi friend, instead of hi
+
+22
+00:01:39,436 --> 00:01:43,237
+undefined.
+
+23
+00:01:44,087 --> 00:01:47,686
+And if a function has no return at all? It
+still finishes, but it hands back
+
+24
+00:01:47,686 --> 00:01:51,285
+undefined. Like asking a friend to fetch
+you a coffee, and they come back with
+
+25
+00:01:51,285 --> 00:01:54,884
+nothing in their hands.
+
+26
+00:01:55,734 --> 00:01:59,549
+There's a second way. A function
+expression. You make a function with no
+
+27
+00:01:59,549 --> 00:02:03,364
+name, and store it in a variable. const
+greet equals function, and so on. Same
+
+28
+00:02:03,364 --> 00:02:07,179
+machine, kept in a box.
+
+29
+00:02:08,029 --> 00:02:12,611
+Now, the difference that actually matters.
+Declarations are hoisted. JavaScript reads
+
+30
+00:02:12,611 --> 00:02:17,193
+the whole file first, and lifts every
+declaration to the top. So you can call
+
+31
+00:02:17,193 --> 00:02:21,775
+greet, even on a line above where you
+wrote it.
+
+32
+00:02:22,625 --> 00:02:27,694
+Try that with the expression version, and
+you get an error. Cannot access greet
+
+33
+00:02:27,694 --> 00:02:32,764
+before initialization. The box exists, but
+nothing's been put in it yet.
+
+34
+00:02:33,614 --> 00:02:37,635
+A quick tip on names. Start a function's
+name with a verb. get total, show menu,
+
+35
+00:02:37,635 --> 00:02:41,656
+save user. And if you can't think of a
+good name, the function is probably doing
+
+36
+00:02:41,656 --> 00:02:45,677
+too many jobs. Split it.
+
+37
+00:02:46,527 --> 00:02:50,322
+So which should you use? Either is fine.
+Just don't call a function before it's
+
+38
+00:02:50,322 --> 00:02:54,118
+defined, and you'll never even notice
+hoisting.
+
+39
+00:02:57,168 --> 00:03:01,079
+The third way is the arrow function. It's
+a function, on a diet.
+
+40
+00:03:01,679 --> 00:03:05,939
+Start with the expression version. Delete
+the word function. Put an arrow, an equals
+
+41
+00:03:05,939 --> 00:03:10,199
+sign and a greater than sign, after the
+brackets.
+
+42
+00:03:10,924 --> 00:03:16,254
+And if the body is just one expression,
+you can drop the curly braces and the word
+
+43
+00:03:16,254 --> 00:03:21,583
+return too. The result comes back by
+itself. That's called an implicit return.
+
+44
+00:03:22,433 --> 00:03:25,704
+With exactly one parameter, even the
+brackets around it are optional. name,
+
+45
+00:03:25,704 --> 00:03:28,974
+arrow, hi plus name.
+
+46
+00:03:29,699 --> 00:03:35,150
+But once the body needs more than one
+line, the curly braces come back, and so
+
+47
+00:03:35,150 --> 00:03:40,600
+does return. Forget the return, and you
+get undefined. That one catches everybody.
+
+48
+00:03:41,450 --> 00:03:45,565
+Arrows really shine when you hand a
+function to another function. set timeout,
+
+49
+00:03:45,565 --> 00:03:49,680
+then an arrow that says hi, then one
+thousand. In one second, it says hi. A
+
+50
+00:03:49,680 --> 00:03:53,796
+function passed in like that is called a
+callback. We'll meet plenty of them later
+
+51
+00:03:53,796 --> 00:03:57,911
+in the series.
+
+52
+00:03:58,761 --> 00:04:02,051
+Arrows also handle the word this
+differently. We'll save that for the next
+
+53
+00:04:02,051 --> 00:04:05,341
+episode, where it actually matters.
+
+54
+00:04:06,191 --> 00:04:10,231
+Try it. In the console, write greet three
+ways. A declaration, an expression, and an
+
+55
+00:04:10,231 --> 00:04:14,271
+arrow. Call each one with your own name.
+
+56
+00:04:17,821 --> 00:04:21,974
+Next, scope. Scope just means, where can
+this variable be seen?
+
+57
+00:04:22,574 --> 00:04:27,484
+A variable made outside everything is
+global. Every part of your code can see
+
+58
+00:04:27,484 --> 00:04:32,395
+it. Useful, but crowded. Too many globals,
+and names start clashing.
+
+59
+00:04:33,245 --> 00:04:36,841
+A variable made inside a function only
+lives inside that function. Outside, it
+
+60
+00:04:36,841 --> 00:04:40,437
+simply doesn't exist.
+
+61
+00:04:41,162 --> 00:04:46,533
+And let and const are block scoped. A
+block is anything inside curly braces. An
+
+62
+00:04:46,533 --> 00:04:51,904
+if, a loop. Make a variable in there, and
+it disappears when the block ends.
+
+63
+00:04:52,754 --> 00:04:58,013
+Remember the strange rules of var from
+last time? This is it. var ignores blocks.
+
+64
+00:04:58,013 --> 00:05:03,272
+It leaks right out of an if statement.
+Another reason we leave it in old code.
+
+65
+00:05:04,122 --> 00:05:07,965
+So here's a good habit. Keep every
+variable in the smallest scope that works.
+
+66
+00:05:07,965 --> 00:05:11,807
+If only one function needs it, make it
+inside that function. Fewer clashes, fewer
+
+67
+00:05:11,807 --> 00:05:15,650
+surprises.
+
+68
+00:05:16,500 --> 00:05:19,964
+Quick check. Inside an if block, we write
+let x equals five. After the block, we log
+
+69
+00:05:19,964 --> 00:05:23,429
+x. What happens?
+
+70
+00:05:26,029 --> 00:05:31,360
+An error. x is not defined. x was born
+inside the block, and it stayed there.
+
+71
+00:05:34,410 --> 00:05:37,224
+Now the key idea. Functions look outward.
+
+72
+00:05:37,824 --> 00:05:42,322
+Picture scopes as rooms inside rooms. The
+global scope is the house. A function is a
+
+73
+00:05:42,322 --> 00:05:46,820
+room. A block inside it, a cupboard in
+that room.
+
+74
+00:05:47,670 --> 00:05:52,004
+Code in the cupboard can see everything in
+the room, and everything in the house.
+
+75
+00:05:52,004 --> 00:05:56,338
+When it needs a variable, JavaScript looks
+in the closest room first, then the next
+
+76
+00:05:56,338 --> 00:06:00,672
+one out, and keeps going, all the way to
+global.
+
+77
+00:06:01,522 --> 00:06:04,084
+But it never looks inward. The house can't
+see what's in the cupboard. It's a one-way
+
+78
+00:06:04,084 --> 00:06:06,646
+window.
+
+79
+00:06:07,371 --> 00:06:11,014
+This is called lexical scope. Lexical just
+means, it depends on where the code is
+
+80
+00:06:11,014 --> 00:06:14,658
+written, not where it's called from.
+
+81
+00:06:15,383 --> 00:06:20,125
+And if two rooms use the same name, the
+closest one wins. A name inside a function
+
+82
+00:06:20,125 --> 00:06:24,867
+hides the outer one with the same name.
+That's called shadowing.
+
+83
+00:06:27,917 --> 00:06:31,856
+Now we have everything we need for a
+closure. Let's build a counter.
+
+84
+00:06:32,456 --> 00:06:37,474
+A function called make counter. Inside it,
+let count equal zero. Then it returns a
+
+85
+00:06:37,474 --> 00:06:42,492
+little arrow function, which adds one to
+count, and returns it.
+
+86
+00:06:43,342 --> 00:06:48,433
+Call make counter, and store what it gives
+back. const counter equals make counter.
+
+87
+00:06:49,158 --> 00:06:52,912
+Here's the puzzle. make counter has
+finished running. Normally, its variables
+
+88
+00:06:52,912 --> 00:06:56,666
+would be thrown away. So where does count
+live now?
+
+89
+00:06:57,516 --> 00:07:01,962
+Call counter. One. Call it again. Two.
+Again. Three. It remembers.
+
+90
+00:07:02,812 --> 00:07:07,151
+When the inner function was born, it
+packed the variables around it into a
+
+91
+00:07:07,151 --> 00:07:11,490
+backpack, and took them along. Wherever it
+goes, it carries that backpack. That's a
+
+92
+00:07:11,490 --> 00:07:15,829
+closure. A function, plus the variables it
+remembers.
+
+93
+00:07:16,679 --> 00:07:20,976
+And nobody else can open the backpack.
+There's no way to reach count from outside
+
+94
+00:07:20,976 --> 00:07:25,272
+and set it to a million. It's private.
+That's useful.
+
+95
+00:07:26,122 --> 00:07:29,699
+Make a second counter, and it gets its own
+backpack. Counter A says three, counter B
+
+96
+00:07:29,699 --> 00:07:33,276
+is still at one. They don't share.
+
+97
+00:07:34,126 --> 00:07:39,438
+Here's one more. A function called once.
+It keeps a little flag in its backpack,
+
+98
+00:07:39,438 --> 00:07:44,751
+called done. The first time you call it,
+it runs, and sets done to true. Every time
+
+99
+00:07:44,751 --> 00:07:50,063
+after that, it does nothing. Perfect for a
+pay button that should never charge twice.
+
+100
+00:07:50,913 --> 00:07:54,279
+You've already seen closures without
+knowing it. Every click handler that
+
+101
+00:07:54,279 --> 00:07:57,646
+remembers which button it belongs to.
+Every function that remembers a setting.
+
+102
+00:07:57,646 --> 00:08:01,012
+Closures.
+
+103
+00:08:01,862 --> 00:08:05,826
+Try it. Build make counter in the console.
+Make two counters, call them a few times
+
+104
+00:08:05,826 --> 00:08:09,791
+each, and see that they keep separate
+counts.
+
+105
+00:08:13,341 --> 00:08:17,756
+One last pattern, from the old days. The
+IIFE. Immediately invoked function
+
+106
+00:08:17,756 --> 00:08:22,170
+expression. A long name for a simple
+trick.
+
+107
+00:08:22,895 --> 00:08:26,870
+You wrap a function in brackets, and then
+call it straight away, with another pair
+
+108
+00:08:26,870 --> 00:08:30,846
+of brackets on the end. It runs once,
+right there.
+
+109
+00:08:31,571 --> 00:08:35,935
+Why? Before let, const and modules, var
+leaked everywhere. Wrapping code in a
+
+110
+00:08:35,935 --> 00:08:40,299
+function was the only way to keep its
+variables private.
+
+111
+00:08:41,149 --> 00:08:44,824
+Today, a plain block, or a module file,
+does the same job much more cleanly. So
+
+112
+00:08:44,824 --> 00:08:48,498
+you won't write many IIFEs. But you'll
+spot them in older code, and now you'll
+
+113
+00:08:48,498 --> 00:08:52,173
+know what they are.
+
+114
+00:08:55,023 --> 00:08:55,914
+Quick recap.
+
+115
+00:08:56,639 --> 00:08:59,866
+One. Declarations are hoisted, expressions
+are not. And arrows are the short way to
+
+116
+00:08:59,866 --> 00:09:03,092
+write a function.
+
+117
+00:09:03,817 --> 00:09:08,876
+Two. let and const live in their block.
+And functions look outward, never inward.
+
+118
+00:09:09,601 --> 00:09:14,427
+Three. A closure is a function, plus the
+variables it carries in its backpack.
+
+119
+00:09:15,777 --> 00:09:19,205
+Your task. Write a function called make
+greeter. It takes a greeting, like hello,
+
+120
+00:09:19,205 --> 00:09:22,633
+and returns a new function.
+
+121
+00:09:23,108 --> 00:09:26,522
+That new function takes a name, and
+returns the greeting with the name. Then
+
+122
+00:09:26,522 --> 00:09:29,937
+make two greeters, and test them both.
+
+123
+00:09:31,287 --> 00:09:35,949
+Next episode: arrays, objects, and error
+handling in JavaScript.
+
+124
+00:09:36,549 --> 00:09:37,390
+See you soon.
