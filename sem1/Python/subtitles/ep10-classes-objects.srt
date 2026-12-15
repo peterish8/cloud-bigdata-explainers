@@ -1,0 +1,688 @@
+1
+00:00:00,600 --> 00:00:03,567
+Picture a cookie cutter. Press it into the
+dough, and out comes a cookie. Press
+
+2
+00:00:03,567 --> 00:00:06,534
+again, another cookie.
+
+3
+00:00:07,134 --> 00:00:11,152
+Same shape every time. But each cookie can
+get its own sprinkles.
+
+4
+00:00:11,752 --> 00:00:16,141
+In Python, the cutter is called a class.
+The cookies are called objects.
+
+5
+00:00:16,866 --> 00:00:20,882
+Once that clicks, object oriented
+programming stops being scary.
+
+6
+00:00:21,482 --> 00:00:26,171
+Today, we build a bank account from
+scratch. Sadly, the money isn't real.
+
+7
+00:00:27,671 --> 00:00:31,724
+Last time, in episode 9, you used Git to
+commit, branch and merge, and GitHub to
+
+8
+00:00:31,724 --> 00:00:35,778
+push, pull and open a pull request.
+
+9
+00:00:36,378 --> 00:00:39,012
+Today, we model real things with classes.
+
+10
+00:00:40,112 --> 00:00:43,833
+By the end, you'll write your own class,
+make objects from it, give them actions,
+
+11
+00:00:43,833 --> 00:00:47,554
+and lock away data that nobody should mess
+with.
+
+12
+00:00:51,104 --> 00:00:52,900
+First, why do we even need this?
+
+13
+00:00:53,375 --> 00:00:56,411
+Say you're tracking one bank account. You
+make a variable for the owner, and one for
+
+14
+00:00:56,411 --> 00:00:59,447
+the balance. Easy.
+
+15
+00:01:00,047 --> 00:01:04,018
+Now you need three accounts. That's six
+variables. Owner one, balance one, owner
+
+16
+00:01:04,018 --> 00:01:07,988
+two, balance two. It gets messy fast.
+
+17
+00:01:08,713 --> 00:01:11,735
+Then a fourth customer walks in, and you
+copy everything again, and hope you didn't
+
+18
+00:01:11,735 --> 00:01:14,757
+miss a single line.
+
+19
+00:01:15,482 --> 00:01:19,368
+And the actions, like deposit and
+withdraw, are loose functions floating
+
+20
+00:01:19,368 --> 00:01:23,254
+somewhere else. Nothing ties them to the
+account.
+
+21
+00:01:23,979 --> 00:01:27,104
+A class fixes this. It keeps the data, and
+the actions on that data, together in one
+
+22
+00:01:27,104 --> 00:01:30,230
+neat package.
+
+23
+00:01:30,830 --> 00:01:33,962
+That's the whole idea behind object
+oriented programming. Things that know
+
+24
+00:01:33,962 --> 00:01:37,094
+stuff, and can do stuff.
+
+25
+00:01:37,819 --> 00:01:43,236
+And you've used this already. A list knows
+its items, and can append. A string knows
+
+26
+00:01:43,236 --> 00:01:48,652
+its letters, and can do upper. Those are
+objects too. Today, you make your own.
+
+27
+00:01:51,952 --> 00:01:56,361
+Let's write our first class. The keyword
+is class, then the name, then a colon.
+
+28
+00:01:56,836 --> 00:02:00,009
+Class names start with a capital letter,
+by habit. BankAccount, with a capital B
+
+29
+00:02:00,009 --> 00:02:03,182
+and a capital A.
+
+30
+00:02:03,782 --> 00:02:07,715
+For now, the body is just pass, which
+means, nothing here yet.
+
+31
+00:02:08,315 --> 00:02:11,193
+To make an object, you call the class like
+a function. a equals BankAccount, with
+
+32
+00:02:11,193 --> 00:02:14,071
+brackets.
+
+33
+00:02:14,671 --> 00:02:18,993
+Make another one, called b. Two separate
+objects, from the same blueprint.
+
+34
+00:02:19,593 --> 00:02:23,970
+Print a, and Python says, BankAccount
+object at, and then a memory address. Not
+
+35
+00:02:23,970 --> 00:02:28,347
+very friendly, but it proves the object
+exists.
+
+36
+00:02:29,072 --> 00:02:31,788
+An empty account isn't much use, though.
+We want each one to start with an owner
+
+37
+00:02:31,788 --> 00:02:34,504
+and a balance.
+
+38
+00:02:35,104 --> 00:02:38,880
+That's what dunder init is for. Double
+underscore, init, double underscore.
+
+39
+00:02:38,880 --> 00:02:42,655
+Dunder is just short for double
+underscore.
+
+40
+00:02:43,380 --> 00:02:48,986
+Python runs init by itself, every time you
+make a new object. It's the setup step.
+
+41
+00:02:49,586 --> 00:02:52,861
+Now we can write, a equals BankAccount,
+Asha, five hundred. Those two values go
+
+42
+00:02:52,861 --> 00:02:56,136
+straight into init.
+
+43
+00:02:59,436 --> 00:03:02,576
+You might have spotted a strange little
+word in there. self.
+
+44
+00:03:03,051 --> 00:03:06,279
+self is the object being set up. When you
+make account a, self is a. When you make
+
+45
+00:03:06,279 --> 00:03:09,508
+b, self is b.
+
+46
+00:03:10,233 --> 00:03:13,106
+So self dot owner equals owner means,
+store this owner inside this particular
+
+47
+00:03:13,106 --> 00:03:15,978
+object.
+
+48
+00:03:16,578 --> 00:03:21,145
+These are called instance variables. Every
+object gets its own copy.
+
+49
+00:03:21,745 --> 00:03:24,918
+a dot balance is five hundred. b dot
+balance is two hundred. Changing one
+
+50
+00:03:24,918 --> 00:03:28,092
+doesn't touch the other.
+
+51
+00:03:28,692 --> 00:03:32,910
+Want proof? Set b dot balance to zero,
+then check a dot balance. Still five
+
+52
+00:03:32,910 --> 00:03:37,128
+hundred. Each object minds its own
+business.
+
+53
+00:03:37,853 --> 00:03:42,276
+Now the actions. A function written inside
+a class is called a method.
+
+54
+00:03:42,751 --> 00:03:48,135
+def deposit, self, amount. Inside, self
+dot balance, plus equals amount.
+
+55
+00:03:48,735 --> 00:03:51,620
+You call it with a dot. a dot deposit, one
+hundred. And a's balance becomes six
+
+56
+00:03:51,620 --> 00:03:54,505
+hundred.
+
+57
+00:03:55,105 --> 00:04:00,265
+Notice, you never pass self yourself.
+Python slips it in for you. a dot deposit,
+
+58
+00:04:00,265 --> 00:04:05,426
+one hundred, really means, BankAccount dot
+deposit, a, one hundred.
+
+59
+00:04:06,151 --> 00:04:09,611
+Let's add withdraw too. If the amount is
+more than the balance, print, not enough
+
+60
+00:04:09,611 --> 00:04:13,071
+money. Otherwise, take it out.
+
+61
+00:04:13,671 --> 00:04:16,663
+Try to withdraw a thousand from Asha's
+account. Not enough money. The bank says
+
+62
+00:04:16,663 --> 00:04:19,655
+no, politely.
+
+63
+00:04:20,255 --> 00:04:23,274
+And each method only works on its own
+object. Asha's withdraw can never touch
+
+64
+00:04:23,274 --> 00:04:26,292
+Ravi's money.
+
+65
+00:04:29,592 --> 00:04:32,168
+There's a problem, though. Anyone can
+write this. a dot balance equals one
+
+66
+00:04:32,168 --> 00:04:34,744
+million.
+
+67
+00:04:35,219 --> 00:04:38,999
+No deposit, no checks. The balance just
+changes. That's like a bank letting
+
+68
+00:04:38,999 --> 00:04:42,778
+customers edit their balance with a pen.
+
+69
+00:04:43,503 --> 00:04:47,623
+The fix is called encapsulation. Keep the
+data inside, and only let people change it
+
+70
+00:04:47,623 --> 00:04:51,743
+through methods that check things first.
+
+71
+00:04:52,343 --> 00:04:56,214
+Python has three levels of this, and they
+work by how you name things.
+
+72
+00:04:56,689 --> 00:05:01,376
+A normal name, like owner, is public.
+Anyone can read it, and change it.
+
+73
+00:05:01,976 --> 00:05:06,314
+One underscore in front, like underscore
+balance, means protected. It's a polite
+
+74
+00:05:06,314 --> 00:05:10,652
+sign that says, please don't touch, this
+is internal.
+
+75
+00:05:11,252 --> 00:05:13,840
+But it's only a sign. Python won't stop
+you. It trusts you to behave like an
+
+76
+00:05:13,840 --> 00:05:16,427
+adult.
+
+77
+00:05:17,027 --> 00:05:21,078
+Two underscores in front, like dunder
+balance, means private. Now try to read a
+
+78
+00:05:21,078 --> 00:05:25,129
+dot dunder balance, and you get an
+AttributeError.
+
+79
+00:05:25,854 --> 00:05:29,904
+Behind the scenes, Python quietly renamed
+it, to underscore BankAccount, dunder
+
+80
+00:05:29,904 --> 00:05:33,954
+balance. This trick is called name
+mangling.
+
+81
+00:05:34,679 --> 00:05:38,750
+So it's still reachable, if someone really
+tries. It's a locked door, with the key
+
+82
+00:05:38,750 --> 00:05:42,822
+under the mat. It stops accidents, not
+burglars.
+
+83
+00:05:43,422 --> 00:05:48,558
+That's on purpose. Python assumes you're
+all sensible people working together. Use
+
+84
+00:05:48,558 --> 00:05:53,695
+one underscore for most things, and two
+only when a name clash would really hurt.
+
+85
+00:05:56,995 --> 00:06:01,228
+Now the balance is private. But people
+still need to see it. So how?
+
+86
+00:06:01,703 --> 00:06:05,193
+We add a getter. A method that just hands
+back the value. def get balance, return
+
+87
+00:06:05,193 --> 00:06:08,683
+self dot dunder balance.
+
+88
+00:06:09,283 --> 00:06:12,702
+And a setter, to change it, with a check.
+def set balance, and if the new value is
+
+89
+00:06:12,702 --> 00:06:16,120
+below zero, refuse.
+
+90
+00:06:16,720 --> 00:06:19,805
+So a dot set balance, minus fifty, prints,
+balance can't be negative. And the money
+
+91
+00:06:19,805 --> 00:06:22,890
+stays safe.
+
+92
+00:06:23,490 --> 00:06:27,156
+Why bother? Because now every rule lives
+in one place. If the bank later says, no
+
+93
+00:06:27,156 --> 00:06:30,822
+balance above ten lakh, you change one
+method, not fifty lines all over your
+
+94
+00:06:30,822 --> 00:06:34,488
+code.
+
+95
+00:06:35,213 --> 00:06:38,374
+It works. But typing a dot get balance,
+with brackets, every single time, feels a
+
+96
+00:06:38,374 --> 00:06:41,535
+bit clunky.
+
+97
+00:06:44,835 --> 00:06:47,808
+Python has a nicer way. It's called at
+property.
+
+98
+00:06:48,283 --> 00:06:52,195
+Put at property above a method called
+balance. Now you can read a dot balance,
+
+99
+00:06:52,195 --> 00:06:56,107
+with no brackets, just like a normal
+variable.
+
+100
+00:06:56,832 --> 00:06:59,893
+Behind the scenes, Python is still calling
+your method.
+
+101
+00:07:00,368 --> 00:07:02,927
+For the setter, write at balance dot
+setter, above a second method, also called
+
+102
+00:07:02,927 --> 00:07:05,486
+balance.
+
+103
+00:07:06,086 --> 00:07:09,211
+Now, a dot balance equals minus fifty
+still goes through your check. Same
+
+104
+00:07:09,211 --> 00:07:12,336
+safety, cleaner look.
+
+105
+00:07:12,936 --> 00:07:16,805
+The code outside the class doesn't even
+know a method is running. It just sees a
+
+106
+00:07:16,805 --> 00:07:20,674
+normal variable that happens to be smart.
+
+107
+00:07:21,399 --> 00:07:24,857
+And if you leave out the setter, the
+property becomes read only. Try to change
+
+108
+00:07:24,857 --> 00:07:28,316
+it, and Python says, it has no setter.
+
+109
+00:07:31,616 --> 00:07:33,862
+Let's put it all together, in one file.
+
+110
+00:07:34,337 --> 00:07:36,918
+class BankAccount. init takes the owner
+and the balance, and keeps the balance
+
+111
+00:07:36,918 --> 00:07:39,498
+private.
+
+112
+00:07:40,098 --> 00:07:43,424
+A balance property, so people can read it,
+but not write it.
+
+113
+00:07:43,899 --> 00:07:46,568
+deposit checks the amount is above zero.
+withdraw checks there's enough money
+
+114
+00:07:46,568 --> 00:07:49,237
+first.
+
+115
+00:07:49,837 --> 00:07:53,164
+Now make an account for Asha with five
+hundred. Deposit two hundred, then try to
+
+116
+00:07:53,164 --> 00:07:56,491
+withdraw a thousand.
+
+117
+00:07:57,091 --> 00:08:01,140
+Run it. Not enough money. Then it prints
+the balance. Seven hundred.
+
+118
+00:08:01,740 --> 00:08:06,318
+Read that again. The deposit worked, the
+big withdrawal was refused, and the
+
+119
+00:08:06,318 --> 00:08:10,895
+balance is exactly right. Every rule we
+wrote, doing its job.
+
+120
+00:08:11,620 --> 00:08:14,457
+And if someone tries a dot balance equals
+a million? Python refuses. The vault
+
+121
+00:08:14,457 --> 00:08:17,294
+holds.
+
+122
+00:08:20,594 --> 00:08:22,663
+Three mistakes almost everyone makes.
+
+123
+00:08:23,138 --> 00:08:26,924
+One. Forgetting self in a method. You
+write def deposit, amount, and Python
+
+124
+00:08:26,924 --> 00:08:30,710
+says, takes one positional argument, but
+two were given. That sneaky extra one was
+
+125
+00:08:30,710 --> 00:08:34,496
+self.
+
+126
+00:08:35,221 --> 00:08:39,651
+Two. Writing balance, instead of self dot
+balance, inside a method. That makes a
+
+127
+00:08:39,651 --> 00:08:44,082
+throwaway variable, and the object never
+changes.
+
+128
+00:08:44,807 --> 00:08:48,860
+Three. Writing init with one underscore on
+each side. Python doesn't see it as the
+
+129
+00:08:48,860 --> 00:08:52,912
+setup step, and complains that BankAccount
+takes no arguments. Two underscores, both
+
+130
+00:08:52,912 --> 00:08:56,965
+sides.
+
+131
+00:08:58,990 --> 00:09:01,061
+Your turn. Pause, and try these.
+
+132
+00:09:01,536 --> 00:09:04,777
+Write a class Dog, with a name and an age,
+set in init.
+
+133
+00:09:05,252 --> 00:09:09,325
+Give it a method called bark, that prints
+the dog's name and the word woof.
+
+134
+00:09:09,800 --> 00:09:12,476
+Make two dogs, and call bark on both of
+them.
+
+135
+00:09:14,576 --> 00:09:17,904
+Bonus. Add a birthday method that adds one
+to the age.
+
+136
+00:09:21,454 --> 00:09:22,344
+Quick recap.
+
+137
+00:09:22,819 --> 00:09:27,066
+One. A class is the blueprint. An object
+is a thing made from it.
+
+138
+00:09:27,541 --> 00:09:32,044
+Two. init sets up each new object, and
+self is the object itself.
+
+139
+00:09:32,519 --> 00:09:36,980
+Three. Methods are functions inside a
+class, and you call them with a dot.
+
+140
+00:09:37,455 --> 00:09:41,260
+Four. One underscore says, please don't
+touch. Two underscores hide it. And at
+
+141
+00:09:41,260 --> 00:09:45,064
+property gives you safe getters and
+setters.
+
+142
+00:09:46,414 --> 00:09:50,315
+Your task: make a class Student, with a
+name and a list of marks.
+
+143
+00:09:50,790 --> 00:09:53,558
+Add a method that returns the average, and
+make the marks private, with a property to
+
+144
+00:09:53,558 --> 00:09:56,325
+read them.
+
+145
+00:09:57,675 --> 00:10:00,880
+Next episode: inheritance and
+polymorphism: sharing what's the same, and
+
+146
+00:10:00,880 --> 00:10:04,086
+handling what's different.
+
+147
+00:10:04,686 --> 00:10:05,527
+See you soon.

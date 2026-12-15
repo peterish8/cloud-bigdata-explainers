@@ -25,7 +25,8 @@ Introduction to Computer Programming, from installing Python to object-oriented 
 | 7 | Files and exceptions: saving data and handling errors | 9:54 | [Watch](sem1/Python/ep07-files-exceptions.mp4) | [srt](sem1/Python/subtitles/ep07-files-exceptions.srt) |
 | 8 | Modules, pip and Python's built-in libraries | 10:02 | [Watch](sem1/Python/ep08-modules-pip-libraries.mp4) | [srt](sem1/Python/subtitles/ep08-modules-pip-libraries.srt) |
 | 9 | Git and GitHub from scratch: commit, push, branch and pull request | 9:45 | [Watch](sem1/Python/ep09-git-github.mp4) | [srt](sem1/Python/subtitles/ep09-git-github.srt) |
-| 10 | Classes and objects: OOP part 1, with encapsulation | | coming soon | |
+| 10 | Classes and objects: OOP part 1, with encapsulation | 10:09 | [Watch](sem1/Python/ep10-classes-objects.mp4) | [srt](sem1/Python/subtitles/ep10-classes-objects.srt) |
+| 11 | Inheritance and polymorphism: OOP part 2 | | coming soon | |
 
 ## Frontend from Zero
 
