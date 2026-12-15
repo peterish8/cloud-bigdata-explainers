@@ -1,0 +1,637 @@
+1
+00:00:00,600 --> 00:00:05,300
+Say you need the square root of a number.
+Or a random number. Or today's date.
+
+2
+00:00:05,900 --> 00:00:08,152
+You could write all of that yourself. It
+would take you a week, and it would have
+
+3
+00:00:08,152 --> 00:00:10,403
+bugs.
+
+4
+00:00:11,128 --> 00:00:14,160
+Or you could write one word. import. And
+someone else's tested code is yours in a
+
+5
+00:00:14,160 --> 00:00:17,193
+second.
+
+6
+00:00:18,043 --> 00:00:21,056
+Python comes with hundreds of these
+ready-made tools, and the internet has
+
+7
+00:00:21,056 --> 00:00:24,069
+hundreds of thousands more.
+
+8
+00:00:24,794 --> 00:00:27,340
+Today, we stop writing everything from
+scratch, and start borrowing like
+
+9
+00:00:27,340 --> 00:00:29,887
+professionals.
+
+10
+00:00:31,387 --> 00:00:35,022
+Last time, in episode 7, you read and
+wrote files with with open, and caught
+
+11
+00:00:35,022 --> 00:00:38,657
+errors with try and except.
+
+12
+00:00:39,257 --> 00:00:41,799
+Today, we borrow code instead of writing
+it.
+
+13
+00:00:42,899 --> 00:00:47,158
+By the end, you'll import modules three
+ways, make your own, install packages with
+
+14
+00:00:47,158 --> 00:00:51,416
+pip, and use math, random, datetime and
+os.
+
+15
+00:00:54,966 --> 00:00:57,800
+A module is just a Python file full of
+useful code, that you can use in your own
+
+16
+00:00:57,800 --> 00:01:00,633
+file.
+
+17
+00:01:01,233 --> 00:01:04,894
+The first way to use one is import math.
+Now you write math dot sqrt of 16, and get
+
+18
+00:01:04,894 --> 00:01:08,555
+4.0.
+
+19
+00:01:09,280 --> 00:01:12,104
+The math dot part says where the tool
+lives. Like saying, the scissors in the
+
+20
+00:01:12,104 --> 00:01:14,929
+kitchen drawer.
+
+21
+00:01:15,654 --> 00:01:19,447
+The second way is from math import sqrt.
+Now you can just write sqrt of 16, with no
+
+22
+00:01:19,447 --> 00:01:23,240
+math dot in front.
+
+23
+00:01:23,965 --> 00:01:27,053
+Handy, but careful. If you import lots of
+names this way, you can forget where each
+
+24
+00:01:27,053 --> 00:01:30,141
+one came from.
+
+25
+00:01:30,866 --> 00:01:34,521
+The third way is a nickname. import
+datetime as dt. Now dt means datetime, and
+
+26
+00:01:34,521 --> 00:01:38,176
+you type less.
+
+27
+00:01:38,901 --> 00:01:43,203
+Some nicknames are so common that everyone
+uses them. You'll see import numpy as np
+
+28
+00:01:43,203 --> 00:01:47,506
+in almost every data science notebook.
+
+29
+00:01:48,231 --> 00:01:53,226
+And there's a joke hidden in Python. Type
+import antigravity, and it opens a comic
+
+30
+00:01:53,226 --> 00:01:58,222
+in your browser. Someone who built Python
+has a sense of humour.
+
+31
+00:02:01,772 --> 00:02:05,999
+Here's the best part. Any Python file you
+write is already a module.
+
+32
+00:02:06,599 --> 00:02:09,423
+Make a file called greet dot py, with a
+function called hello that prints hi, and
+
+33
+00:02:09,423 --> 00:02:12,248
+a name.
+
+34
+00:02:12,848 --> 00:02:18,542
+In another file in the same folder, write
+import greet. Then greet dot hello, Asha.
+
+35
+00:02:19,142 --> 00:02:21,815
+It works. Your two files are talking to
+each other.
+
+36
+00:02:22,540 --> 00:02:25,008
+But there's a catch. When you import a
+file, Python runs all of it, top to
+
+37
+00:02:25,008 --> 00:02:27,476
+bottom.
+
+38
+00:02:28,076 --> 00:02:31,968
+So if greet dot py has a test line at the
+bottom, like hello, test, that runs too.
+
+39
+00:02:31,968 --> 00:02:35,860
+Every time someone imports it.
+
+40
+00:02:36,585 --> 00:02:39,682
+The fix is a famous line. if underscore
+underscore name equals underscore
+
+41
+00:02:39,682 --> 00:02:42,778
+underscore main.
+
+42
+00:02:43,378 --> 00:02:47,630
+Python sets name to main only when you run
+that file directly. When it's imported,
+
+43
+00:02:47,630 --> 00:02:51,881
+name is just the module's own name, greet.
+
+44
+00:02:52,731 --> 00:02:57,508
+So code under that if runs when you run
+the file, and stays quiet when it's
+
+45
+00:02:57,508 --> 00:03:02,284
+imported. It's your file asking, am I the
+main show, or am I a guest?
+
+46
+00:03:05,834 --> 00:03:09,624
+The built-in modules are great, but other
+people have written far more.
+
+47
+00:03:10,099 --> 00:03:13,746
+Those are called packages, and they live
+in a giant free library called PyPI, the
+
+48
+00:03:13,746 --> 00:03:17,394
+Python Package Index.
+
+49
+00:03:18,119 --> 00:03:21,534
+To get one, open the terminal, not Python,
+and type pip install, then the name. pip
+
+50
+00:03:21,534 --> 00:03:24,950
+install requests.
+
+51
+00:03:25,675 --> 00:03:28,898
+pip downloads it and sets it up. Now
+import requests works, and your program
+
+52
+00:03:28,898 --> 00:03:32,120
+can talk to websites.
+
+53
+00:03:32,845 --> 00:03:34,967
+pip list shows everything you've
+installed.
+
+54
+00:03:35,567 --> 00:03:39,598
+When you share your project, your friend
+needs the same packages. So you list them
+
+55
+00:03:39,598 --> 00:03:43,630
+in a file called requirements dot t x t.
+
+56
+00:03:44,355 --> 00:03:49,166
+pip freeze, an arrow, requirements dot t x
+t, writes that list for you.
+
+57
+00:03:49,766 --> 00:03:54,501
+Your friend runs pip install dash r
+requirements dot t x t, and gets
+
+58
+00:03:54,501 --> 00:03:59,236
+everything in one go. A shopping list that
+does its own shopping.
+
+59
+00:04:02,786 --> 00:04:06,123
+Now the four built-ins you'll use
+everywhere. First, math.
+
+60
+00:04:06,598 --> 00:04:11,864
+math dot sqrt is the square root. sqrt of
+16 is 4.0.
+
+61
+00:04:12,464 --> 00:04:17,837
+math dot ceil rounds up. ceil of 4.2 is 5.
+Think ceiling, it goes up.
+
+62
+00:04:18,437 --> 00:04:24,157
+math dot floor rounds down. floor of 4.8
+is 4. Floor, it goes down.
+
+63
+00:04:24,757 --> 00:04:29,733
+Why would you need that? Say 41 students
+go on a trip, and each bus holds 10.
+
+64
+00:04:30,208 --> 00:04:37,347
+41 divided by 10 is 4.1. But you can't
+book 4.1 buses. ceil gives you 5.
+
+65
+00:04:38,197 --> 00:04:43,492
+And math dot pi is pi, already typed out
+for you, to 15 decimal places.
+
+66
+00:04:46,792 --> 00:04:51,303
+Next, random. For games, quizzes, and
+anything that needs a surprise.
+
+67
+00:04:51,778 --> 00:04:56,278
+random dot randint of 1 and 6 rolls a
+dice. You get a whole number from 1 to 6.
+
+68
+00:04:56,278 --> 00:05:00,779
+And unlike range, the 6 is included.
+
+69
+00:05:01,504 --> 00:05:04,388
+random dot choice picks one item from a
+list. Handy when your group can't decide
+
+70
+00:05:04,388 --> 00:05:07,271
+where to eat.
+
+71
+00:05:07,996 --> 00:05:12,102
+random dot shuffle mixes a list in place,
+like a deck of cards.
+
+72
+00:05:12,702 --> 00:05:16,835
+Careful, though. shuffle changes the list
+itself and gives back nothing. So if you
+
+73
+00:05:16,835 --> 00:05:20,968
+write x equals shuffle of the list, x is
+None.
+
+74
+00:05:21,818 --> 00:05:23,901
+Shuffle first. Then print the list.
+
+75
+00:05:27,201 --> 00:05:31,518
+Third, datetime. Dates are surprisingly
+hard. Months have different lengths, and
+
+76
+00:05:31,518 --> 00:05:35,835
+some years get an extra day. Let Python
+worry about it.
+
+77
+00:05:36,435 --> 00:05:40,264
+from datetime import datetime. Yes, the
+module and the thing inside it have the
+
+78
+00:05:40,264 --> 00:05:44,094
+same name. Nobody loves this.
+
+79
+00:05:44,819 --> 00:05:49,817
+datetime dot now gives you the date and
+time right now, down to the microsecond.
+
+80
+00:05:50,417 --> 00:05:55,487
+To make it readable, use strftime, string
+format time. Percent d is the day, percent
+
+81
+00:05:55,487 --> 00:06:00,558
+B is the month's name, and percent Y is
+the year.
+
+82
+00:06:01,283 --> 00:06:05,162
+So you get something like 14 December
+2026.
+
+83
+00:06:05,762 --> 00:06:10,408
+And timedelta is a length of time. A date
+plus timedelta of 7 days is exactly one
+
+84
+00:06:10,408 --> 00:06:15,054
+week later. Even across the end of a
+month.
+
+85
+00:06:18,604 --> 00:06:22,239
+Last, os. It lets your program look around
+your computer.
+
+86
+00:06:22,714 --> 00:06:26,965
+os dot getcwd tells you which folder your
+program is running in. c w d means current
+
+87
+00:06:26,965 --> 00:06:31,216
+working directory.
+
+88
+00:06:31,941 --> 00:06:34,737
+os dot listdir lists the files in a
+folder.
+
+89
+00:06:35,337 --> 00:06:40,273
+And os dot path dot join glues folder and
+file names together the right way.
+
+90
+00:06:40,873 --> 00:06:46,041
+That matters because Windows puts
+backslashes between folders, while Mac and
+
+91
+00:06:46,041 --> 00:06:51,209
+Linux use forward slashes. join picks the
+right one, so your code works everywhere.
+
+92
+00:06:54,758 --> 00:06:58,856
+One more trick before we build. How do you
+find out what's inside a module?
+
+93
+00:06:59,331 --> 00:07:05,637
+dir of math lists every name inside it.
+sqrt, ceil, floor, pi, and dozens more.
+
+94
+00:07:06,237 --> 00:07:09,635
+help of math dot sqrt shows its docstring.
+A short note on what it does. Return the
+
+95
+00:07:09,635 --> 00:07:13,033
+square root of x.
+
+96
+00:07:13,758 --> 00:07:18,056
+And for anything bigger, the official
+Python docs, at docs dot python dot org,
+
+97
+00:07:18,056 --> 00:07:22,354
+explain every built-in module, with
+examples.
+
+98
+00:07:23,079 --> 00:07:25,252
+You don't need to memorise a single
+module. You need to know how to look
+
+99
+00:07:25,252 --> 00:07:27,425
+things up.
+
+100
+00:07:28,025 --> 00:07:31,215
+Honestly, half of programming is
+searching. The other half is wondering why
+
+101
+00:07:31,215 --> 00:07:34,405
+the thing you found doesn't work.
+
+102
+00:07:37,955 --> 00:07:40,696
+Let's build something with two of these.
+An exam countdown that also gives you a
+
+103
+00:07:40,696 --> 00:07:43,438
+study tip.
+
+104
+00:07:43,913 --> 00:07:47,030
+From datetime, import date. And import
+random.
+
+105
+00:07:47,505 --> 00:07:53,099
+exam is date of 2027, 5, 10. The year, the
+month, then the day.
+
+106
+00:07:53,699 --> 00:07:56,992
+Subtract today's date from it, and you get
+a timedelta. Its dot days tells you how
+
+107
+00:07:56,992 --> 00:08:00,285
+many days are left.
+
+108
+00:08:01,010 --> 00:08:04,626
+Then make a list of tips, and pick one
+with random dot choice.
+
+109
+00:08:05,226 --> 00:08:06,690
+Print both with an f string.
+
+110
+00:08:07,290 --> 00:08:10,613
+Run it, and it says something like, 147
+days to go, and a tip like, teach it to a
+
+111
+00:08:10,613 --> 00:08:13,936
+friend.
+
+112
+00:08:14,536 --> 00:08:19,995
+Run it tomorrow, and the number goes down
+by one. Slightly scary. Very motivating.
+
+113
+00:08:23,545 --> 00:08:24,933
+Three mistakes to dodge.
+
+114
+00:08:25,408 --> 00:08:29,988
+One. Naming your own file random dot py.
+Then import random finds your file instead
+
+115
+00:08:29,988 --> 00:08:34,569
+of Python's, and randint is suddenly
+missing.
+
+116
+00:08:35,294 --> 00:08:38,655
+Two. Typing pip install inside the Python
+prompt. pip is a terminal command, not
+
+117
+00:08:38,655 --> 00:08:42,016
+Python code.
+
+118
+00:08:42,741 --> 00:08:45,698
+Three. Writing x equals random dot shuffle
+of a list, and then wondering why x is
+
+119
+00:08:45,698 --> 00:08:48,654
+None.
+
+120
+00:08:50,804 --> 00:08:52,875
+Your turn. Pause, and try these.
+
+121
+00:08:53,350 --> 00:08:56,512
+Use math dot ceil to work out how many
+boxes you need for 25 books, if each box
+
+122
+00:08:56,512 --> 00:08:59,673
+holds 6.
+
+123
+00:09:00,148 --> 00:09:03,159
+Roll two dice with randint, and print
+their total.
+
+124
+00:09:03,634 --> 00:09:05,932
+Print the date one hundred days from
+today.
+
+125
+00:09:08,032 --> 00:09:10,622
+Bonus. Make your own module with a
+function you like, and import it into
+
+126
+00:09:10,622 --> 00:09:13,213
+another file.
+
+127
+00:09:16,763 --> 00:09:17,653
+Quick recap.
+
+128
+00:09:18,128 --> 00:09:22,730
+One. import, from import, and import as.
+Three ways to borrow code.
+
+129
+00:09:23,205 --> 00:09:28,163
+Two. Any file is a module, and if name
+equals main keeps test code quiet.
+
+130
+00:09:28,638 --> 00:09:34,096
+Three. pip install gets packages, and
+requirements dot t x t shares them.
+
+131
+00:09:34,571 --> 00:09:39,145
+Four. math, random, datetime and os. Your
+everyday toolbox.
+
+132
+00:09:40,495 --> 00:09:44,428
+Your task: a password maker. Use random
+dot choice in a loop to pick 8 characters
+
+133
+00:09:44,428 --> 00:09:48,362
+from a string of letters and numbers.
+
+134
+00:09:48,837 --> 00:09:52,540
+Then save the password to a file, with
+today's date next to it.
+
+135
+00:09:53,890 --> 00:09:57,747
+Next episode: Git and GitHub: a time
+machine for your code.
+
+136
+00:09:58,347 --> 00:09:59,188
+See you soon.
