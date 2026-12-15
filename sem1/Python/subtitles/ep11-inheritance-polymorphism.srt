@@ -1,0 +1,662 @@
+1
+00:00:00,600 --> 00:00:05,183
+Dogs and cats are both animals. They both
+have a name. They both eat.
+
+2
+00:00:05,783 --> 00:00:09,326
+But ask them to speak, and you get very
+different answers. One says woof. The
+
+3
+00:00:09,326 --> 00:00:12,869
+other gives you a look and walks away.
+
+4
+00:00:13,594 --> 00:00:16,454
+In code, you don't want to write the
+eating part twice.
+
+5
+00:00:16,929 --> 00:00:21,353
+Inheritance shares what's the same.
+Polymorphism handles what's different.
+
+6
+00:00:21,953 --> 00:00:24,386
+Those two big words are today's whole
+episode, and by the end, they'll feel
+
+7
+00:00:24,386 --> 00:00:26,819
+small.
+
+8
+00:00:28,319 --> 00:00:32,405
+Last time, in episode 10, you built a
+BankAccount class with __init__ and self,
+
+9
+00:00:32,405 --> 00:00:36,491
+and protected its balance with
+encapsulation.
+
+10
+00:00:37,091 --> 00:00:39,033
+Today, classes start sharing code.
+
+11
+00:00:40,133 --> 00:00:43,624
+By the end, you'll make one class borrow
+from another, reuse its setup with super,
+
+12
+00:00:43,624 --> 00:00:47,115
+override a method, and run one line of
+code that does different things for
+
+13
+00:00:47,115 --> 00:00:50,606
+different objects.
+
+14
+00:00:54,156 --> 00:00:55,578
+Let's start with the problem.
+
+15
+00:00:56,053 --> 00:00:59,736
+Here's a Dog class. It has a name, and a
+method called eat.
+
+16
+00:01:00,211 --> 00:01:04,521
+Now you need a Cat. So you copy the whole
+thing, and change Dog to Cat.
+
+17
+00:01:05,121 --> 00:01:09,935
+Then a Cow. Then a Parrot. Same name, same
+eat, pasted again and again.
+
+18
+00:01:10,535 --> 00:01:14,941
+And when you find a bug in eat, you get to
+fix it in four places. Fun.
+
+19
+00:01:15,666 --> 00:01:18,310
+Inheritance says, write the shared part
+once, in a parent class. Let's call it
+
+20
+00:01:18,310 --> 00:01:20,953
+Animal.
+
+21
+00:01:21,553 --> 00:01:24,779
+Animal has the name, set in init, and the
+eat method.
+
+22
+00:01:25,379 --> 00:01:28,218
+Now, class Dog, and in brackets, Animal.
+Those brackets mean, Dog is a kind of
+
+23
+00:01:28,218 --> 00:01:31,057
+Animal.
+
+24
+00:01:31,657 --> 00:01:34,107
+The body is just pass. Nothing else.
+
+25
+00:01:34,582 --> 00:01:38,663
+Make a dog called Bruno, and call d dot
+eat. Bruno is eating.
+
+26
+00:01:39,263 --> 00:01:43,930
+Dog never wrote an eat method. It
+inherited one from Animal, for free.
+
+27
+00:01:44,530 --> 00:01:47,488
+Animal is called the parent class, or base
+class. Dog is the child class, or
+
+28
+00:01:47,488 --> 00:01:50,447
+subclass.
+
+29
+00:01:51,047 --> 00:01:54,801
+And you can check the family link.
+isinstance, d, Animal, says True. A dog is
+
+30
+00:01:54,801 --> 00:01:58,555
+an animal. Python agrees.
+
+31
+00:02:01,855 --> 00:02:05,359
+Now let's give Dog something only dogs
+have. A breed.
+
+32
+00:02:05,834 --> 00:02:11,282
+So Dog gets its own init, taking a name
+and a breed, and it stores self dot breed.
+
+33
+00:02:11,882 --> 00:02:15,471
+Make Bruno, a pug, and call eat. And it
+crashes. AttributeError. Dog object has no
+
+34
+00:02:15,471 --> 00:02:19,060
+attribute name.
+
+35
+00:02:19,785 --> 00:02:22,918
+Wait, what? Animal sets the name. Why is
+it missing?
+
+36
+00:02:23,393 --> 00:02:27,631
+Because Dog now has its own init. So
+Python runs Dog's init, and Animal's init
+
+37
+00:02:27,631 --> 00:02:31,869
+never runs at all. Nobody stored the name.
+
+38
+00:02:32,594 --> 00:02:36,388
+The fix is one line. super, with brackets,
+dot init, name.
+
+39
+00:02:36,988 --> 00:02:40,261
+super means, the parent class. So this
+line says, hey Animal, please do your
+
+40
+00:02:40,261 --> 00:02:43,534
+normal setup with this name.
+
+41
+00:02:44,134 --> 00:02:47,529
+Then Dog adds its own extra bit, the
+breed, on top.
+
+42
+00:02:48,004 --> 00:02:51,420
+Now Bruno has a name and a breed, and eat
+works again.
+
+43
+00:02:52,020 --> 00:02:56,599
+Think of it like a hostel room. The
+building gives every room a bed and a fan.
+
+44
+00:02:56,599 --> 00:03:01,178
+Your room adds your posters. You don't
+rebuild the walls yourself.
+
+45
+00:03:01,903 --> 00:03:05,296
+Rule of thumb. If a child class has its
+own init, its first line is almost always
+
+46
+00:03:05,296 --> 00:03:08,688
+super dot init.
+
+47
+00:03:11,988 --> 00:03:14,689
+Inheritance can go more than one level
+deep.
+
+48
+00:03:15,164 --> 00:03:19,040
+Animal at the top. Dog under it. And now,
+Puppy under Dog.
+
+49
+00:03:19,640 --> 00:03:22,348
+class Puppy, in brackets, Dog. Give it one
+new method, play, that prints, chases its
+
+50
+00:03:22,348 --> 00:03:25,056
+tail.
+
+51
+00:03:25,656 --> 00:03:29,629
+Make a puppy called Tiny. Tiny can play,
+because Puppy wrote that.
+
+52
+00:03:30,104 --> 00:03:35,554
+Tiny can bark, because Dog wrote that. And
+Tiny can eat, because Animal wrote that.
+
+53
+00:03:36,154 --> 00:03:41,291
+This is called multi level inheritance. A
+grandparent, a parent, and a child.
+
+54
+00:03:41,891 --> 00:03:46,405
+So when you call Tiny dot eat, how does
+Python find it? It looks in Puppy first.
+
+55
+00:03:46,405 --> 00:03:50,919
+Not there. Then Dog. Not there. Then
+Animal. Found it.
+
+56
+00:03:51,644 --> 00:03:56,066
+Python stops at the first match, nearest
+family first. You can even see that search
+
+57
+00:03:56,066 --> 00:04:00,487
+order yourself, by printing Puppy dot
+dunder m r o.
+
+58
+00:04:01,212 --> 00:04:04,763
+One warning. Don't go too deep. Three
+levels is fine. Ten levels, and nobody can
+
+59
+00:04:04,763 --> 00:04:08,314
+find where anything lives.
+
+60
+00:04:11,614 --> 00:04:14,764
+Now the fun part. Different animals,
+different sounds.
+
+61
+00:04:15,239 --> 00:04:18,620
+Give Animal a speak method that prints
+three dots. A generic animal noise, if
+
+62
+00:04:18,620 --> 00:04:22,000
+such a thing exists.
+
+63
+00:04:22,600 --> 00:04:25,502
+Now, inside Dog, write a method with the
+exact same name. speak. And make it print
+
+64
+00:04:25,502 --> 00:04:28,403
+woof.
+
+65
+00:04:29,003 --> 00:04:32,322
+Inside Cat, same name again, speak, and
+print meow.
+
+66
+00:04:32,797 --> 00:04:35,590
+This is called method overriding. The
+child replaces the parent's version with
+
+67
+00:04:35,590 --> 00:04:38,384
+its own.
+
+68
+00:04:38,984 --> 00:04:41,854
+Call speak on a dog, and you get woof.
+Python finds Dog's speak first, and stops
+
+69
+00:04:41,854 --> 00:04:44,723
+looking.
+
+70
+00:04:45,323 --> 00:04:48,010
+Call it on a plain Animal, and you still
+get the three dots. The parent's version
+
+71
+00:04:48,010 --> 00:04:50,696
+didn't break.
+
+72
+00:04:51,296 --> 00:04:54,648
+And if you want both, the parent's part
+and your own, call super dot speak inside,
+
+73
+00:04:54,648 --> 00:04:57,999
+then add your extra line.
+
+74
+00:05:01,299 --> 00:05:02,801
+Here's where it all pays off.
+
+75
+00:05:03,276 --> 00:05:08,271
+Make a list with a dog, a cat, and a plain
+animal. Mixed things, in one list.
+
+76
+00:05:08,871 --> 00:05:11,536
+Now loop. for a in animals, a dot speak.
+
+77
+00:05:12,011 --> 00:05:15,686
+One line of code. Run it. Woof. Meow.
+Three dots.
+
+78
+00:05:16,286 --> 00:05:19,897
+Same call, different behaviour, depending
+on the object. That's polymorphism. The
+
+79
+00:05:19,897 --> 00:05:23,508
+word just means, many shapes.
+
+80
+00:05:24,108 --> 00:05:27,408
+The loop doesn't care what kind of animal
+it has. It just says, speak, and trusts
+
+81
+00:05:27,408 --> 00:05:30,708
+each object to know how.
+
+82
+00:05:31,308 --> 00:05:34,705
+Add a Cow class tomorrow with its own
+speak, drop it into the list, and the loop
+
+83
+00:05:34,705 --> 00:05:38,102
+doesn't change by a single letter.
+
+84
+00:05:38,827 --> 00:05:42,908
+You've actually used this before. len of a
+string counts letters. len of a list
+
+85
+00:05:42,908 --> 00:05:46,990
+counts items. Same function, different
+shapes.
+
+86
+00:05:47,590 --> 00:05:51,573
+And plus adds numbers, but joins strings.
+Same sign, different job. Next episode,
+
+87
+00:05:51,573 --> 00:05:55,557
+you'll teach plus new tricks yourself.
+
+88
+00:05:58,857 --> 00:06:02,486
+Python takes this one step further. It's
+called duck typing.
+
+89
+00:06:02,961 --> 00:06:07,329
+The saying goes, if it walks like a duck
+and quacks like a duck, it's a duck.
+
+90
+00:06:07,929 --> 00:06:11,238
+Make a Robot class. Not an Animal. No
+inheritance at all. Just a speak method
+
+91
+00:06:11,238 --> 00:06:14,547
+that prints beep boop.
+
+92
+00:06:15,147 --> 00:06:17,874
+Put the robot in the same list, and run
+the loop. Woof, meow, beep boop. It just
+
+93
+00:06:17,874 --> 00:06:20,601
+works.
+
+94
+00:06:21,201 --> 00:06:25,927
+Python never asked, are you an Animal? It
+only asked, do you have a speak method?
+
+95
+00:06:26,527 --> 00:06:30,330
+Now add a Car with no speak method. The
+loop crashes. AttributeError. Car object
+
+96
+00:06:30,330 --> 00:06:34,133
+has no attribute speak.
+
+97
+00:06:34,733 --> 00:06:39,553
+So duck typing is about what an object can
+do, not what family it comes from.
+
+98
+00:06:40,153 --> 00:06:44,726
+Lots of other languages check the family
+first, and refuse at the door. Python lets
+
+99
+00:06:44,726 --> 00:06:49,299
+anyone in, and only complains if you can't
+do the job.
+
+100
+00:06:52,599 --> 00:06:55,913
+Let's build something with all of this. A
+tiny game party.
+
+101
+00:06:56,388 --> 00:06:58,944
+A Character has a name, a hundred health
+points, and a basic attack that hits for
+
+102
+00:06:58,944 --> 00:07:01,499
+ten.
+
+103
+00:07:02,099 --> 00:07:06,413
+A Warrior is a Character, but overrides
+attack to hit for twenty five.
+
+104
+00:07:07,013 --> 00:07:10,948
+A Mage is a Character too. Its init calls
+super, then adds mana. And its attack hits
+
+105
+00:07:10,948 --> 00:07:14,884
+for forty, if it has mana left.
+
+106
+00:07:15,609 --> 00:07:18,815
+Then one list, a warrior, a mage, and a
+plain villager, and one loop that asks
+
+107
+00:07:18,815 --> 00:07:22,021
+each of them to attack.
+
+108
+00:07:22,621 --> 00:07:26,032
+Run it. Arjun hits for twenty five. Zara
+hits for forty. The villager hits for ten,
+
+109
+00:07:26,032 --> 00:07:29,443
+bravely.
+
+110
+00:07:30,043 --> 00:07:35,203
+Look at what you used. Inheritance for the
+shared name and health. super for the
+
+111
+00:07:35,203 --> 00:07:40,364
+mage's setup. Overriding for each attack.
+And polymorphism in that one loop.
+
+112
+00:07:41,089 --> 00:07:44,042
+Want a healer next? One new class with its
+own attack, and the loop stays exactly as
+
+113
+00:07:44,042 --> 00:07:46,994
+it is.
+
+114
+00:07:50,294 --> 00:07:52,364
+Three mistakes almost everyone makes.
+
+115
+00:07:52,839 --> 00:07:57,061
+One. Using a parent class before it
+exists. Write class Dog, in brackets,
+
+116
+00:07:57,061 --> 00:08:01,284
+Animal, above the Animal class, and Python
+says, name Animal is not defined. Parent
+
+117
+00:08:01,284 --> 00:08:05,506
+first, always.
+
+118
+00:08:06,231 --> 00:08:11,164
+Two. Forgetting the brackets on super.
+Write super dot init, and you get a
+
+119
+00:08:11,164 --> 00:08:16,098
+strange message about a descriptor. It's
+super with brackets, then dot init.
+
+120
+00:08:16,823 --> 00:08:19,693
+Three. A typo when overriding. Write
+speek, with two e's, and Python doesn't
+
+121
+00:08:19,693 --> 00:08:22,563
+complain.
+
+122
+00:08:23,038 --> 00:08:26,084
+It just quietly runs the parent's speak
+instead, and you sit there wondering why
+
+123
+00:08:26,084 --> 00:08:29,130
+your dog says three dots.
+
+124
+00:08:31,155 --> 00:08:33,226
+Your turn. Pause, and try these.
+
+125
+00:08:33,701 --> 00:08:37,101
+Make a class Shape, with a method area
+that returns zero.
+
+126
+00:08:37,576 --> 00:08:40,254
+Make Square and Circle inherit from Shape,
+and each override area with its own
+
+127
+00:08:40,254 --> 00:08:42,933
+formula.
+
+128
+00:08:43,408 --> 00:08:47,283
+Put a square and a circle in a list, and
+loop to print every area.
+
+129
+00:08:49,383 --> 00:08:52,924
+Bonus. Add a Triangle, and see that your
+loop doesn't change.
+
+130
+00:08:56,474 --> 00:08:57,364
+Quick recap.
+
+131
+00:08:57,839 --> 00:09:02,336
+One. class Child, with Parent in brackets,
+gets everything the parent has.
+
+132
+00:09:02,811 --> 00:09:06,991
+Two. If the child has its own init, call
+super dot init first.
+
+133
+00:09:07,466 --> 00:09:10,450
+Three. Inheritance can stack, and Python
+searches child first, then parent, then
+
+134
+00:09:10,450 --> 00:09:13,434
+grandparent.
+
+135
+00:09:13,909 --> 00:09:19,441
+Four. Overriding changes a method for one
+class, and polymorphism lets one call do
+
+136
+00:09:19,441 --> 00:09:24,973
+the right thing for each object. Duck
+typing only cares about the method.
+
+137
+00:09:26,323 --> 00:09:30,718
+Your task: make a class Vehicle, with a
+name and a method called wheels.
+
+138
+00:09:31,193 --> 00:09:34,280
+Then Car and Bike override wheels, and a
+Truck inherits from Car and uses super for
+
+139
+00:09:34,280 --> 00:09:37,366
+its setup.
+
+140
+00:09:38,716 --> 00:09:42,287
+Next episode: magic methods, operator
+overloading and abstract classes: the last
+
+141
+00:09:42,287 --> 00:09:45,858
+piece of OOP.
+
+142
+00:09:46,458 --> 00:09:47,299
+See you soon.
