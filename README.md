@@ -45,7 +45,8 @@ HTML, CSS and JavaScript, from how the web works to talking to real APIs.
 | 9 | Arrays, objects and error handling in JavaScript | 10:04 | [Watch](sem1/Frontend/ep09-arrays-objects-errors.mp4) | [srt](sem1/Frontend/subtitles/ep09-arrays-objects-errors.srt) |
 | 10 | The DOM and events: make a page react | 9:25 | [Watch](sem1/Frontend/ep10-dom-events.mp4) | [srt](sem1/Frontend/subtitles/ep10-dom-events.srt) |
 | 11 | Forms, validation and browser storage | 9:53 | [Watch](sem1/Frontend/ep11-forms-storage.mp4) | [srt](sem1/Frontend/subtitles/ep11-forms-storage.srt) |
-| 12 | The event loop, callbacks and promises | | coming soon | |
+| 12 | The event loop, callbacks and promises | 9:08 | [Watch](sem1/Frontend/ep12-event-loop.mp4) | [srt](sem1/Frontend/subtitles/ep12-event-loop.srt) |
+| 13 | async/await and fetch: talking to real APIs | | coming soon | |
 
 ## GSoC 2027
 
