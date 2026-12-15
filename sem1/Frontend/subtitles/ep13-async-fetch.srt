@@ -1,0 +1,577 @@
+1
+00:00:00,600 --> 00:00:04,280
+Weather apps. News feeds. The page that
+shows your exam results at midnight while
+
+2
+00:00:04,280 --> 00:00:07,960
+the whole college refreshes it.
+
+3
+00:00:08,560 --> 00:00:11,502
+They all do the same three things. Ask a
+server for data. Wait. Then show it on the
+
+4
+00:00:11,502 --> 00:00:14,443
+page.
+
+5
+00:00:15,168 --> 00:00:18,740
+Today, the app talks to a real server. And
+you'll write it in about five clean lines,
+
+6
+00:00:18,740 --> 00:00:22,311
+with fetch, async and await.
+
+7
+00:00:24,061 --> 00:00:28,332
+Last time, in episode 12, you saw how the
+event loop uses the call stack and two
+
+8
+00:00:28,332 --> 00:00:32,602
+queues, and replaced callback hell with
+promises.
+
+9
+00:00:33,202 --> 00:00:35,405
+Today, the app talks to a real server.
+
+10
+00:00:36,505 --> 00:00:41,656
+By the end, you'll write async functions
+that read like normal code, fetch real
+
+11
+00:00:41,656 --> 00:00:46,808
+data from an API, and show loading and
+error messages like a proper app.
+
+12
+00:00:50,358 --> 00:00:54,170
+Last time, we chained promises with then.
+It works, but a long chain still looks a
+
+13
+00:00:54,170 --> 00:00:57,982
+bit like a recipe written sideways.
+
+14
+00:00:58,707 --> 00:01:02,355
+So JavaScript added two words. async, and
+await. They're still promises underneath.
+
+15
+00:01:02,355 --> 00:01:06,003
+Just nicer to read.
+
+16
+00:01:06,853 --> 00:01:10,487
+You put async before a function. That's
+it. Now the function always returns a
+
+17
+00:01:10,487 --> 00:01:14,121
+promise, whatever you return from it.
+
+18
+00:01:14,971 --> 00:01:18,278
+Return the number five from an async
+function, and you don't get five. You get
+
+19
+00:01:18,278 --> 00:01:21,585
+a promise that will give you five. Like
+ordering a samosa and getting a token
+
+20
+00:01:21,585 --> 00:01:24,892
+number.
+
+21
+00:01:25,742 --> 00:01:28,790
+So to get the value out, you either call
+then on it, or you await it. Which brings
+
+22
+00:01:28,790 --> 00:01:31,838
+us to the second word.
+
+23
+00:01:32,688 --> 00:01:36,190
+Oh, and arrow functions can be async too.
+Just put async before the brackets. Same
+
+24
+00:01:36,190 --> 00:01:39,691
+rules, shorter to write.
+
+25
+00:01:42,741 --> 00:01:46,283
+await means, wait here until this promise
+settles, then give me the value. Like
+
+26
+00:01:46,283 --> 00:01:49,824
+pausing a movie to go get chai. The movie
+waits for you. The rest of the house
+
+27
+00:01:49,824 --> 00:01:53,366
+carries on.
+
+28
+00:01:54,091 --> 00:01:58,456
+Look at this. Get the user. Get their
+orders. Show them. Three lines, top to
+
+29
+00:01:58,456 --> 00:02:02,821
+bottom, like normal code. No then, no
+nesting.
+
+30
+00:02:03,671 --> 00:02:07,589
+Here's the important part. await pauses
+the function, not the page. While this
+
+31
+00:02:07,589 --> 00:02:11,507
+function waits, the browser keeps
+scrolling, clicking, and running other
+
+32
+00:02:11,507 --> 00:02:15,425
+code. Remember the event loop? The
+function steps aside, and comes back when
+
+33
+00:02:15,425 --> 00:02:19,343
+the data arrives.
+
+34
+00:02:20,193 --> 00:02:24,500
+One rule. You can only use await inside an
+async function. Use it anywhere else, and
+
+35
+00:02:24,500 --> 00:02:28,806
+you get a syntax error. The one exception
+is the top level of a module file, which
+
+36
+00:02:28,806 --> 00:02:33,113
+we'll meet next episode.
+
+37
+00:02:33,963 --> 00:02:39,204
+And a classic mistake. If you forget the
+await, you get the promise itself, not the
+
+38
+00:02:39,204 --> 00:02:44,446
+data. Your console proudly prints,
+Promise, pending. Thanks, very helpful.
+
+39
+00:02:47,496 --> 00:02:50,212
+So what happens when the promise is
+rejected? The network drops, or the server
+
+40
+00:02:50,212 --> 00:02:52,927
+is down.
+
+41
+00:02:53,652 --> 00:02:58,620
+With await, you use the try and catch you
+already know. Put the awaits inside try.
+
+42
+00:02:58,620 --> 00:03:03,589
+If any of them fails, JavaScript jumps
+straight into catch, with the error.
+
+43
+00:03:04,439 --> 00:03:08,485
+It's the same idea as dot catch on a
+chain. One place for all your errors. And
+
+44
+00:03:08,485 --> 00:03:12,531
+you can add finally, to clean up either
+way.
+
+45
+00:03:13,381 --> 00:03:17,239
+Don't leave the catch empty, though. An
+empty catch is like a fire alarm with the
+
+46
+00:03:17,239 --> 00:03:21,096
+battery taken out. Very peaceful, until it
+isn't. At least log the error, or show a
+
+47
+00:03:21,096 --> 00:03:24,954
+message.
+
+48
+00:03:25,804 --> 00:03:30,112
+And to test your catch, you don't need to
+unplug the router. Open dev tools, go to
+
+49
+00:03:30,112 --> 00:03:34,419
+the network tab, and set it to offline.
+Now every request fails, on purpose, and
+
+50
+00:03:34,419 --> 00:03:38,727
+you can watch your catch do its job.
+
+51
+00:03:41,777 --> 00:03:46,362
+Now the fun part. fetch. It's the
+browser's built in way to send a request
+
+52
+00:03:46,362 --> 00:03:50,947
+to a server. You give it a URL, and it
+returns a promise.
+
+53
+00:03:51,672 --> 00:03:56,225
+By default, fetch sends a GET request. GET
+means, please give me some data. Like
+
+54
+00:03:56,225 --> 00:04:00,778
+typing an address into the browser bar,
+but from your code.
+
+55
+00:04:01,628 --> 00:04:05,154
+The request travels to the server. The
+server sends back a response. And your
+
+56
+00:04:05,154 --> 00:04:08,680
+code continues from the await.
+
+57
+00:04:09,530 --> 00:04:14,566
+But the response isn't your data yet. It's
+like a parcel. First you check it, then
+
+58
+00:04:14,566 --> 00:04:19,602
+you open it. To open it, you call response
+dot JSON, which also returns a promise. So
+
+59
+00:04:19,602 --> 00:04:24,638
+there are two awaits. One for the
+response, one for the data.
+
+60
+00:04:25,488 --> 00:04:30,858
+And here's the trap that catches everyone.
+fetch only rejects when the network fails
+
+61
+00:04:30,858 --> 00:04:36,229
+completely. If the server replies with
+error 404, not found, or 500, server
+
+62
+00:04:36,229 --> 00:04:41,599
+broke, fetch says, sure, I got a response.
+Success!
+
+63
+00:04:42,449 --> 00:04:48,403
+So always check response dot ok. It's true
+for good status codes, from 200 to 299. If
+
+64
+00:04:48,403 --> 00:04:54,356
+it's false, throw an error yourself, so
+your catch can handle it.
+
+65
+00:04:55,206 --> 00:05:00,202
+And fetch can do more than GET. To send
+data, like a signup form, pass a second
+
+66
+00:05:00,202 --> 00:05:05,199
+argument, with the method POST, a header
+saying it's JSON, and a body made with
+
+67
+00:05:05,199 --> 00:05:10,195
+JSON dot stringify. Same fetch, a few more
+details.
+
+68
+00:05:11,045 --> 00:05:16,686
+Try it. Open the console, and fetch any
+public test API, like a fake to do list.
+
+69
+00:05:16,686 --> 00:05:22,326
+Await the response, then await response
+dot JSON, and log what you get.
+
+70
+00:05:25,876 --> 00:05:30,484
+Many APIs take options in the URL. Like,
+search for pizza, page two. That's the
+
+71
+00:05:30,484 --> 00:05:35,092
+part after the question mark, called the
+query string.
+
+72
+00:05:35,817 --> 00:05:39,649
+You could glue the string together by
+hand. But a space, or an and sign, inside
+
+73
+00:05:39,649 --> 00:05:43,481
+the search word will quietly break it.
+
+74
+00:05:44,331 --> 00:05:48,570
+Instead, make a URL object, and use its
+searchParams. Call set, with a name and a
+
+75
+00:05:48,570 --> 00:05:52,808
+value, and JavaScript adds the question
+mark, the and signs, and escapes the
+
+76
+00:05:52,808 --> 00:05:57,047
+tricky characters for you.
+
+77
+00:05:57,897 --> 00:06:03,010
+Then just pass the URL straight to fetch.
+Clean, much harder to get wrong, and easy
+
+78
+00:06:03,010 --> 00:06:08,123
+to read later. Future you will be
+grateful. Future you is always tired.
+
+79
+00:06:11,173 --> 00:06:15,487
+Now, say your page needs three things. The
+user, the weather, and the news.
+
+80
+00:06:16,212 --> 00:06:21,868
+If you await them one by one, each request
+waits for the previous one to finish. One
+
+81
+00:06:21,868 --> 00:06:27,525
+second, plus one second, plus one second.
+Three seconds of staring at a blank page.
+
+82
+00:06:28,375 --> 00:06:31,782
+But these requests don't depend on each
+other. So why wait?
+
+83
+00:06:32,507 --> 00:06:37,121
+Use Promise dot all. Start all three at
+once, and await them together. Now the
+
+84
+00:06:37,121 --> 00:06:41,735
+whole thing takes about one second, the
+time of the slowest one.
+
+85
+00:06:42,585 --> 00:06:46,296
+You get back an array of results, in the
+same order you asked. Unpack it with array
+
+86
+00:06:46,296 --> 00:06:50,007
+destructuring, from episode nine.
+
+87
+00:06:50,857 --> 00:06:55,640
+One catch. If any single request fails,
+Promise dot all fails too. If you want the
+
+88
+00:06:55,640 --> 00:07:00,423
+results that worked anyway, there's
+Promise dot all settled.
+
+89
+00:07:01,273 --> 00:07:05,472
+So, rule of thumb. If step two needs the
+answer from step one, await one by one. If
+
+90
+00:07:05,472 --> 00:07:09,672
+they're independent, run them together.
+
+91
+00:07:10,522 --> 00:07:15,096
+Big apps do this all the time. The header,
+the sidebar and the feed all load
+
+92
+00:07:15,096 --> 00:07:19,669
+together, so the page appears in one go
+instead of piece by piece.
+
+93
+00:07:22,719 --> 00:07:26,364
+A real app shows the user what's going on.
+And every request has three moments.
+
+94
+00:07:26,364 --> 00:07:30,010
+Loading, success, and error.
+
+95
+00:07:30,735 --> 00:07:34,966
+Before you fetch, show a loading message,
+or a spinner. So the user knows something
+
+96
+00:07:34,966 --> 00:07:39,198
+is happening, and doesn't click the button
+eleven times.
+
+97
+00:07:40,048 --> 00:07:43,658
+When the data arrives, hide the loader,
+and draw the results on the page, with the
+
+98
+00:07:43,658 --> 00:07:47,267
+DOM skills from episode ten.
+
+99
+00:07:48,117 --> 00:07:52,312
+If it fails, hide the loader, and show a
+friendly message. Something like, couldn't
+
+100
+00:07:52,312 --> 00:07:56,507
+load the weather, try again. Not a red
+wall of text.
+
+101
+00:07:57,357 --> 00:08:01,614
+And finally is perfect here. Hide the
+loader in finally, so it disappears
+
+102
+00:08:01,614 --> 00:08:05,871
+whether it worked or not. No spinner
+spinning forever.
+
+103
+00:08:06,721 --> 00:08:10,226
+Bonus moment. Sometimes it works, but the
+list is empty. Show, no results found,
+
+104
+00:08:10,226 --> 00:08:13,730
+instead of a blank space.
+
+105
+00:08:14,580 --> 00:08:17,928
+And disable the button while it loads.
+Then even your most impatient friend can
+
+106
+00:08:17,928 --> 00:08:21,276
+only send one request.
+
+107
+00:08:22,126 --> 00:08:25,913
+Try it. Build a button that fetches a
+random joke from a free API. Show loading
+
+108
+00:08:25,913 --> 00:08:29,700
+while it waits, the joke when it arrives,
+and an error message if you turn your wifi
+
+109
+00:08:29,700 --> 00:08:33,487
+off.
+
+110
+00:08:36,837 --> 00:08:37,727
+Quick recap.
+
+111
+00:08:38,452 --> 00:08:42,764
+One. An async function always returns a
+promise. await pauses that function, not
+
+112
+00:08:42,764 --> 00:08:47,076
+the page. Wrap awaits in try and catch.
+
+113
+00:08:47,801 --> 00:08:52,950
+Two. fetch returns a response. Check
+response dot ok, then await response dot
+
+114
+00:08:52,950 --> 00:08:58,099
+JSON. Build query strings with the URL
+object.
+
+115
+00:08:58,824 --> 00:09:02,270
+Three. Independent requests run together
+with Promise dot all. And always show
+
+116
+00:09:02,270 --> 00:09:05,716
+loading, success and error.
+
+117
+00:09:07,066 --> 00:09:10,071
+Your task. Fetch a list of users from a
+free test API, and show their names on the
+
+118
+00:09:10,071 --> 00:09:13,076
+page.
+
+119
+00:09:13,551 --> 00:09:16,186
+Show loading first, handle errors, and
+fetch two users at once with Promise dot
+
+120
+00:09:16,186 --> 00:09:18,821
+all.
+
+121
+00:09:20,171 --> 00:09:24,932
+Next episode: modules, npm, Vite, and
+making your site fast.
+
+122
+00:09:25,532 --> 00:09:26,373
+See you soon.
