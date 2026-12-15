@@ -1,0 +1,633 @@
+1
+00:00:00,600 --> 00:00:05,024
+You write a to-do list program. You add
+ten tasks. It works beautifully.
+
+2
+00:00:05,624 --> 00:00:09,150
+Then you close it, open it again, and
+every task is gone.
+
+3
+00:00:10,000 --> 00:00:13,032
+Variables live in memory, and memory
+forgets everything when the program stops.
+
+4
+00:00:13,032 --> 00:00:16,063
+Like a goldfish.
+
+5
+00:00:16,913 --> 00:00:19,542
+And then a friend types the word ten where
+you asked for a number, and the whole
+
+6
+00:00:19,542 --> 00:00:22,171
+thing crashes.
+
+7
+00:00:22,896 --> 00:00:26,074
+Today we fix both. Files, so your program
+remembers. And exceptions, so it survives
+
+8
+00:00:26,074 --> 00:00:29,251
+mistakes.
+
+9
+00:00:30,751 --> 00:00:33,934
+Last time, in episode 6, you used sets for
+unique items and dictionaries for
+
+10
+00:00:33,934 --> 00:00:37,117
+key-value lookups.
+
+11
+00:00:37,717 --> 00:00:41,215
+Today, your program saves data and
+survives mistakes.
+
+12
+00:00:42,315 --> 00:00:45,943
+By the end, you'll read and write files,
+know which mode wipes your data, and catch
+
+13
+00:00:45,943 --> 00:00:49,571
+errors before they crash your program.
+
+14
+00:00:53,121 --> 00:00:58,638
+A file is just a box of text on your disk.
+It stays there after your program stops.
+
+15
+00:00:59,238 --> 00:01:03,477
+To use one, you open it. open, with the
+file's name, and a mode.
+
+16
+00:01:04,077 --> 00:01:06,910
+The mode says what you plan to do. r means
+read. That's the default, so you can leave
+
+17
+00:01:06,910 --> 00:01:09,744
+it out.
+
+18
+00:01:10,344 --> 00:01:13,504
+w means write. It creates the file if it
+isn't there. And if it is there, it wipes
+
+19
+00:01:13,504 --> 00:01:16,665
+it clean first.
+
+20
+00:01:17,390 --> 00:01:21,346
+a means append. It adds to the end and
+keeps what's already there.
+
+21
+00:01:22,071 --> 00:01:27,326
+There are two more you'll see. r plus lets
+you read and write the same file. And
+
+22
+00:01:27,326 --> 00:01:32,580
+adding a b, like r b, opens it as raw
+bytes, for things like images.
+
+23
+00:01:33,305 --> 00:01:36,600
+For text, r, w and a are all you need. And
+please remember: w is the one with the
+
+24
+00:01:36,600 --> 00:01:39,895
+eraser.
+
+25
+00:01:43,445 --> 00:01:48,166
+Say shopping dot t x t has three lines.
+Milk, eggs and bread.
+
+26
+00:01:48,766 --> 00:01:53,852
+f equals open shopping dot t x t. Now f is
+a handle to the file.
+
+27
+00:01:54,452 --> 00:01:58,903
+f dot read gives you the whole file as one
+string. Notice the backslash n after each
+
+28
+00:01:58,903 --> 00:02:03,354
+item. That's the invisible new line
+character.
+
+29
+00:02:04,204 --> 00:02:08,470
+f dot readline gives you one line at a
+time. Call it again, and you get the next
+
+30
+00:02:08,470 --> 00:02:12,735
+one. It remembers where it stopped, like a
+bookmark.
+
+31
+00:02:13,585 --> 00:02:17,297
+f dot readlines gives you every line,
+packed into a list.
+
+32
+00:02:18,022 --> 00:02:23,509
+But the nicest way is a plain for loop.
+for line in f. One line each time round.
+
+33
+00:02:24,109 --> 00:02:28,460
+Add dot strip, and the new line character
+is trimmed off. Clean words.
+
+34
+00:02:29,185 --> 00:02:33,781
+And when you're done, f dot close. Leaving
+files open is like leaving the fridge door
+
+35
+00:02:33,781 --> 00:02:38,376
+open. Nothing breaks right away, but it's
+a bad habit.
+
+36
+00:02:41,926 --> 00:02:45,498
+Now writing. Open in w mode, then f dot
+write.
+
+37
+00:02:46,098 --> 00:02:48,817
+Here's the surprise. write hi, then write
+there, and the file says hithere. All
+
+38
+00:02:48,817 --> 00:02:51,536
+stuck together.
+
+39
+00:02:52,261 --> 00:02:56,219
+write doesn't add a new line for you. You
+add the backslash n yourself.
+
+40
+00:02:57,069 --> 00:03:01,591
+And now the trap. Open a file that already
+has your notes, in w mode.
+
+41
+00:03:02,066 --> 00:03:06,477
+The moment you open it, before you write a
+single letter, the old notes are gone.
+
+42
+00:03:07,202 --> 00:03:10,116
+Open it in a mode instead, and your new
+line goes at the end, after everything
+
+43
+00:03:10,116 --> 00:03:13,030
+that was there.
+
+44
+00:03:13,880 --> 00:03:17,546
+Rule of thumb. w for a fresh start. a for
+a diary.
+
+45
+00:03:21,096 --> 00:03:24,602
+Remembering to close every file is
+annoying. And if your program crashes
+
+46
+00:03:24,602 --> 00:03:28,107
+halfway, the close line never runs.
+
+47
+00:03:28,707 --> 00:03:33,527
+So Python gives you with. with open
+shopping dot t x t as f, colon.
+
+48
+00:03:34,127 --> 00:03:36,515
+Everything indented under it can use f.
+
+49
+00:03:36,990 --> 00:03:39,962
+The moment the block ends, Python closes
+the file for you. Even if something
+
+50
+00:03:39,962 --> 00:03:42,935
+crashes inside.
+
+51
+00:03:43,660 --> 00:03:46,576
+Check f dot closed afterwards, and it says
+True.
+
+52
+00:03:47,301 --> 00:03:52,439
+It's like a door that shuts itself behind
+you. Use with every time you open a file.
+
+53
+00:03:55,989 --> 00:03:58,326
+Now the second problem. Crashes.
+
+54
+00:03:58,801 --> 00:04:02,836
+age equals int of input. You expect
+someone to type 19.
+
+55
+00:04:03,311 --> 00:04:06,760
+Someone types ten, in letters. Python
+can't turn that into a number. ValueError.
+
+56
+00:04:06,760 --> 00:04:10,209
+The program stops dead.
+
+57
+00:04:11,059 --> 00:04:13,449
+Errors like this, the ones that happen
+while the program runs, are called
+
+58
+00:04:13,449 --> 00:04:15,839
+exceptions.
+
+59
+00:04:16,439 --> 00:04:19,495
+You can catch them. Put the risky line
+inside try.
+
+60
+00:04:19,970 --> 00:04:22,742
+Then add except ValueError, and say what
+to do if it goes wrong. Print, please type
+
+61
+00:04:22,742 --> 00:04:25,515
+a number.
+
+62
+00:04:26,240 --> 00:04:29,843
+Now when someone types ten, there's no
+crash. Python jumps to the except block,
+
+63
+00:04:29,843 --> 00:04:33,446
+prints the message, and carries on.
+
+64
+00:04:34,296 --> 00:04:37,886
+try is the trapeze artist. except is the
+safety net.
+
+65
+00:04:41,436 --> 00:04:44,859
+Catch errors by name, so you only catch
+the ones you expect.
+
+66
+00:04:45,334 --> 00:04:50,134
+ValueError. The type is right, but the
+value is wrong. int of the word ten.
+
+67
+00:04:50,734 --> 00:04:55,108
+TypeError. The types don't mix. The string
+5 plus the number 5.
+
+68
+00:04:55,708 --> 00:04:59,394
+FileNotFoundError. You tried to open a
+file that isn't there.
+
+69
+00:04:59,994 --> 00:05:05,204
+ZeroDivisionError. You divided by zero.
+Maths teachers everywhere sigh.
+
+70
+00:05:05,929 --> 00:05:10,244
+One try can have several except blocks,
+one for each kind of problem.
+
+71
+00:05:10,844 --> 00:05:13,558
+Python checks them from the top, and runs
+the first one that matches. Just like
+
+72
+00:05:13,558 --> 00:05:16,271
+elif.
+
+73
+00:05:16,871 --> 00:05:19,515
+You can also save the error with as e, and
+print it. That gives you Python's own
+
+74
+00:05:19,515 --> 00:05:22,159
+message.
+
+75
+00:05:25,709 --> 00:05:28,977
+Two more words to finish the set. finally,
+and raise.
+
+76
+00:05:29,452 --> 00:05:34,205
+A finally block always runs. Error or no
+error. Caught or not caught.
+
+77
+00:05:34,805 --> 00:05:39,012
+It's the place for cleanup. Closing
+things, saving, saying goodbye.
+
+78
+00:05:39,737 --> 00:05:44,062
+There's also else. It runs only if the try
+block had no error at all.
+
+79
+00:05:44,912 --> 00:05:47,811
+And raise lets you throw your own error,
+on purpose.
+
+80
+00:05:48,286 --> 00:05:52,479
+Say a function sets someone's age. A
+negative age makes no sense.
+
+81
+00:05:52,954 --> 00:05:58,250
+So you write, if age is less than zero,
+raise ValueError, age can't be negative.
+
+82
+00:05:58,975 --> 00:06:03,410
+Now whoever calls it with minus 5 gets a
+clear message, instead of a silent wrong
+
+83
+00:06:03,410 --> 00:06:07,845
+answer. Loud and early beats quiet and
+wrong.
+
+84
+00:06:11,395 --> 00:06:14,742
+One thing trips up everyone. Files only
+hold text.
+
+85
+00:06:15,342 --> 00:06:18,492
+Try f dot write of the number 95, and
+Python complains. TypeError. write wants a
+
+86
+00:06:18,492 --> 00:06:21,642
+string.
+
+87
+00:06:22,367 --> 00:06:27,391
+So you turn it into text first. str of 95.
+Now it writes fine.
+
+88
+00:06:28,116 --> 00:06:31,116
+Reading works the same way, backwards.
+Everything comes back as a string. Even
+
+89
+00:06:31,116 --> 00:06:34,117
+the 95.
+
+90
+00:06:34,717 --> 00:06:37,682
+Add ten to it, and you get another
+TypeError. The string 95 and the number 10
+
+91
+00:06:37,682 --> 00:06:40,648
+don't mix.
+
+92
+00:06:41,373 --> 00:06:47,850
+So you wrap it in int. int of 95, plus 10,
+and now it's a real number. 105.
+
+93
+00:06:48,700 --> 00:06:52,274
+What if one line holds two things, like a
+name and a score? Put a comma between
+
+94
+00:06:52,274 --> 00:06:55,847
+them. Asha, comma, 95.
+
+95
+00:06:56,447 --> 00:07:00,500
+When you read it back, strip the line,
+then split it with a comma inside. It cuts
+
+96
+00:07:00,500 --> 00:07:04,554
+the line into a list. Asha, and 95.
+
+97
+00:07:05,279 --> 00:07:09,932
+Take the second item, wrap it in int, and
+you have a score you can do maths with.
+
+98
+00:07:10,657 --> 00:07:15,518
+That little comma trick is how real
+spreadsheet files are stored. They're
+
+99
+00:07:15,518 --> 00:07:20,379
+called C S V files. Comma separated
+values. Just text, with commas.
+
+100
+00:07:23,929 --> 00:07:27,657
+Let's build something with both. A tiny
+diary that remembers.
+
+101
+00:07:28,132 --> 00:07:30,690
+First, ask for today's entry with input.
+
+102
+00:07:31,165 --> 00:07:35,284
+Then with open diary dot t x t, in a mode,
+write the entry and a new line. Append, so
+
+103
+00:07:35,284 --> 00:07:39,403
+yesterday stays safe.
+
+104
+00:07:40,253 --> 00:07:42,600
+Then read the whole diary back, and print
+it.
+
+105
+00:07:43,200 --> 00:07:46,501
+But on the very first run, there's no
+diary file yet.
+
+106
+00:07:46,976 --> 00:07:51,840
+Opening it to read would give a
+FileNotFoundError. So that part goes
+
+107
+00:07:51,840 --> 00:07:56,704
+inside try, with except FileNotFoundError
+printing, no entries yet.
+
+108
+00:07:57,554 --> 00:08:01,513
+Run it twice. The first entry is still
+there the second time. Your program
+
+109
+00:08:01,513 --> 00:08:05,472
+finally has a memory. Better than the
+goldfish.
+
+110
+00:08:06,197 --> 00:08:09,422
+And if you ever want a fresh diary, open
+it once in w mode. Now you know exactly
+
+111
+00:08:09,422 --> 00:08:12,647
+what that does.
+
+112
+00:08:16,197 --> 00:08:17,584
+Three mistakes to dodge.
+
+113
+00:08:18,059 --> 00:08:21,916
+One. Opening your only copy of something
+in w mode. It's wiped the second you open
+
+114
+00:08:21,916 --> 00:08:25,773
+it. Use a when you want to add.
+
+115
+00:08:26,498 --> 00:08:31,482
+Two. Forgetting the backslash n. All your
+lines end up glued into one long line.
+
+116
+00:08:32,207 --> 00:08:35,794
+Three. A bare except, with no error name.
+It catches everything, even your own
+
+117
+00:08:35,794 --> 00:08:39,380
+typos. Your bug stays hidden, and you'll
+spend an hour wondering why nothing
+
+118
+00:08:39,380 --> 00:08:42,967
+happens.
+
+119
+00:08:45,117 --> 00:08:47,188
+Your turn. Pause, and try these.
+
+120
+00:08:47,663 --> 00:08:51,010
+Write three of your favourite foods to a
+file, one per line.
+
+121
+00:08:51,485 --> 00:08:55,035
+Read the file back with a for loop, and
+print each food with strip.
+
+122
+00:08:55,510 --> 00:08:59,934
+Ask for a number with int of input, and
+catch the ValueError if it isn't one.
+
+123
+00:09:02,034 --> 00:09:06,322
+Bonus. Keep asking in a while loop until
+they type a real number.
+
+124
+00:09:09,872 --> 00:09:10,762
+Quick recap.
+
+125
+00:09:11,237 --> 00:09:15,552
+One. with open closes the file for you,
+even if something crashes.
+
+126
+00:09:16,027 --> 00:09:19,688
+Two. r reads, w wipes and writes, a adds
+to the end.
+
+127
+00:09:20,163 --> 00:09:24,386
+Three. try runs the risky code, except
+catches errors by name.
+
+128
+00:09:24,861 --> 00:09:28,730
+Four. finally always runs, and raise
+throws your own error.
+
+129
+00:09:30,080 --> 00:09:33,494
+Your task: a high score saver. Ask for a
+name and a score, and append them to
+
+130
+00:09:33,494 --> 00:09:36,909
+scores dot t x t.
+
+131
+00:09:37,384 --> 00:09:40,214
+Then read the file and print every score.
+If the file isn't there yet, print, no
+
+132
+00:09:40,214 --> 00:09:43,045
+scores yet.
+
+133
+00:09:44,395 --> 00:09:49,678
+Next episode: modules, pip, and the four
+built-in libraries you'll use everywhere.
+
+134
+00:09:50,278 --> 00:09:51,119
+See you soon.

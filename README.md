@@ -22,7 +22,8 @@ Introduction to Computer Programming, from installing Python to object-oriented 
 | 4 | Functions: def, return, *args, **kwargs and lambda | 9:59 | [Watch](sem1/Python/ep04-functions.mp4) | [srt](sem1/Python/subtitles/ep04-functions.srt) |
 | 5 | Lists and tuples: storing many values in order | 9:42 | [Watch](sem1/Python/ep05-lists-tuples.mp4) | [srt](sem1/Python/subtitles/ep05-lists-tuples.srt) |
 | 6 | Sets and dictionaries: fast lookups in Python | 9:51 | [Watch](sem1/Python/ep06-sets-dicts.mp4) | [srt](sem1/Python/subtitles/ep06-sets-dicts.srt) |
-| 7 | Files and exceptions: saving data and handling errors | | coming soon | |
+| 7 | Files and exceptions: saving data and handling errors | 9:54 | [Watch](sem1/Python/ep07-files-exceptions.mp4) | [srt](sem1/Python/subtitles/ep07-files-exceptions.srt) |
+| 8 | Modules, pip and Python's built-in libraries | | coming soon | |
 
 ## Frontend from Zero
 
