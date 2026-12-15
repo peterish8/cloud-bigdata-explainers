@@ -1,0 +1,654 @@
+1
+00:00:00,600 --> 00:00:03,200
+Here's a list of ten thousand names. Some
+of them show up twice. Find the
+
+2
+00:00:03,200 --> 00:00:05,800
+duplicates.
+
+3
+00:00:06,400 --> 00:00:09,090
+With a list, Python checks every name
+against every other name. That's millions
+
+4
+00:00:09,090 --> 00:00:11,780
+of checks.
+
+5
+00:00:12,505 --> 00:00:15,400
+Your laptop fan starts sounding like a
+hair dryer.
+
+6
+00:00:16,250 --> 00:00:19,487
+With a set, it's one line, and it's done
+before you blink.
+
+7
+00:00:20,087 --> 00:00:23,932
+Today, two of Python's speed tools. Sets,
+and dictionaries.
+
+8
+00:00:25,432 --> 00:00:29,251
+Last time, in episode 5, you stored values
+in lists and tuples, and learned indexing,
+
+9
+00:00:29,251 --> 00:00:33,070
+slicing and unpacking.
+
+10
+00:00:33,670 --> 00:00:35,833
+Today, we look things up in an instant.
+
+11
+00:00:36,933 --> 00:00:41,038
+By the end, you'll remove duplicates in
+one line, compare two groups like a Venn
+
+12
+00:00:41,038 --> 00:00:45,144
+diagram, and store anything you can look
+up by name.
+
+13
+00:00:48,694 --> 00:00:53,176
+A set is a bag of items with two rules. No
+duplicates, and no order.
+
+14
+00:00:53,651 --> 00:00:58,092
+You make one with curly brackets. fruits
+equals apple, mango, apple.
+
+15
+00:00:58,692 --> 00:01:01,643
+Print it, and you get apple and mango. The
+second apple just vanishes. Sets don't do
+
+16
+00:01:01,643 --> 00:01:04,594
+repeats.
+
+17
+00:01:05,319 --> 00:01:08,293
+So the easy way to remove duplicates from
+a list? Wrap it in set. set of names.
+
+18
+00:01:08,293 --> 00:01:11,267
+Done.
+
+19
+00:01:11,867 --> 00:01:15,149
+And len of that set tells you how many
+unique names there are.
+
+20
+00:01:15,874 --> 00:01:19,236
+To add an item, use add. fruits dot add
+banana.
+
+21
+00:01:19,711 --> 00:01:22,594
+To take one out, use remove. But if the
+item isn't there, remove crashes with a
+
+22
+00:01:22,594 --> 00:01:25,477
+KeyError.
+
+23
+00:01:26,077 --> 00:01:30,219
+discard does the same job, quietly. No
+item, no problem.
+
+24
+00:01:30,819 --> 00:01:34,048
+One thing you can't do is ask for item
+number zero. A set has no order, so it has
+
+25
+00:01:34,048 --> 00:01:37,278
+no positions.
+
+26
+00:01:40,578 --> 00:01:43,111
+Sets really shine when you compare two
+groups.
+
+27
+00:01:43,586 --> 00:01:48,677
+Say the cricket team has Asha, Ben and
+Chen. The football team has Ben and Dev.
+
+28
+00:01:49,277 --> 00:01:51,889
+Draw them as two circles. Ben plays both,
+so he sits in the middle, where they
+
+29
+00:01:51,889 --> 00:01:54,501
+overlap.
+
+30
+00:01:55,101 --> 00:02:00,946
+Union, with the pipe sign, gives everyone
+in either team. Asha, Ben, Chen and Dev.
+
+31
+00:02:01,546 --> 00:02:06,279
+Intersection, with the and sign, gives
+only the people in both. Just Ben.
+
+32
+00:02:06,879 --> 00:02:09,496
+Difference, with a minus, gives cricket
+players who don't play football. Asha and
+
+33
+00:02:09,496 --> 00:02:12,114
+Chen.
+
+34
+00:02:12,714 --> 00:02:16,379
+And the hat sign gives people in exactly
+one team, not both. Asha, Chen and Dev.
+
+35
+00:02:16,379 --> 00:02:20,044
+Everyone except Ben.
+
+36
+00:02:20,644 --> 00:02:23,312
+That's exactly how apps find mutual
+friends. Your friends and their friends,
+
+37
+00:02:23,312 --> 00:02:25,980
+intersected.
+
+38
+00:02:26,580 --> 00:02:31,830
+And to ask if one person is in a team, use
+the in keyword. Is Dev in football? True.
+
+39
+00:02:31,830 --> 00:02:37,079
+With a set, that answer is instant, even
+with a million names.
+
+40
+00:02:40,379 --> 00:02:44,032
+Now dictionaries. A real dictionary maps a
+word to its meaning. A Python dictionary
+
+41
+00:02:44,032 --> 00:02:47,684
+maps a key to a value.
+
+42
+00:02:48,284 --> 00:02:54,296
+student equals, curly brackets, name colon
+Asha, age colon 19, city colon Pune.
+
+43
+00:02:54,895 --> 00:02:57,790
+Think of a cabinet with labelled drawers.
+The label is the key. What's inside is the
+
+44
+00:02:57,790 --> 00:03:00,686
+value.
+
+45
+00:03:01,411 --> 00:03:06,286
+To open a drawer, put the key in square
+brackets. student of name gives Asha.
+
+46
+00:03:06,886 --> 00:03:11,360
+Ask for a key that isn't there, like
+student of marks, and you get a KeyError.
+
+47
+00:03:11,960 --> 00:03:16,755
+The polite way is get. student dot get
+marks gives None, instead of crashing.
+
+48
+00:03:17,230 --> 00:03:21,481
+You can even give get a backup value. get
+marks comma zero gives zero.
+
+49
+00:03:22,206 --> 00:03:25,310
+Keys must be unique. Values can repeat as
+much as they like. Two students can both
+
+50
+00:03:25,310 --> 00:03:28,413
+be 19.
+
+51
+00:03:29,013 --> 00:03:33,380
+And one nice bonus. A dictionary remembers
+the order you added things in. A set
+
+52
+00:03:33,380 --> 00:03:37,748
+doesn't. So your drawers stay in the order
+you built them.
+
+53
+00:03:41,048 --> 00:03:43,553
+Changing a dictionary is just assignment.
+
+54
+00:03:44,028 --> 00:03:49,121
+student of age equals 20. The old 19 is
+replaced. Happy birthday.
+
+55
+00:03:49,721 --> 00:03:55,179
+If the key is new, the same line adds a
+new drawer. student of marks equals 88.
+
+56
+00:03:55,779 --> 00:03:58,716
+To remove a drawer, pop hands you the
+value as it leaves. student dot pop city
+
+57
+00:03:58,716 --> 00:04:01,652
+gives Pune.
+
+58
+00:04:02,252 --> 00:04:06,480
+del removes it without handing anything
+back. del student of marks.
+
+59
+00:04:07,080 --> 00:04:10,706
+And the in keyword checks the keys. name
+in student is True.
+
+60
+00:04:14,006 --> 00:04:16,616
+Loop over a dictionary, and you get its
+keys.
+
+61
+00:04:17,091 --> 00:04:20,536
+for key in student, print key. That prints
+name and age.
+
+62
+00:04:21,136 --> 00:04:23,295
+dot values gives just the values.
+
+63
+00:04:23,770 --> 00:04:27,444
+And dot items gives both, as pairs. for
+key comma value in student dot items.
+
+64
+00:04:27,444 --> 00:04:31,118
+That's the one you'll use most.
+
+65
+00:04:31,843 --> 00:04:36,075
+Here's a classic. Count how many times
+each word appears in a sentence.
+
+66
+00:04:36,550 --> 00:04:38,953
+Start with an empty dictionary called
+counts.
+
+67
+00:04:39,428 --> 00:04:44,692
+For each word, counts of word equals
+counts dot get word comma zero, plus one.
+
+68
+00:04:45,292 --> 00:04:48,451
+The first time a word shows up, get gives
+zero, so its count becomes one. After
+
+69
+00:04:48,451 --> 00:04:51,610
+that, it just goes up.
+
+70
+00:04:52,210 --> 00:04:55,040
+The word the ends up with three. Every
+word counter and spam filter starts a lot
+
+71
+00:04:55,040 --> 00:04:57,870
+like this.
+
+72
+00:05:01,170 --> 00:05:03,750
+So why is a set or a dictionary so fast?
+
+73
+00:05:04,225 --> 00:05:08,356
+To find something in a list, Python walks
+from the start, item by item. Ten thousand
+
+74
+00:05:08,356 --> 00:05:12,488
+items, up to ten thousand checks.
+
+75
+00:05:13,088 --> 00:05:16,068
+A set does something smarter. It runs each
+item through a hash function, which turns
+
+76
+00:05:16,068 --> 00:05:19,048
+it into a number.
+
+77
+00:05:19,648 --> 00:05:22,359
+That number says exactly which slot to
+look in. So Python jumps straight there.
+
+78
+00:05:22,359 --> 00:05:25,069
+One check.
+
+79
+00:05:25,669 --> 00:05:28,568
+It's like a library where every book's
+title tells you its shelf. No walking up
+
+80
+00:05:28,568 --> 00:05:31,466
+and down the aisles.
+
+81
+00:05:32,066 --> 00:05:34,959
+This is also why keys must be things that
+can't change, like strings, numbers and
+
+82
+00:05:34,959 --> 00:05:37,852
+tuples.
+
+83
+00:05:38,452 --> 00:05:42,562
+A list as a key? TypeError, unhashable
+type list. If the key could change, its
+
+84
+00:05:42,562 --> 00:05:46,673
+number would change, and Python would lose
+the drawer.
+
+85
+00:05:47,273 --> 00:05:51,146
+So here's the rule of thumb. If your
+program keeps asking, is this thing in
+
+86
+00:05:51,146 --> 00:05:55,019
+here, use a set or a dictionary, not a
+list.
+
+87
+00:05:58,319 --> 00:06:03,504
+In real programs, you rarely have just one
+dictionary. You have a whole list of them.
+
+88
+00:06:03,979 --> 00:06:08,776
+students equals a list, and each student
+is a dictionary with a name and marks.
+
+89
+00:06:09,376 --> 00:06:14,296
+This shape is everywhere. When an app
+talks to a server, the data usually comes
+
+90
+00:06:14,296 --> 00:06:19,217
+back looking exactly like this. It's
+called JSON, and you'll meet it again.
+
+91
+00:06:19,942 --> 00:06:22,902
+Loop over the list, and each s is one
+whole dictionary. Print s of name, and s
+
+92
+00:06:22,902 --> 00:06:25,862
+of marks.
+
+93
+00:06:26,587 --> 00:06:31,858
+Who topped the class? max of students,
+with a key. lambda s, colon, s of marks.
+
+94
+00:06:32,458 --> 00:06:35,870
+Remember lambda from episode 4? It tells
+max what to compare. The answer is Asha,
+
+95
+00:06:35,870 --> 00:06:39,283
+with 91.
+
+96
+00:06:39,883 --> 00:06:43,797
+Swap max for min, and the same line finds
+who scored lowest. That's Ben, with 78.
+
+97
+00:06:43,797 --> 00:06:47,711
+Someone buy Ben a coffee.
+
+98
+00:06:48,436 --> 00:06:51,327
+A list for the order, dictionaries for the
+details. That combo will carry most of
+
+99
+00:06:51,327 --> 00:06:54,218
+your projects.
+
+100
+00:06:57,768 --> 00:07:02,245
+Let's build a tiny phone book. The kind
+every phone has, minus the ads.
+
+101
+00:07:02,720 --> 00:07:06,465
+contacts equals a dictionary. Asha maps to
+her number, Ben maps to his. Names are
+
+102
+00:07:06,465 --> 00:07:10,210
+keys, numbers are values.
+
+103
+00:07:10,935 --> 00:07:15,594
+Save a new contact. contacts of Chen
+equals his number. One line.
+
+104
+00:07:16,194 --> 00:07:21,131
+Look someone up with get, and give it a
+backup message. contacts dot get Dev,
+
+105
+00:07:21,131 --> 00:07:26,068
+comma, not saved. Dev isn't there, so you
+get not saved, and no crash.
+
+106
+00:07:26,918 --> 00:07:30,926
+Ben got a new phone. It's the same line as
+saving. A key can only exist once, so his
+
+107
+00:07:30,926 --> 00:07:34,933
+old number is simply replaced.
+
+108
+00:07:35,783 --> 00:07:39,028
+Now print the whole book in A to Z order.
+for name comma number in sorted of
+
+109
+00:07:39,028 --> 00:07:42,274
+contacts dot items.
+
+110
+00:07:42,999 --> 00:07:45,690
+sorted puts the pairs in order by their
+first item, the name. And there's your
+
+111
+00:07:45,690 --> 00:07:48,380
+contact list.
+
+112
+00:07:48,980 --> 00:07:53,377
+Chen changed his number again? Time to let
+him go. contacts dot pop Chen removes him,
+
+113
+00:07:53,377 --> 00:07:57,774
+and hands back his old number, just in
+case.
+
+114
+00:07:58,374 --> 00:08:01,746
+And len of contacts tells you how many
+people you've saved. Two. That's fine.
+
+115
+00:08:01,746 --> 00:08:05,117
+Quality over quantity.
+
+116
+00:08:05,842 --> 00:08:08,464
+Save, look up, update, list. Four lines,
+and you've built the heart of a contacts
+
+117
+00:08:08,464 --> 00:08:11,087
+app.
+
+118
+00:08:14,637 --> 00:08:16,025
+Three mistakes to dodge.
+
+119
+00:08:16,500 --> 00:08:20,236
+One. Empty curly brackets make an empty
+dictionary, not a set. For an empty set,
+
+120
+00:08:20,236 --> 00:08:23,972
+write set with round brackets.
+
+121
+00:08:24,697 --> 00:08:27,297
+Two. Square brackets with a missing key
+crash. Use get when you're not sure the
+
+122
+00:08:27,297 --> 00:08:29,896
+key is there.
+
+123
+00:08:30,621 --> 00:08:35,800
+Three. Asking a set for item zero.
+TypeError, set object is not
+
+124
+00:08:35,800 --> 00:08:40,979
+subscriptable. Which is Python's fancy way
+of saying, sets don't have positions.
+
+125
+00:08:43,004 --> 00:08:45,076
+Your turn. Pause, and try these.
+
+126
+00:08:45,551 --> 00:08:48,102
+Make a list of your friends' names with a
+repeat in it. Use set to count the unique
+
+127
+00:08:48,102 --> 00:08:50,654
+ones.
+
+128
+00:08:51,128 --> 00:08:55,180
+Make a dictionary of three phone contacts.
+Print one number with get.
+
+129
+00:08:55,655 --> 00:08:59,594
+Then loop over it with items, and print
+each name next to its number.
+
+130
+00:09:01,694 --> 00:09:06,293
+Hint. items gives you two things each
+time, so use two names in your for loop.
+
+131
+00:09:09,843 --> 00:09:10,733
+Quick recap.
+
+132
+00:09:11,208 --> 00:09:16,569
+One. A set holds unique items, with no
+order. Great for removing duplicates.
+
+133
+00:09:17,044 --> 00:09:20,816
+Two. Union, intersection and difference
+compare two sets.
+
+134
+00:09:21,291 --> 00:09:26,285
+Three. A dictionary maps keys to values,
+and get is the safe way to read one.
+
+135
+00:09:26,760 --> 00:09:30,109
+Four. Loop with items to get each key and
+value together.
+
+136
+00:09:31,459 --> 00:09:34,233
+Your task: count how many times each
+letter appears in your full name, using a
+
+137
+00:09:34,233 --> 00:09:37,007
+dictionary.
+
+138
+00:09:37,482 --> 00:09:40,448
+Then print only the letters that appear
+more than once.
+
+139
+00:09:41,798 --> 00:09:46,896
+Next episode: files and exceptions: saving
+data, and stopping crashes.
+
+140
+00:09:47,496 --> 00:09:48,337
+See you soon.
