@@ -40,7 +40,8 @@ HTML, CSS and JavaScript, from how the web works to talking to real APIs.
 | 6 | Bootstrap 5 in 10 minutes: grid, utilities and components | 9:57 | [Watch](sem1/Frontend/ep06-bootstrap.mp4) | [srt](sem1/Frontend/subtitles/ep06-bootstrap.srt) |
 | 7 | JavaScript basics: variables, types, coercion and loops | 9:52 | [Watch](sem1/Frontend/ep07-js-basics.mp4) | [srt](sem1/Frontend/subtitles/ep07-js-basics.srt) |
 | 8 | JavaScript functions, scope and closures | 9:40 | [Watch](sem1/Frontend/ep08-functions-closures.mp4) | [srt](sem1/Frontend/subtitles/ep08-functions-closures.srt) |
-| 9 | Arrays, objects and error handling in JavaScript | | coming soon | |
+| 9 | Arrays, objects and error handling in JavaScript | 10:04 | [Watch](sem1/Frontend/ep09-arrays-objects-errors.mp4) | [srt](sem1/Frontend/subtitles/ep09-arrays-objects-errors.srt) |
+| 10 | The DOM and events: make a page react | | coming soon | |
 
 ## GSoC 2027
 

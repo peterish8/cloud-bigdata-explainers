@@ -1,0 +1,599 @@
+1
+00:00:00,600 --> 00:00:03,411
+Most of the loops you'll ever write can be
+replaced by three words. map, filter and
+
+2
+00:00:03,411 --> 00:00:06,222
+reduce.
+
+3
+00:00:06,947 --> 00:00:11,604
+Add destructuring and three little dots,
+and your code gets about half as long.
+
+4
+00:00:12,329 --> 00:00:16,091
+Then we make it safe, so one bad value
+doesn't crash your whole page. Today,
+
+5
+00:00:16,091 --> 00:00:19,853
+collections of data, handled properly.
+
+6
+00:00:21,603 --> 00:00:24,894
+Last time, in episode 8, you wrote
+function declarations, expressions and
+
+7
+00:00:24,894 --> 00:00:28,184
+arrows, and built a closure.
+
+8
+00:00:28,784 --> 00:00:31,657
+Today, we handle collections of data,
+safely.
+
+9
+00:00:32,757 --> 00:00:37,322
+By the end, you'll transform lists without
+writing a single loop, pull values out of
+
+10
+00:00:37,322 --> 00:00:41,887
+objects in one line, and catch errors
+before your users see them.
+
+11
+00:00:45,437 --> 00:00:49,693
+Arrays come with built in methods. push
+adds to the end. pop takes from the end.
+
+12
+00:00:49,693 --> 00:00:53,950
+Like a stack of plates. You always grab
+the top one. shift and unshift do the same
+
+13
+00:00:53,950 --> 00:00:58,206
+at the front of the array.
+
+14
+00:00:58,931 --> 00:01:03,312
+forEach runs a function for every item.
+Here, it logs each fruit. It doesn't give
+
+15
+00:01:03,312 --> 00:01:07,694
+anything back. It just does a job for each
+one.
+
+16
+00:01:08,419 --> 00:01:12,934
+Now the big three. Picture a conveyor
+belt, with items moving along it.
+
+17
+00:01:13,534 --> 00:01:19,250
+map changes every item. prices dot map, p
+arrow p times two. Every price goes in, a
+
+18
+00:01:19,250 --> 00:01:24,966
+doubled price comes out. Same number of
+items, each one transformed.
+
+19
+00:01:25,816 --> 00:01:30,846
+filter keeps only some items. marks dot
+filter, m arrow m is at least forty. Items
+
+20
+00:01:30,846 --> 00:01:35,875
+that pass the test stay on the belt. The
+rest drop off.
+
+21
+00:01:36,725 --> 00:01:41,590
+reduce squashes everything into one value.
+Start with zero, and add each item to the
+
+22
+00:01:41,590 --> 00:01:46,455
+running total. In goes a list, out comes a
+single number.
+
+23
+00:01:47,305 --> 00:01:51,310
+If it helps, think of map as a photo
+filter, applied to every photo. filter as
+
+24
+00:01:51,310 --> 00:01:55,314
+the bouncer at the door. And reduce as a
+blender. Lots of fruit goes in, one
+
+25
+00:01:55,314 --> 00:01:59,319
+smoothie comes out.
+
+26
+00:02:00,169 --> 00:02:04,336
+And find gives you the first item that
+passes the test. Just one item, not a
+
+27
+00:02:04,336 --> 00:02:08,504
+list. If nothing matches, you get
+undefined.
+
+28
+00:02:09,229 --> 00:02:12,744
+And when you just want to ask, is it in
+there? Use includes. fruits dot includes
+
+29
+00:02:12,744 --> 00:02:16,258
+mango. You get true or false.
+
+30
+00:02:16,983 --> 00:02:22,181
+sort puts items in order. But here's the
+trap. By default it sorts everything as
+
+31
+00:02:22,181 --> 00:02:27,380
+text. So ten comes before nine, because
+the character one comes before nine. Give
+
+32
+00:02:27,380 --> 00:02:32,578
+it a compare function, a minus b, and
+numbers sort properly.
+
+33
+00:02:33,428 --> 00:02:38,528
+One thing to notice. map and filter don't
+change the original array. They hand you a
+
+34
+00:02:38,528 --> 00:02:43,629
+brand new one. The original stays safe.
+That matters a lot later, in frameworks
+
+35
+00:02:43,629 --> 00:02:48,729
+like React, where changing data in place
+causes sneaky bugs.
+
+36
+00:02:49,454 --> 00:02:52,798
+Quick check. One, two, three, four. Filter
+the even numbers, then map each one times
+
+37
+00:02:52,798 --> 00:02:56,142
+ten. What comes out?
+
+38
+00:02:58,742 --> 00:03:02,735
+Twenty and forty. Filter keeps two and
+four. Map turns them into twenty and
+
+39
+00:03:02,735 --> 00:03:06,728
+forty. You can chain them, one after
+another.
+
+40
+00:03:09,778 --> 00:03:15,450
+An object groups related values under
+names. Curly braces, then name, colon,
+
+41
+00:03:15,450 --> 00:03:21,123
+value, separated by commas. A student with
+a name, an age, and a list of skills.
+
+42
+00:03:21,973 --> 00:03:26,738
+To read a value, use a dot. student dot
+name. Or square brackets with the name in
+
+43
+00:03:26,738 --> 00:03:31,504
+quotes. Brackets are handy when the name
+is stored in a variable.
+
+44
+00:03:32,354 --> 00:03:37,177
+Change a value the same way. student dot
+age equals twenty. And to add a new one,
+
+45
+00:03:37,177 --> 00:03:42,000
+just set it. student dot city equals Pune.
+It appears.
+
+46
+00:03:42,725 --> 00:03:46,613
+To loop over an object, Object dot keys
+gives you a list of all its names, and
+
+47
+00:03:46,613 --> 00:03:50,500
+Object dot values gives you a list of its
+values. Then you can use any array method
+
+48
+00:03:50,500 --> 00:03:54,388
+on them.
+
+49
+00:03:55,238 --> 00:03:59,277
+A function stored inside an object is
+called a method. greet, colon, a function.
+
+50
+00:03:59,277 --> 00:04:03,316
+Then you call it with student dot greet.
+
+51
+00:04:06,366 --> 00:04:10,233
+Destructuring pulls values out into
+variables, in one line.
+
+52
+00:04:10,833 --> 00:04:15,634
+const, curly braces, name and age, equals
+student. Now you have two variables, name
+
+53
+00:04:15,634 --> 00:04:20,435
+and age, taken straight from the object.
+Matching by name.
+
+54
+00:04:21,284 --> 00:04:26,410
+For arrays, use square brackets, and it
+matches by position. const first, second,
+
+55
+00:04:26,410 --> 00:04:31,536
+equals the scores array. First gets the
+first, second gets the second.
+
+56
+00:04:32,386 --> 00:04:35,989
+You can also rename while you pull, and
+give a default, for when the value is
+
+57
+00:04:35,989 --> 00:04:39,592
+missing. Like name equals Guest, right
+inside the braces. That saves a lot of if
+
+58
+00:04:39,592 --> 00:04:43,195
+statements.
+
+59
+00:04:46,245 --> 00:04:50,344
+Now, the three dots. They do two jobs,
+depending on where you put them.
+
+60
+00:04:50,944 --> 00:04:54,959
+As spread, they unpack. Square brackets,
+dot dot dot a, dot dot dot b. Both arrays
+
+61
+00:04:54,959 --> 00:04:58,974
+poured into one new array.
+
+62
+00:04:59,699 --> 00:05:04,188
+Remember last episode's problem, where
+copying an array just copied the label?
+
+63
+00:05:04,188 --> 00:05:08,678
+Spread fixes that. dot dot dot inside new
+brackets gives you a real copy. Change
+
+64
+00:05:08,678 --> 00:05:13,167
+one, the other stays the same.
+
+65
+00:05:14,017 --> 00:05:18,064
+It works on objects too. Copy the student,
+and change just the age, in one line.
+
+66
+00:05:18,064 --> 00:05:22,111
+That's how most modern apps update data.
+
+67
+00:05:22,961 --> 00:05:28,056
+One detail. Order matters. If the same
+name appears twice, the later one wins.
+
+68
+00:05:28,056 --> 00:05:33,151
+That's why age goes after the spread, so
+it replaces the old age.
+
+69
+00:05:33,876 --> 00:05:37,886
+As rest, the dots collect. Put them in a
+function's parameters, and every argument
+
+70
+00:05:37,886 --> 00:05:41,897
+you pass gets gathered into one array. sum
+of one, two, three. nums is the array one,
+
+71
+00:05:41,897 --> 00:05:45,907
+two, three.
+
+72
+00:05:46,757 --> 00:05:50,918
+Try it. Make a student object, destructure
+the name out of it, then make a copy with
+
+73
+00:05:50,918 --> 00:05:55,078
+spread, and change the age in the copy
+only.
+
+74
+00:05:58,628 --> 00:06:03,080
+Now, the word this. Inside a method, this
+means the object before the dot. student
+
+75
+00:06:03,080 --> 00:06:07,533
+dot greet, and inside greet, this is
+student.
+
+76
+00:06:08,383 --> 00:06:10,918
+So this dot name gives you the student's
+name. The method can talk about its own
+
+77
+00:06:10,918 --> 00:06:13,454
+object.
+
+78
+00:06:14,179 --> 00:06:17,956
+Arrow functions don't get their own this.
+They borrow it from the code around them.
+
+79
+00:06:17,956 --> 00:06:21,734
+So if you write a method as an arrow, this
+won't be the object, and this dot name
+
+80
+00:06:21,734 --> 00:06:25,511
+comes back undefined.
+
+81
+00:06:26,361 --> 00:06:30,630
+And if this feels confusing, you're in
+good company. People who've written
+
+82
+00:06:30,630 --> 00:06:34,899
+JavaScript for ten years still double
+check it. It's the one word in JavaScript
+
+83
+00:06:34,899 --> 00:06:39,168
+that changes meaning depending on who's
+asking.
+
+84
+00:06:39,893 --> 00:06:42,775
+The rule of thumb. Normal function for
+methods. Arrows for small callbacks inside
+
+85
+00:06:42,775 --> 00:06:45,657
+them.
+
+86
+00:06:48,707 --> 00:06:53,111
+Now, errors. Some code can fail, no matter
+how careful you are. Bad data from a
+
+87
+00:06:53,111 --> 00:06:57,514
+server. A user typing nonsense. So the
+question isn't whether something goes
+
+88
+00:06:57,514 --> 00:07:01,918
+wrong. It's what your page does when it
+does.
+
+89
+00:07:02,643 --> 00:07:07,546
+First, a quick word on JSON. It's just
+text that looks like an object. JSON dot
+
+90
+00:07:07,546 --> 00:07:12,449
+stringify turns an object into text, so
+you can send it or save it. JSON dot parse
+
+91
+00:07:12,449 --> 00:07:17,352
+turns that text back into an object.
+
+92
+00:07:18,202 --> 00:07:22,775
+JSON dot parse turns text into an object.
+Give it broken text, and it throws an
+
+93
+00:07:22,775 --> 00:07:27,349
+error. And an uncaught error stops your
+script right there.
+
+94
+00:07:28,199 --> 00:07:32,840
+So wrap risky code in try. If anything
+inside throws, JavaScript jumps straight
+
+95
+00:07:32,840 --> 00:07:37,480
+to catch, and hands you the error. Your
+page keeps running.
+
+96
+00:07:38,330 --> 00:07:42,696
+finally runs at the end, every time.
+Whether it worked or failed. Perfect for
+
+97
+00:07:42,696 --> 00:07:47,063
+hiding a loading spinner, since you need
+to hide it either way.
+
+98
+00:07:47,913 --> 00:07:53,067
+You can throw your own errors too. If an
+age is below zero, throw new Error, age
+
+99
+00:07:53,067 --> 00:07:58,221
+must be positive. Failing loudly beats
+carrying on with bad data.
+
+100
+00:07:59,071 --> 00:08:02,450
+And for bigger apps, make your own error
+type. class validation error, extends
+
+101
+00:08:02,450 --> 00:08:05,829
+Error. Then in catch, you can check which
+kind of error it was, and react
+
+102
+00:08:05,829 --> 00:08:09,208
+differently.
+
+103
+00:08:12,258 --> 00:08:16,145
+Good code also defends itself, before
+anything breaks. Check inputs first. Is
+
+104
+00:08:16,145 --> 00:08:20,031
+this really a number? Is the list empty? A
+two second check now saves a two hour bug
+
+105
+00:08:20,031 --> 00:08:23,918
+hunt later.
+
+106
+00:08:24,643 --> 00:08:29,774
+Optional chaining helps a lot. user,
+question mark, dot address, question mark,
+
+107
+00:08:29,774 --> 00:08:34,906
+dot city. If any part is missing, you get
+undefined, instead of a crash.
+
+108
+00:08:35,756 --> 00:08:40,610
+Combine it with the double question mark
+from episode seven, and you get a safe
+
+109
+00:08:40,610 --> 00:08:45,464
+default. user, question mark, dot name,
+double question mark, Guest.
+
+110
+00:08:46,314 --> 00:08:51,712
+And use the console properly. console dot
+log for normal notes. warn for yellow
+
+111
+00:08:51,712 --> 00:08:57,110
+warnings. error for red errors. And
+console dot table, which shows an array of
+
+112
+00:08:57,110 --> 00:09:02,508
+objects as a neat table. That one feels
+like magic the first time.
+
+113
+00:09:03,358 --> 00:09:08,898
+Try it. Make an array of three student
+objects, and pass it to console dot table.
+
+114
+00:09:08,898 --> 00:09:14,438
+Then call JSON dot parse on some broken
+text, inside a try and catch.
+
+115
+00:09:17,788 --> 00:09:18,678
+Quick recap.
+
+116
+00:09:19,403 --> 00:09:22,728
+One. map transforms, filter keeps, and
+reduce combines. They return new arrays,
+
+117
+00:09:22,728 --> 00:09:26,053
+and you can chain them.
+
+118
+00:09:26,778 --> 00:09:32,160
+Two. Destructuring pulls values out. Three
+dots spread things out, or gather them up.
+
+119
+00:09:32,885 --> 00:09:36,678
+Three. Wrap risky code in try and catch.
+finally always runs. And throw your own
+
+120
+00:09:36,678 --> 00:09:40,471
+errors when the data is wrong.
+
+121
+00:09:41,821 --> 00:09:46,077
+Your task. Make a list of five students,
+each with a name and marks.
+
+122
+00:09:46,552 --> 00:09:49,841
+Use filter to keep the ones who passed,
+map to get just their names, and reduce to
+
+123
+00:09:49,841 --> 00:09:53,130
+find the class average.
+
+124
+00:09:54,480 --> 00:09:59,208
+Next episode: the DOM and events: making a
+page react to clicks.
+
+125
+00:09:59,808 --> 00:10:00,649
+See you soon.
