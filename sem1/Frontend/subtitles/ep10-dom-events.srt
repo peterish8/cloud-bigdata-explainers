@@ -1,0 +1,576 @@
+1
+00:00:00,600 --> 00:00:03,703
+Every like button, every dropdown menu,
+every dark mode switch you've ever tapped
+
+2
+00:00:03,703 --> 00:00:06,806
+works the same way.
+
+3
+00:00:07,406 --> 00:00:11,580
+JavaScript waits for something to happen,
+and then it changes the page.
+
+4
+00:00:12,305 --> 00:00:15,798
+Without JavaScript, a web page is a
+printed poster. Nice to look at. But poke
+
+5
+00:00:15,798 --> 00:00:19,290
+it, and nothing happens.
+
+6
+00:00:20,015 --> 00:00:24,585
+That's what today is about. Finding things
+on the page, changing them, and reacting
+
+7
+00:00:24,585 --> 00:00:29,155
+when people click. This is where your
+sites start to feel alive.
+
+8
+00:00:30,905 --> 00:00:35,200
+Last time, in episode 9, you used map,
+filter and reduce, destructuring and
+
+9
+00:00:35,200 --> 00:00:39,494
+spread, and handled errors with try and
+catch.
+
+10
+00:00:40,094 --> 00:00:41,969
+Today, the page reacts to you.
+
+11
+00:00:43,069 --> 00:00:46,954
+By the end, you'll find any element on a
+page, change its text and style, add new
+
+12
+00:00:46,954 --> 00:00:50,838
+elements, and react to clicks the smart
+way.
+
+13
+00:00:54,388 --> 00:00:57,674
+When the browser loads your HTML, it
+doesn't keep it as text. It builds a tree
+
+14
+00:00:57,674 --> 00:01:00,960
+of objects out of it.
+
+15
+00:01:01,560 --> 00:01:06,162
+That tree is called the DOM. The document
+object model. Every tag becomes an object,
+
+16
+00:01:06,162 --> 00:01:10,765
+a node, that JavaScript can read and
+change.
+
+17
+00:01:11,490 --> 00:01:16,914
+At the top sits document. Under it, html.
+Then head and body. And inside body,
+
+18
+00:01:16,914 --> 00:01:22,337
+everything you can see. Each tag is a
+child of the tag around it.
+
+19
+00:01:23,187 --> 00:01:28,363
+So we talk about it like a family.
+Parents, children, and siblings. A list is
+
+20
+00:01:28,363 --> 00:01:33,539
+the parent. Its items are children. And
+the items are siblings of each other.
+
+21
+00:01:34,389 --> 00:01:37,548
+And here's the key part. Change the DOM,
+and the page on screen changes instantly.
+
+22
+00:01:37,548 --> 00:01:40,707
+No reload.
+
+23
+00:01:41,557 --> 00:01:45,373
+You can see this tree yourself. Right
+click any page, choose inspect, and open
+
+24
+00:01:45,373 --> 00:01:49,190
+the Elements tab. That's not your HTML
+file. That's the live DOM, as it is right
+
+25
+00:01:49,190 --> 00:01:53,006
+now.
+
+26
+00:01:56,056 --> 00:02:01,468
+To change something, first you have to
+grab it. document dot query selector, with
+
+27
+00:02:01,468 --> 00:02:06,880
+a CSS selector inside. dot card grabs the
+first element with the class card.
+
+28
+00:02:07,730 --> 00:02:11,846
+Any selector from your CSS episodes works
+here. A tag, a class with a dot, an ID
+
+29
+00:02:11,846 --> 00:02:15,961
+with a hash, even nav space a.
+
+30
+00:02:16,686 --> 00:02:20,154
+querySelectorAll grabs every match, and
+gives you a list. Then you can loop over
+
+31
+00:02:20,154 --> 00:02:23,623
+it with for of, or forEach.
+
+32
+00:02:24,348 --> 00:02:27,320
+Save what you grab in a const. Searching
+the page again and again is slower, and
+
+33
+00:02:27,320 --> 00:02:30,292
+messier to read.
+
+34
+00:02:31,017 --> 00:02:35,834
+You'll also see getElementById in older
+tutorials. It works fine. But
+
+35
+00:02:35,834 --> 00:02:40,652
+querySelector does everything it does and
+more, so just learn the one.
+
+36
+00:02:41,377 --> 00:02:45,860
+And if nothing matches, querySelector
+gives you null. Try to use null, and you
+
+37
+00:02:45,860 --> 00:02:50,343
+get an error. So if your code breaks on
+the first line, check your selector for a
+
+38
+00:02:50,343 --> 00:02:54,826
+typo first. Nine times out of ten, that's
+it.
+
+39
+00:02:57,876 --> 00:03:01,097
+To change the words, set textContent.
+title dot textContent equals, welcome
+
+40
+00:03:01,097 --> 00:03:04,318
+back. Done.
+
+41
+00:03:05,043 --> 00:03:09,562
+There's also innerHTML, which reads the
+text as HTML, so tags become real
+
+42
+00:03:09,562 --> 00:03:14,082
+elements. Powerful. But dangerous.
+
+43
+00:03:14,807 --> 00:03:19,791
+Never put anything a user typed into
+innerHTML. If someone types a script tag
+
+44
+00:03:19,791 --> 00:03:24,776
+as their name, the browser might run it.
+That's a real attack, called cross site
+
+45
+00:03:24,776 --> 00:03:29,760
+scripting. With user input, stick to
+textContent.
+
+46
+00:03:30,610 --> 00:03:36,056
+To change the look, don't set colours one
+by one in JavaScript. Keep your styles in
+
+47
+00:03:36,056 --> 00:03:41,501
+CSS, and just switch classes. classList
+dot add, remove, and toggle.
+
+48
+00:03:42,101 --> 00:03:45,402
+Whoever edits your CSS later will thank
+you. Even if that person is also you, at
+
+49
+00:03:45,402 --> 00:03:48,703
+two in the morning.
+
+50
+00:03:49,553 --> 00:03:53,820
+toggle is the star. If the class is there,
+it removes it. If it's not, it adds it.
+
+51
+00:03:53,820 --> 00:03:58,088
+One line, and you have a dark mode switch.
+
+52
+00:03:58,938 --> 00:04:03,051
+And you can stash little bits of data
+right on an element. Write data dash id
+
+53
+00:04:03,051 --> 00:04:07,165
+equals seven in the HTML. Then read it in
+JavaScript with element dot dataset dot
+
+54
+00:04:07,165 --> 00:04:11,278
+id.
+
+55
+00:04:14,328 --> 00:04:19,083
+You can also build brand new elements.
+document dot createElement, li. Now you
+
+56
+00:04:19,083 --> 00:04:23,838
+have a list item, floating in memory. Not
+on the page yet.
+
+57
+00:04:24,688 --> 00:04:28,130
+Give it some text with textContent. Then
+append it to the list. The moment you
+
+58
+00:04:28,130 --> 00:04:31,572
+append, it appears on screen.
+
+59
+00:04:32,422 --> 00:04:35,901
+And to delete an element, just call remove
+on it. Gone.
+
+60
+00:04:36,626 --> 00:04:41,098
+Try it. Open any page, open the console,
+grab the first heading with querySelector,
+
+61
+00:04:41,098 --> 00:04:45,570
+and change its textContent to your name.
+It's harmless. It only changes your copy,
+
+62
+00:04:45,570 --> 00:04:50,042
+and a refresh undoes it.
+
+63
+00:04:53,592 --> 00:04:57,127
+Now, events. An event is something that
+happens. A click, a key press, typing in a
+
+64
+00:04:57,127 --> 00:05:00,662
+box, a form being sent.
+
+65
+00:05:01,387 --> 00:05:06,406
+To react, add an event listener. button
+dot addEventListener. First, the event
+
+66
+00:05:06,406 --> 00:05:11,426
+name, click, in quotes. Second, the
+function to run when it happens.
+
+67
+00:05:12,276 --> 00:05:15,884
+Here's a like button. Each click adds one
+to a count, and shows it. That's all a
+
+68
+00:05:15,884 --> 00:05:19,493
+like button is. A number and a listener.
+
+69
+00:05:20,343 --> 00:05:23,986
+Your function also receives an event
+object, usually called e. It's full of
+
+70
+00:05:23,986 --> 00:05:27,628
+details. The most useful one is e dot
+target. The exact element that was
+
+71
+00:05:27,628 --> 00:05:31,271
+clicked.
+
+72
+00:05:32,121 --> 00:05:37,266
+The ones you'll use most. click. input,
+which fires every time the text in a box
+
+73
+00:05:37,266 --> 00:05:42,412
+changes. submit, for forms. And keydown,
+for keyboard shortcuts.
+
+74
+00:05:43,262 --> 00:05:46,607
+You can also pass a named function instead
+of writing one inline. Then you can take
+
+75
+00:05:46,607 --> 00:05:49,951
+the listener off later, with
+removeEventListener and that same
+
+76
+00:05:49,951 --> 00:05:53,296
+function.
+
+77
+00:05:54,146 --> 00:05:57,500
+Quick check. You want to show a live
+character count as someone types in a text
+
+78
+00:05:57,500 --> 00:06:00,853
+box. Which event do you listen for?
+
+79
+00:06:03,453 --> 00:06:08,313
+input. It fires on every single change, so
+the count updates as they type.
+
+80
+00:06:11,363 --> 00:06:14,064
+Now a surprise. When you click a button,
+the click doesn't stop at the button. It
+
+81
+00:06:14,064 --> 00:06:16,766
+bubbles up.
+
+82
+00:06:17,366 --> 00:06:21,056
+First the button gets it. Then the card
+around it. Then the list around that. Then
+
+83
+00:06:21,056 --> 00:06:24,747
+body, then the whole document. Like a
+rumour spreading up through a building,
+
+84
+00:06:24,747 --> 00:06:28,437
+floor by floor.
+
+85
+00:06:29,287 --> 00:06:32,923
+Quick check. The button has a click
+listener. The card around it has one too.
+
+86
+00:06:32,923 --> 00:06:36,559
+You click the button. How many listeners
+run?
+
+87
+00:06:39,159 --> 00:06:43,023
+Two. The button's runs first, then the
+card's, as the click bubbles up. That's
+
+88
+00:06:43,023 --> 00:06:46,887
+why sometimes one click seems to do two
+things.
+
+89
+00:06:47,737 --> 00:06:51,690
+You can stop it with e dot
+stopPropagation. But you rarely need to.
+
+90
+00:06:51,690 --> 00:06:55,643
+Because bubbling is actually useful.
+Here's why.
+
+91
+00:06:58,568 --> 00:07:01,509
+Say your to do list has a hundred items.
+You could add a hundred listeners, one for
+
+92
+00:07:01,509 --> 00:07:04,450
+each item.
+
+93
+00:07:05,050 --> 00:07:09,242
+Or, you add one listener to the list
+itself. Every click on an item bubbles up
+
+94
+00:07:09,242 --> 00:07:13,435
+to the list anyway. Then you check e dot
+target, to see which item it was. That's
+
+95
+00:07:13,435 --> 00:07:17,627
+called event delegation.
+
+96
+00:07:18,477 --> 00:07:23,326
+And here's the bonus. Items you add later
+work automatically. The listener is on the
+
+97
+00:07:23,326 --> 00:07:28,174
+list, not on the items, so new items are
+covered from the start.
+
+98
+00:07:28,899 --> 00:07:32,523
+Fewer listeners also means less memory and
+less setup. On a page with thousands of
+
+99
+00:07:32,523 --> 00:07:36,147
+rows, that really adds up.
+
+100
+00:07:36,997 --> 00:07:42,838
+One tip. If the item has text or an icon
+inside it, e dot target might be that
+
+101
+00:07:42,838 --> 00:07:48,680
+inner bit. So use e dot target dot closest
+li, to find the item itself.
+
+102
+00:07:51,730 --> 00:07:55,822
+Last thing. Some elements have default
+behaviour. A link takes you to another
+
+103
+00:07:55,822 --> 00:07:59,915
+page. A form reloads the page when you
+submit it.
+
+104
+00:08:00,515 --> 00:08:03,625
+Ever pressed submit, and the whole page
+blinked, and everything you typed
+
+105
+00:08:03,625 --> 00:08:06,735
+vanished? That's the default reload.
+
+106
+00:08:07,460 --> 00:08:12,076
+When you want to handle it yourself, call
+e dot preventDefault. The link stays put.
+
+107
+00:08:12,076 --> 00:08:16,692
+The form doesn't reload. And your
+JavaScript takes over.
+
+108
+00:08:17,542 --> 00:08:21,246
+You'll use that a lot with forms. Which is
+exactly what's next.
+
+109
+00:08:22,096 --> 00:08:25,904
+Try it. Make a list with three items. Add
+one click listener to the list, and log
+
+110
+00:08:25,904 --> 00:08:29,713
+the text of whichever item was clicked.
+
+111
+00:08:33,063 --> 00:08:33,953
+Quick recap.
+
+112
+00:08:34,678 --> 00:08:39,185
+One. The DOM is a tree of objects built
+from your HTML. querySelector grabs one
+
+113
+00:08:39,185 --> 00:08:43,692
+element, querySelectorAll grabs them all.
+
+114
+00:08:44,417 --> 00:08:48,060
+Two. Use textContent for text, never
+innerHTML with user input. And switch
+
+115
+00:08:48,060 --> 00:08:51,702
+looks with classList.
+
+116
+00:08:52,427 --> 00:08:56,222
+Three. addEventListener reacts to events.
+Clicks bubble up, so one listener on a
+
+117
+00:08:56,222 --> 00:09:00,016
+parent can handle all its children.
+
+118
+00:09:01,366 --> 00:09:06,566
+Your task. Build a tiny to do list. A text
+box, an Add button, and a list.
+
+119
+00:09:07,041 --> 00:09:11,245
+Clicking Add creates a new item. Clicking
+an item toggles a class called done, which
+
+120
+00:09:11,245 --> 00:09:15,449
+crosses it out. Use one listener on the
+list.
+
+121
+00:09:16,799 --> 00:09:20,701
+Next episode: forms, validation and
+browser storage.
+
+122
+00:09:21,301 --> 00:09:22,142
+See you soon.
