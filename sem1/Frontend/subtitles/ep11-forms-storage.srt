@@ -1,0 +1,585 @@
+1
+00:00:00,600 --> 00:00:05,448
+A sign up form that happily accepts a b c
+as an email address is broken.
+
+2
+00:00:06,048 --> 00:00:09,474
+And a to do app that forgets everything
+the moment you refresh? That's not an app.
+
+3
+00:00:09,474 --> 00:00:12,899
+That's a very short relationship.
+
+4
+00:00:13,749 --> 00:00:17,495
+Today we fix both. Forms that check what
+people type, and pages that remember
+
+5
+00:00:17,495 --> 00:00:21,241
+things, even after a refresh.
+
+6
+00:00:22,991 --> 00:00:26,695
+Last time, in episode 10, you built a
+to-do list with the DOM and events,
+
+7
+00:00:26,695 --> 00:00:30,399
+including bubbling and delegation.
+
+8
+00:00:30,999 --> 00:00:34,098
+Today, forms check input, and the app
+remembers.
+
+9
+00:00:35,198 --> 00:00:40,368
+By the end, you'll read and check form
+input as people type, show errors that
+
+10
+00:00:40,368 --> 00:00:45,539
+everyone can understand, and save data in
+the browser so it survives a refresh.
+
+11
+00:00:49,089 --> 00:00:53,712
+Here's a small sign up form. A name box,
+an email box, and a button. The button
+
+12
+00:00:53,712 --> 00:00:58,335
+sits inside the form, so clicking it
+submits the form.
+
+13
+00:00:59,060 --> 00:01:02,522
+Listen for submit on the form itself, not
+click on the button. That way pressing
+
+14
+00:01:02,522 --> 00:01:05,985
+enter in any box works too.
+
+15
+00:01:06,710 --> 00:01:11,095
+And the first line, as you saw last time,
+is e dot preventDefault. Otherwise the
+
+16
+00:01:11,095 --> 00:01:15,480
+page reloads, and everything they typed is
+gone.
+
+17
+00:01:16,330 --> 00:01:20,849
+To read what someone typed, grab the input
+and read its value. nameInput dot value.
+
+18
+00:01:20,849 --> 00:01:25,368
+It's always a string, even in a number
+box.
+
+19
+00:01:26,218 --> 00:01:30,318
+One habit worth building. Call trim on it.
+trim removes spaces from the start and
+
+20
+00:01:30,318 --> 00:01:34,417
+end. Because people do type a space before
+their name. And then wonder why the form
+
+21
+00:01:34,417 --> 00:01:38,517
+says it's empty.
+
+22
+00:01:39,367 --> 00:01:43,669
+And if you need a real number, convert it
+with Number, like we did in episode seven.
+
+23
+00:01:43,669 --> 00:01:47,971
+Otherwise five plus five gives you fifty
+five.
+
+24
+00:01:51,021 --> 00:01:55,356
+Before you write any JavaScript, HTML can
+already check a lot for you.
+
+25
+00:01:55,956 --> 00:02:01,298
+Add required, and the field can't be
+empty. type equals email, and the browser
+
+26
+00:02:01,298 --> 00:02:06,640
+checks for an at sign. minlength,
+maxlength, min and max set limits. There's
+
+27
+00:02:06,640 --> 00:02:11,982
+even a pattern attribute that takes a
+regex. More on regex in a minute.
+
+28
+00:02:12,832 --> 00:02:15,767
+The browser blocks the submit and shows
+its own message. Free validation, in one
+
+29
+00:02:15,767 --> 00:02:18,703
+word each.
+
+30
+00:02:19,428 --> 00:02:23,784
+But those messages look different in every
+browser, and you can't style them much. So
+
+31
+00:02:23,784 --> 00:02:28,141
+most real apps add their own checks in
+JavaScript too.
+
+32
+00:02:28,991 --> 00:02:33,118
+And here's the rule that never changes.
+The browser checks are for the user's
+
+33
+00:02:33,118 --> 00:02:37,246
+comfort. The server must check everything
+again. Anyone can open devtools and switch
+
+34
+00:02:37,246 --> 00:02:41,373
+off your checks in ten seconds.
+
+35
+00:02:44,423 --> 00:02:47,497
+Now, live validation. Instead of waiting
+for submit, check as they type, with the
+
+36
+00:02:47,497 --> 00:02:50,571
+input event.
+
+37
+00:02:51,296 --> 00:02:55,366
+Each time the email changes, test it. If
+it looks wrong, show a message under the
+
+38
+00:02:55,366 --> 00:02:59,436
+box. If it looks right, clear the message.
+Use textContent for that message, of
+
+39
+00:02:59,436 --> 00:03:03,506
+course. You remember why.
+
+40
+00:03:04,356 --> 00:03:09,105
+Small tip. Don't shout at people on the
+very first letter. Nobody has finished
+
+41
+00:03:09,105 --> 00:03:13,853
+typing an email after one letter. Many
+sites wait until the person leaves the
+
+42
+00:03:13,853 --> 00:03:18,602
+box, using the blur event, and then go
+live after that.
+
+43
+00:03:19,452 --> 00:03:23,274
+Quick check. Someone types their email,
+and you want the error to show only after
+
+44
+00:03:23,274 --> 00:03:27,096
+they move on to the next box. Which event?
+
+45
+00:03:29,696 --> 00:03:32,397
+blur. It fires when a box loses focus.
+
+46
+00:03:35,447 --> 00:03:39,632
+So how do you test if an email looks
+right? With a regular expression. Regex
+
+47
+00:03:39,632 --> 00:03:43,818
+for short. It's a tiny pattern language
+for text.
+
+48
+00:03:44,543 --> 00:03:47,218
+And yes, it looks like a cat walked across
+your keyboard. But you only need a few
+
+49
+00:03:47,218 --> 00:03:49,892
+pieces.
+
+50
+00:03:50,617 --> 00:03:55,285
+A backslash d means any digit. A plus
+means one or more. Square brackets mean
+
+51
+00:03:55,285 --> 00:03:59,952
+any one of these characters. And the
+little hat at the start, and the dollar at
+
+52
+00:03:59,952 --> 00:04:04,620
+the end, mean the whole string must match,
+not just part of it.
+
+53
+00:04:05,470 --> 00:04:09,710
+So, hat, backslash d, curly braces ten,
+dollar. Exactly ten digits, nothing else.
+
+54
+00:04:09,710 --> 00:04:13,950
+That's an Indian mobile number check.
+
+55
+00:04:14,800 --> 00:04:19,840
+And here's a simple email check. Some
+characters, an at sign, more characters, a
+
+56
+00:04:19,840 --> 00:04:24,881
+dot, and more characters. It isn't
+perfect. A perfect email regex is famously
+
+57
+00:04:24,881 --> 00:04:29,921
+enormous. But this one catches the a b c
+mistakes.
+
+58
+00:04:30,771 --> 00:04:35,229
+To use it, call test on the pattern, with
+the text. It gives you true or false. And
+
+59
+00:04:35,229 --> 00:04:39,686
+regex shows up everywhere. Search and
+replace in your editor, form checks, even
+
+60
+00:04:39,686 --> 00:04:44,144
+cleaning data later in Python.
+
+61
+00:04:44,869 --> 00:04:49,520
+Try it. In the console, write a pattern
+for exactly ten digits, and test it on
+
+62
+00:04:49,520 --> 00:04:54,170
+your own phone number. Then test it on a
+number with a letter in it.
+
+63
+00:04:57,720 --> 00:05:01,785
+Now, the error message itself. A good
+error says what's wrong, and how to fix
+
+64
+00:05:01,785 --> 00:05:05,849
+it. Not, invalid input. Instead, email
+needs an at sign, like name at example dot
+
+65
+00:05:05,849 --> 00:05:09,914
+com.
+
+66
+00:05:10,764 --> 00:05:14,150
+Put it right under the box it belongs to.
+Not in a popup. Not at the top of the
+
+67
+00:05:14,150 --> 00:05:17,535
+page, where nobody's looking.
+
+68
+00:05:18,260 --> 00:05:22,938
+And don't use colour alone. About one in
+twelve men has some colour blindness. A
+
+69
+00:05:22,938 --> 00:05:27,615
+red border means nothing to them. Add an
+icon, or words.
+
+70
+00:05:28,465 --> 00:05:33,935
+For screen reader users, link the message
+to the box. Give the message an ID, and
+
+71
+00:05:33,935 --> 00:05:39,404
+add aria describedby on the input,
+pointing to it. Then set aria invalid to
+
+72
+00:05:39,404 --> 00:05:44,874
+true. Now a screen reader reads the error
+out loud, when they reach the box.
+
+73
+00:05:45,724 --> 00:05:50,233
+And on submit, if something's wrong, move
+the focus to the first broken field.
+
+74
+00:05:50,233 --> 00:05:54,743
+People shouldn't have to hunt for it. And
+the moment they fix it, remove the error.
+
+75
+00:05:54,743 --> 00:05:59,252
+Don't make them submit again just to find
+out it's fine.
+
+76
+00:06:02,302 --> 00:06:06,311
+Now, part two. Making the page remember.
+The browser gives every website a little
+
+77
+00:06:06,311 --> 00:06:10,319
+storage space, called localStorage.
+
+78
+00:06:11,044 --> 00:06:17,001
+To save, call localStorage dot setItem,
+with a key and a value. theme, and dark.
+
+79
+00:06:17,726 --> 00:06:21,586
+To load it back, getItem with the same
+key. Close the tab. Restart the laptop.
+
+80
+00:06:21,586 --> 00:06:25,446
+Come back next week. It's still there.
+
+81
+00:06:26,296 --> 00:06:30,743
+removeItem deletes one key. And clear
+wipes everything for your site.
+
+82
+00:06:31,468 --> 00:06:35,869
+But here's the catch. localStorage only
+stores strings. Save the number five, and
+
+83
+00:06:35,869 --> 00:06:40,269
+you get back the text five. So a check
+like count triple equals five quietly
+
+84
+00:06:40,269 --> 00:06:44,670
+fails. Convert it back with Number.
+
+85
+00:06:47,720 --> 00:06:51,753
+So what about a whole to do list? An array
+of objects. If you save it directly, you
+
+86
+00:06:51,753 --> 00:06:55,786
+get back the useless text, object object.
+
+87
+00:06:56,511 --> 00:07:02,283
+The fix is JSON. JSON dot stringify turns
+your array into a string. Save that.
+
+88
+00:07:03,008 --> 00:07:07,752
+And when you load it, JSON dot parse turns
+the string back into a real array. Save
+
+89
+00:07:07,752 --> 00:07:12,497
+with stringify. Load with parse. That's
+the whole trick. And notice that JSON uses
+
+90
+00:07:12,497 --> 00:07:17,241
+double quotes everywhere, even around the
+names.
+
+91
+00:07:18,091 --> 00:07:23,084
+One more detail. The very first time,
+there's nothing saved yet, and getItem
+
+92
+00:07:23,084 --> 00:07:28,076
+gives you null. So fall back to an empty
+array, with the double question mark.
+
+93
+00:07:28,926 --> 00:07:32,910
+Try it. Open the console, save your name
+with setItem, refresh the page, then read
+
+94
+00:07:32,910 --> 00:07:36,895
+it back with getItem. It survived.
+
+95
+00:07:40,445 --> 00:07:43,688
+sessionStorage works exactly the same way.
+Same setItem, same getItem. One
+
+96
+00:07:43,688 --> 00:07:46,931
+difference.
+
+97
+00:07:47,531 --> 00:07:52,476
+It only lasts as long as the tab. Close
+the tab, and it's gone. Handy for things
+
+98
+00:07:52,476 --> 00:07:57,420
+like a half filled form, or which step of
+a checkout someone is on. And each tab
+
+99
+00:07:57,420 --> 00:08:02,365
+gets its own separate copy, even on the
+same site.
+
+100
+00:08:03,215 --> 00:08:07,578
+And then there are cookies. The old
+timers. Tiny, only about four kilobytes.
+
+101
+00:08:07,578 --> 00:08:11,940
+They can expire on a date you choose. And
+here's the big difference. Cookies get
+
+102
+00:08:11,940 --> 00:08:16,303
+sent to the server, with every single
+request.
+
+103
+00:08:17,153 --> 00:08:20,524
+That's why websites use them to remember
+that you're logged in. Storage stays in
+
+104
+00:08:20,524 --> 00:08:23,896
+the browser. Cookies travel.
+
+105
+00:08:26,946 --> 00:08:31,502
+Now, the most important rule in this whole
+episode. Never store passwords in
+
+106
+00:08:31,502 --> 00:08:36,059
+localStorage. Or bank details. Or anything
+secret.
+
+107
+00:08:36,784 --> 00:08:41,733
+Any script running on your page can read
+localStorage. Remember cross site
+
+108
+00:08:41,733 --> 00:08:46,682
+scripting from last episode? One bad
+script, and it can read everything in
+
+109
+00:08:46,681 --> 00:08:51,630
+there, and send it anywhere. That's why
+login tokens usually live in special
+
+110
+00:08:51,630 --> 00:08:56,579
+cookies that JavaScript can't read at all,
+called HttpOnly cookies.
+
+111
+00:08:57,429 --> 00:09:01,070
+Theme choice, language, a to do list, the
+last tab someone opened? Perfect for
+
+112
+00:09:01,070 --> 00:09:04,712
+localStorage. Secrets? Never.
+
+113
+00:09:07,562 --> 00:09:08,453
+Quick recap.
+
+114
+00:09:09,178 --> 00:09:12,618
+One. Listen for submit, call
+preventDefault, and read each box's value,
+
+115
+00:09:12,618 --> 00:09:16,059
+trimmed. The server checks again.
+
+116
+00:09:16,784 --> 00:09:21,703
+Two. Check as people type, with clear
+errors under the box. Not colour alone.
+
+117
+00:09:22,428 --> 00:09:26,470
+Three. localStorage stays, sessionStorage
+ends with the tab. stringify to save,
+
+118
+00:09:26,470 --> 00:09:30,512
+parse to load. Never secrets.
+
+119
+00:09:31,862 --> 00:09:34,713
+Your task. Take last episode's to do list.
+
+120
+00:09:35,188 --> 00:09:39,420
+Save the list to localStorage every time
+it changes, and load it when the page
+
+121
+00:09:39,420 --> 00:09:43,652
+opens. Refresh, and your tasks should
+still be there.
+
+122
+00:09:45,002 --> 00:09:48,486
+Next episode: the event loop, callbacks
+and promises.
+
+123
+00:09:49,086 --> 00:09:49,927
+See you soon.
