@@ -1,0 +1,400 @@
+1
+00:00:00,600 --> 00:00:03,139
+Here's a small secret about array
+questions.
+
+2
+00:00:03,614 --> 00:00:06,992
+Exams and interviews ask hundreds of them.
+But most are the same five ideas, wearing
+
+3
+00:00:06,992 --> 00:00:10,370
+different clothes.
+
+4
+00:00:10,970 --> 00:00:14,950
+Learn the five, and you'll spot the trick
+before you finish reading the question.
+
+5
+00:00:16,450 --> 00:00:20,114
+Last time, in episode 1, you saw how
+arrays and strings sit in memory, and
+
+6
+00:00:20,114 --> 00:00:23,778
+learned to measure speed with Big-O.
+
+7
+00:00:24,378 --> 00:00:27,586
+Today, five patterns that crack most array
+questions.
+
+8
+00:00:28,686 --> 00:00:33,427
+By the end, you'll know five patterns:
+prefix sum, Kadane, two pointers,
+
+9
+00:00:33,777 --> 00:00:38,256
+the sliding window and the frequency map.
+And you'll know which one to reach for.
+
+10
+00:00:41,806 --> 00:00:43,603
+Pattern one. Prefix sums.
+
+11
+00:00:44,078 --> 00:00:48,308
+Say I keep asking you questions. What's
+the sum from index two to index five? Now
+
+12
+00:00:48,308 --> 00:00:52,538
+from one to four? Now from zero to six?
+
+13
+00:00:53,138 --> 00:00:57,164
+If you add up the boxes every single time,
+each question costs O of n. A thousand
+
+14
+00:00:57,164 --> 00:01:01,190
+questions, a thousand walks.
+
+15
+00:01:01,790 --> 00:01:05,438
+Instead, walk once, and write a running
+total under the array. Each box holds the
+
+16
+00:01:05,438 --> 00:01:09,085
+sum of everything up to that point.
+
+17
+00:01:09,685 --> 00:01:14,965
+Now, the sum from two to five is the total
+up to five, minus the total up to one.
+
+18
+00:01:14,965 --> 00:01:20,246
+Twenty three minus four. Nineteen. One
+subtraction, so it's O of 1.
+
+19
+00:01:20,846 --> 00:01:25,153
+Build it once in O of n, and every
+question after that is instant. It's your
+
+20
+00:01:25,153 --> 00:01:29,460
+bank balance. You don't re-add every
+receipt to know it.
+
+21
+00:01:32,760 --> 00:01:36,999
+Pattern two. Kadane's trick, for the
+biggest sum of boxes in a row.
+
+22
+00:01:37,474 --> 00:01:40,209
+Here's an array with some negative numbers
+mixed in. Which run of neighbours adds up
+
+23
+00:01:40,209 --> 00:01:42,945
+to the most?
+
+24
+00:01:43,545 --> 00:01:48,833
+Checking every possible run is O of n
+squared. Kadane does it in a single walk.
+
+25
+00:01:49,433 --> 00:01:54,434
+At each box, ask one question. Is it
+better to add this box to the run I'm
+
+26
+00:01:54,434 --> 00:01:59,435
+carrying, or to start fresh right here?
+That's cur, the best sum that ends here.
+
+27
+00:02:00,035 --> 00:02:04,594
+When the run you're carrying goes
+negative, it can only drag you down. So
+
+28
+00:02:04,594 --> 00:02:09,154
+drop it, like a group project partner who
+never replies, and start fresh.
+
+29
+00:02:09,754 --> 00:02:13,345
+Keep the best total you've seen along the
+way. That's the answer. Here it's six,
+
+30
+00:02:13,345 --> 00:02:16,936
+from four, minus one, two and one.
+
+31
+00:02:18,036 --> 00:02:21,436
+Your turn. Type these two patterns, one
+after the other.
+
+32
+00:02:21,911 --> 00:02:24,829
+First a running total, then the sum from
+two to five. Then Kadane, carrying cur and
+
+33
+00:02:24,829 --> 00:02:27,746
+best.
+
+34
+00:02:28,346 --> 00:02:30,922
+Run it. You should see nineteen, and then
+six.
+
+35
+00:02:34,472 --> 00:02:36,363
+Pattern three. Two pointers.
+
+36
+00:02:36,838 --> 00:02:40,788
+The array is sorted, and I want two
+numbers that add up to fourteen.
+
+37
+00:02:41,388 --> 00:02:44,986
+Put one pointer at the start, and one at
+the end. Add the two numbers. One plus
+
+38
+00:02:44,986 --> 00:02:48,585
+fifteen is sixteen. Too big.
+
+39
+00:02:49,185 --> 00:02:52,326
+Too big means we need something smaller,
+so the right pointer moves left. One plus
+
+40
+00:02:52,326 --> 00:02:55,466
+eleven is twelve.
+
+41
+00:02:55,941 --> 00:02:58,766
+Too small now, so the left pointer moves
+right. Three plus eleven. Fourteen. Found
+
+42
+00:02:58,766 --> 00:03:01,592
+it.
+
+43
+00:03:02,192 --> 00:03:05,354
+Each move throws one number away for good,
+so it's one walk. O of n, instead of
+
+44
+00:03:05,354 --> 00:03:08,515
+trying every pair.
+
+45
+00:03:11,815 --> 00:03:13,901
+Pattern four. The sliding window.
+
+46
+00:03:14,376 --> 00:03:17,834
+Question. What's the biggest sum of any
+three boxes in a row?
+
+47
+00:03:18,434 --> 00:03:23,088
+Add the first three. Eight. Now slide the
+window one step. Don't add all three
+
+48
+00:03:23,088 --> 00:03:27,742
+again. Add the box coming in, and subtract
+the box going out.
+
+49
+00:03:28,342 --> 00:03:31,092
+Two small changes per step, so the whole
+thing is O of n. The best window here is
+
+50
+00:03:31,092 --> 00:03:33,842
+nine.
+
+51
+00:03:34,442 --> 00:03:37,226
+Some windows change size. Here's one.
+What's the longest stretch with no
+
+52
+00:03:37,226 --> 00:03:40,009
+repeated letter?
+
+53
+00:03:40,609 --> 00:03:46,268
+Grow the right edge while it's fine. A, b,
+c. Then another a. Repeat! So shrink from
+
+54
+00:03:46,268 --> 00:03:51,927
+the left until the repeat is gone. Then
+keep growing. B, c, a, d. Four.
+
+55
+00:03:52,527 --> 00:03:56,162
+The edges only ever move forward, so this
+is one walk too.
+
+56
+00:03:59,462 --> 00:04:01,631
+Pattern five. The frequency map.
+
+57
+00:04:02,106 --> 00:04:04,741
+Count how many times each value appears.
+Walk once, and keep a tally in a
+
+58
+00:04:04,741 --> 00:04:07,376
+dictionary.
+
+59
+00:04:07,976 --> 00:04:11,194
+The value is the key, and the count is
+what you store. Seen it before? Add one.
+
+60
+00:04:11,194 --> 00:04:14,413
+New? Start at one.
+
+61
+00:04:15,013 --> 00:04:19,574
+Now questions like which number repeats
+most, is anything duplicated, or do two
+
+62
+00:04:19,574 --> 00:04:24,136
+lists hold the same items? All of them
+become one walk.
+
+63
+00:04:24,736 --> 00:04:27,813
+Python even has a shortcut for this,
+called Counter.
+
+64
+00:04:28,913 --> 00:04:32,182
+Your turn again. This time, the window and
+the counter.
+
+65
+00:04:32,657 --> 00:04:35,984
+Start with the sum of the first three.
+Then slide: add the new box, subtract the
+
+66
+00:04:35,984 --> 00:04:39,312
+old one, and keep the top.
+
+67
+00:04:39,912 --> 00:04:43,683
+Run it. Nine, and a Counter where three
+shows up three times.
+
+68
+00:04:47,233 --> 00:04:50,832
+Here's your cheat sheet. When you read a
+question, look for these clues.
+
+69
+00:04:51,307 --> 00:04:54,667
+Lots of questions about the sum of a
+range? Prefix sum.
+
+70
+00:04:55,142 --> 00:04:57,882
+The biggest sum of boxes in a row? Kadane.
+
+71
+00:04:58,357 --> 00:05:02,142
+A sorted array, and a pair that hits a
+target? Two pointers.
+
+72
+00:05:02,617 --> 00:05:05,543
+Something about k boxes in a row, or the
+longest stretch where a rule holds?
+
+73
+00:05:05,543 --> 00:05:08,469
+Sliding window.
+
+74
+00:05:08,944 --> 00:05:12,735
+Counting, duplicates, or the most common
+thing? Frequency map.
+
+75
+00:05:16,035 --> 00:05:16,925
+Quick recap.
+
+76
+00:05:17,400 --> 00:05:20,871
+Prefix sums turn any range sum into one
+subtraction.
+
+77
+00:05:21,471 --> 00:05:25,935
+Kadane keeps the best run ending here, and
+drops it when it turns negative.
+
+78
+00:05:26,535 --> 00:05:31,594
+Two pointers, windows and frequency maps
+all turn n squared into one walk.
+
+79
+00:05:32,194 --> 00:05:33,212
+Here's your task.
+
+80
+00:05:34,187 --> 00:05:36,908
+Given a sorted list and a target, find a
+pair that adds up to it, using two
+
+81
+00:05:36,908 --> 00:05:39,628
+pointers.
+
+82
+00:05:40,103 --> 00:05:42,610
+Then write the longest stretch with no
+repeated letter, and test it on the word
+
+83
+00:05:42,610 --> 00:05:45,118
+banana.
+
+84
+00:05:45,968 --> 00:05:49,128
+Next episode: string problems: reverse,
+palindromes, anagrams, substrings and
+
+85
+00:05:49,128 --> 00:05:52,288
+matching.
+
+86
+00:05:52,888 --> 00:05:53,729
+See you soon.

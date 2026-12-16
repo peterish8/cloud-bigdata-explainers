@@ -1,0 +1,346 @@
+1
+00:00:00,600 --> 00:00:04,453
+An array is a row of cinema seats. Every
+seat sits right next to the one before it,
+
+2
+00:00:04,453 --> 00:00:08,306
+so seat forty is easy to find.
+
+3
+00:00:08,906 --> 00:00:11,851
+A linked list is a treasure hunt. Each
+clue sits somewhere random, and tells you
+
+4
+00:00:11,851 --> 00:00:14,796
+where the next clue is.
+
+5
+00:00:15,396 --> 00:00:20,394
+That one change makes adding things fast,
+and finding things slow. Let's see why.
+
+6
+00:00:21,894 --> 00:00:25,552
+Last time, in episode 7, you used binary
+search, handled its edge cases, and
+
+7
+00:00:25,552 --> 00:00:29,211
+searched a rotated array.
+
+8
+00:00:29,811 --> 00:00:32,929
+Today, we store data as a chain instead of
+a row.
+
+9
+00:00:34,029 --> 00:00:37,049
+By the end, you'll build a linked list in
+Python, walk it, and insert at the head,
+
+10
+00:00:37,049 --> 00:00:40,069
+the end and the middle,
+
+11
+00:00:40,419 --> 00:00:43,594
+and you'll know when a doubly or circular
+list beats an array.
+
+12
+00:00:47,144 --> 00:00:50,014
+The building block is a node. A node holds
+two things. A value, and a link to the
+
+13
+00:00:50,014 --> 00:00:52,884
+next node.
+
+14
+00:00:53,484 --> 00:00:56,475
+In Python, it's a tiny class. self dot
+value, and self dot next, which starts as
+
+15
+00:00:56,475 --> 00:00:59,466
+None.
+
+16
+00:01:00,066 --> 00:01:03,408
+Make three nodes, ten, twenty and thirty.
+Then point ten's next at twenty, and
+
+17
+00:01:03,408 --> 00:01:06,749
+twenty's next at thirty.
+
+18
+00:01:07,349 --> 00:01:10,584
+Thirty's next stays None. That's how we
+know the list ends.
+
+19
+00:01:11,184 --> 00:01:14,316
+We keep just one variable, head, pointing
+at the first node. Lose the head, and you
+
+20
+00:01:14,316 --> 00:01:17,447
+lose the whole list.
+
+21
+00:01:20,747 --> 00:01:24,309
+To visit every node, start a pointer
+called cur at the head.
+
+22
+00:01:24,784 --> 00:01:29,586
+Print its value, then move it to cur dot
+next. Ten. Twenty. Thirty.
+
+23
+00:01:30,186 --> 00:01:33,564
+When cur becomes None, we've walked off
+the end, so we stop.
+
+24
+00:01:34,164 --> 00:01:36,892
+Want the third item? There's no jumping to
+an index. You have to walk there. That's O
+
+25
+00:01:36,892 --> 00:01:39,621
+of n.
+
+26
+00:01:40,721 --> 00:01:44,662
+Try it. A Node class, three nodes linked
+by hand, and a walk.
+
+27
+00:01:45,137 --> 00:01:49,316
+cur starts at head, and moves to cur dot
+next each time round the loop.
+
+28
+00:01:49,916 --> 00:01:52,480
+Run it. You should see ten, twenty,
+thirty.
+
+29
+00:01:56,030 --> 00:01:58,797
+Now the good part. Insert five at the
+head.
+
+30
+00:01:59,272 --> 00:02:03,353
+Make the new node. Point its next at the
+old head. Then move head to the new node.
+
+31
+00:02:03,353 --> 00:02:07,434
+Two steps, however long the list is. O of
+1.
+
+32
+00:02:08,034 --> 00:02:11,460
+Compare that with an array. Putting
+something at the front means shifting
+
+33
+00:02:11,460 --> 00:02:14,886
+every item one place to the right. O of n.
+
+34
+00:02:15,486 --> 00:02:19,856
+Insert at the end? Walk to the last node,
+and point its next at the new one. That
+
+35
+00:02:19,856 --> 00:02:24,227
+walk is O of n, unless you also keep a
+tail pointer.
+
+36
+00:02:24,827 --> 00:02:29,024
+Insert in the middle, say fifteen after
+ten. Order matters here. First, point
+
+37
+00:02:29,024 --> 00:02:33,221
+fifteen at twenty. Then point ten at
+fifteen.
+
+38
+00:02:33,821 --> 00:02:36,519
+Do it the other way round, and you've lost
+your only link to twenty, and everything
+
+39
+00:02:36,519 --> 00:02:39,216
+after it.
+
+40
+00:02:40,316 --> 00:02:43,912
+Your turn again. This time Node takes next
+as an optional second value, so we can
+
+41
+00:02:43,912 --> 00:02:47,509
+build a whole list in one line.
+
+42
+00:02:47,984 --> 00:02:51,450
+Insert at the head is one line. In the
+middle, the new node points at ten's old
+
+43
+00:02:51,450 --> 00:02:54,916
+next, before ten points at it.
+
+44
+00:02:55,516 --> 00:02:58,300
+Run it. Five, ten, fifteen, twenty,
+thirty.
+
+45
+00:03:01,850 --> 00:03:03,041
+So which should you use?
+
+46
+00:03:03,516 --> 00:03:06,926
+An array gets any index in O of 1, and
+it's kind to your computer's memory,
+
+47
+00:03:06,926 --> 00:03:10,336
+because everything sits together.
+
+48
+00:03:10,936 --> 00:03:14,844
+A linked list adds and removes at the
+front in O of 1, and never shifts other
+
+49
+00:03:14,844 --> 00:03:18,752
+items. But finding something means
+walking.
+
+50
+00:03:19,352 --> 00:03:23,884
+And every node carries an extra link, so
+it uses more memory. In Python, a list is
+
+51
+00:03:23,884 --> 00:03:28,415
+really an array, and for most jobs, it
+wins.
+
+52
+00:03:31,715 --> 00:03:35,557
+A singly linked list can only walk
+forwards. A doubly linked list gives each
+
+53
+00:03:35,557 --> 00:03:39,399
+node a second link, prev, pointing back.
+
+54
+00:03:39,999 --> 00:03:43,352
+Why bother? To delete a node, you need the
+node before it. In a singly list, you'd
+
+55
+00:03:43,352 --> 00:03:46,706
+walk from the head to find it.
+
+56
+00:03:47,306 --> 00:03:51,871
+With prev, the node already knows its
+neighbour. Delete twenty. Point ten's next
+
+57
+00:03:51,871 --> 00:03:56,436
+at thirty, and thirty's prev at ten. Done,
+in O of 1.
+
+58
+00:03:57,036 --> 00:04:00,465
+Your browser's back and forward buttons
+work just like this.
+
+59
+00:04:03,765 --> 00:04:06,664
+Last one. A circular list. The last node
+doesn't point at None. It points back to
+
+60
+00:04:06,664 --> 00:04:09,564
+the first.
+
+61
+00:04:10,164 --> 00:04:14,562
+It's a playlist on repeat. After the last
+song, you're back at the first.
+
+62
+00:04:15,162 --> 00:04:18,876
+It's handy whenever things take turns,
+like players in a game.
+
+63
+00:04:19,476 --> 00:04:22,769
+One warning. A walk that waits for None
+will now loop forever. So stop when you
+
+64
+00:04:22,769 --> 00:04:26,062
+get back to where you started.
+
+65
+00:04:29,362 --> 00:04:30,252
+Quick recap.
+
+66
+00:04:30,727 --> 00:04:35,027
+A node is a value plus a link to the next
+node, and head is your way in.
+
+67
+00:04:35,627 --> 00:04:40,729
+Inserting at the head is O of 1, but
+finding an item means walking, O of n.
+
+68
+00:04:41,329 --> 00:04:45,497
+Doubly lists add a prev link, and circular
+lists loop back to the start.
+
+69
+00:04:46,097 --> 00:04:47,115
+Here's your task.
+
+70
+00:04:48,090 --> 00:04:50,988
+Write a function that counts the nodes in
+a linked list.
+
+71
+00:04:51,463 --> 00:04:53,976
+Then write one that deletes the first node
+with a given value. Watch out for the
+
+72
+00:04:53,976 --> 00:04:56,490
+head.
+
+73
+00:04:57,340 --> 00:05:02,220
+Next episode: linked list patterns,
+starting with Floyd's cycle detection.
+
+74
+00:05:02,820 --> 00:05:03,660
+See you soon.

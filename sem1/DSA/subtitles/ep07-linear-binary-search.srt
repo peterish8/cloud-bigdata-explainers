@@ -1,0 +1,411 @@
+1
+00:00:00,600 --> 00:00:03,651
+I'm thinking of a number between one and a
+thousand. Each time you guess, I say
+
+2
+00:00:03,651 --> 00:00:06,702
+higher or lower.
+
+3
+00:00:07,302 --> 00:00:11,119
+Guess five hundred. Higher. Seven fifty.
+Lower. Six twenty five. Each guess throws
+
+4
+00:00:11,119 --> 00:00:14,936
+away half of what's left.
+
+5
+00:00:15,536 --> 00:00:19,798
+A thousand, five hundred, two fifty, and
+so on. After ten halvings, only one number
+
+6
+00:00:19,798 --> 00:00:24,061
+is left. So ten guesses always win.
+
+7
+00:00:24,661 --> 00:00:28,935
+That strategy is binary search. And it
+hides a few classic traps.
+
+8
+00:00:30,435 --> 00:00:34,258
+Last time, in episode 6, you dry-ran
+bubble, selection and insertion sort, and
+
+9
+00:00:34,258 --> 00:00:38,082
+compared their speed and stability.
+
+10
+00:00:38,682 --> 00:00:40,418
+Today, we find things fast.
+
+11
+00:00:41,518 --> 00:00:44,974
+By the end, you'll write binary search
+without bugs, handle its edge cases, find
+
+12
+00:00:44,974 --> 00:00:48,431
+the first copy of a value,
+
+13
+00:00:48,781 --> 00:00:51,001
+and search an array that's been rotated.
+
+14
+00:00:54,551 --> 00:00:57,648
+First, the simple way. Linear search.
+Start at the front, and check every item
+
+15
+00:00:57,648 --> 00:01:00,744
+until you find it.
+
+16
+00:01:01,344 --> 00:01:06,321
+Looking for forty two? Check three, eight,
+twelve, and so on, until index six.
+
+17
+00:01:06,921 --> 00:01:10,009
+In the worst case, you check all n items.
+O of n.
+
+18
+00:01:10,609 --> 00:01:15,069
+But it works on any list, sorted or not.
+That's its one big advantage.
+
+19
+00:01:18,369 --> 00:01:20,973
+If the list is sorted, we can do much
+better.
+
+20
+00:01:21,448 --> 00:01:24,692
+Keep two markers. low at the start, high
+at the end. If the answer is there, it's
+
+21
+00:01:24,692 --> 00:01:27,936
+always between them.
+
+22
+00:01:28,536 --> 00:01:32,445
+Look at the middle. mid is four, and the
+value there is twenty three.
+
+23
+00:01:32,920 --> 00:01:36,914
+Twenty three is less than forty two, so
+the answer must be to the right. Throw
+
+24
+00:01:36,914 --> 00:01:40,907
+away the left half. low becomes mid plus
+one.
+
+25
+00:01:41,507 --> 00:01:44,807
+Now mid is seven. Fifty six is too big.
+Throw away the right half. high becomes
+
+26
+00:01:44,807 --> 00:01:48,107
+mid minus one.
+
+27
+00:01:48,707 --> 00:01:53,131
+mid is five. Thirty one, too small, so low
+moves up. Now low, high and mid are all
+
+28
+00:01:53,131 --> 00:01:57,556
+six. Forty two. Found it, in four steps.
+
+29
+00:01:58,156 --> 00:02:01,372
+Each step halves the range, so even a
+million items takes about twenty steps.
+
+30
+00:02:01,372 --> 00:02:04,589
+That's O of log n.
+
+31
+00:02:07,889 --> 00:02:12,858
+Now, the mid formula. The obvious way is
+low plus high, divided by two.
+
+32
+00:02:13,333 --> 00:02:17,671
+In Python that's fine. But in languages
+like Java or C, a normal integer has a
+
+33
+00:02:17,671 --> 00:02:22,010
+maximum, about two point one billion.
+
+34
+00:02:22,610 --> 00:02:26,920
+If low and high are both around two
+billion, low plus high goes past that
+
+35
+00:02:26,920 --> 00:02:31,231
+maximum, wraps around, and mid comes out
+negative.
+
+36
+00:02:31,831 --> 00:02:37,443
+This exact bug sat inside Java's own
+library for years before anyone noticed.
+
+37
+00:02:38,043 --> 00:02:42,447
+The fix is low, plus high minus low,
+divided by two. Same answer, and it never
+
+38
+00:02:42,447 --> 00:02:46,851
+overflows. It's a good habit in any
+language.
+
+39
+00:02:50,150 --> 00:02:54,449
+Next, the traps. Binary search is famous
+for off by one bugs.
+
+40
+00:02:55,049 --> 00:02:58,904
+Trap one. Loop while low is less than or
+equal to high. With just less than, a list
+
+41
+00:02:58,904 --> 00:03:02,758
+with one item never gets checked.
+
+42
+00:03:03,358 --> 00:03:08,134
+Trap two. Always move past mid. low is mid
+plus one, high is mid minus one. Write low
+
+43
+00:03:08,134 --> 00:03:12,909
+equals mid, and the loop can get stuck
+forever.
+
+44
+00:03:13,509 --> 00:03:16,932
+Trap three. If the value isn't there, low
+ends up past high, the loop stops, and you
+
+45
+00:03:16,932 --> 00:03:20,355
+return minus one.
+
+46
+00:03:20,955 --> 00:03:24,540
+And an empty list? high starts at minus
+one, so the loop never runs. Minus one
+
+47
+00:03:24,540 --> 00:03:28,124
+again. No special code needed.
+
+48
+00:03:29,224 --> 00:03:33,000
+Your turn. Here's binary search, with all
+three traps handled.
+
+49
+00:03:33,475 --> 00:03:36,350
+We search for forty two, then twenty, then
+in an empty list, then in a list with one
+
+50
+00:03:36,350 --> 00:03:39,225
+item.
+
+51
+00:03:39,825 --> 00:03:43,950
+Run it. You should see six and minus one,
+then minus one and zero.
+
+52
+00:03:47,500 --> 00:03:52,015
+What if the value appears more than once?
+Here, four shows up four times.
+
+53
+00:03:52,615 --> 00:03:56,956
+Plain binary search finds a four, but not
+necessarily the first one.
+
+54
+00:03:57,556 --> 00:04:00,330
+The trick. When you find a match, don't
+stop. Write down the index, and keep
+
+55
+00:04:00,330 --> 00:04:03,103
+searching to the left.
+
+56
+00:04:03,703 --> 00:04:07,329
+mid is three. A four. Note it, and move
+high left. mid is one. Another four. Note
+
+57
+00:04:07,329 --> 00:04:10,955
+it, and keep going left.
+
+58
+00:04:11,555 --> 00:04:14,868
+mid is zero. Two is too small, so low
+moves up, and the loop ends. The first
+
+59
+00:04:14,868 --> 00:04:18,182
+four is at index one.
+
+60
+00:04:18,782 --> 00:04:22,634
+For the last copy, do the same, but keep
+searching to the right. And last minus
+
+61
+00:04:22,634 --> 00:04:26,485
+first plus one tells you how many there
+are.
+
+62
+00:04:27,585 --> 00:04:31,357
+Try it. Here's first occurrence, and
+Python's built in version.
+
+63
+00:04:31,832 --> 00:04:35,349
+The bisect module does binary search for
+you. bisect left gives the first position
+
+64
+00:04:35,349 --> 00:04:38,866
+where the value fits.
+
+65
+00:04:39,466 --> 00:04:41,425
+Run it. Both lines should say one.
+
+66
+00:04:44,975 --> 00:04:49,032
+Last one, and it's an interview favourite.
+A rotated sorted array.
+
+67
+00:04:49,507 --> 00:04:52,901
+Take a sorted list, and move some items
+from the front to the back. Now it goes
+
+68
+00:04:52,901 --> 00:04:56,295
+up, drops, then goes up again.
+
+69
+00:04:56,895 --> 00:05:00,565
+Can we still binary search it? Yes,
+because of one fact. Cut it in the middle,
+
+70
+00:05:00,565 --> 00:05:04,235
+and at least one half is always sorted.
+
+71
+00:05:04,835 --> 00:05:08,393
+Let's find twenty. mid is three, and the
+value is seventy. The left half, forty up
+
+72
+00:05:08,393 --> 00:05:11,951
+to seventy, is sorted.
+
+73
+00:05:12,551 --> 00:05:15,542
+Is twenty between forty and seventy? No.
+So it must be on the right. low moves to
+
+74
+00:05:15,542 --> 00:05:18,533
+four.
+
+75
+00:05:19,133 --> 00:05:23,370
+Now mid is five, and there's twenty.
+Found, still in O of log n.
+
+76
+00:05:23,970 --> 00:05:27,213
+So the rule is, find the sorted half,
+check if the target is inside it, and if
+
+77
+00:05:27,213 --> 00:05:30,456
+not, go to the other half.
+
+78
+00:05:33,756 --> 00:05:34,647
+Quick recap.
+
+79
+00:05:35,122 --> 00:05:39,285
+Binary search needs a sorted list, and
+halves the range every step.
+
+80
+00:05:39,885 --> 00:05:43,640
+Use low plus high minus low over two, loop
+while low is less than or equal to high,
+
+81
+00:05:43,640 --> 00:05:47,395
+and always move past mid.
+
+82
+00:05:47,995 --> 00:05:52,704
+In a rotated array, one half is always
+sorted, so check that half first.
+
+83
+00:05:53,304 --> 00:05:54,322
+Here's your task.
+
+84
+00:05:55,297 --> 00:05:58,590
+Write search rotated. It returns the index
+of a target in a rotated sorted array, or
+
+85
+00:05:58,590 --> 00:06:01,884
+minus one.
+
+86
+00:06:02,359 --> 00:06:05,916
+Test it on forty, fifty, sixty, seventy,
+ten, twenty, thirty, with every value, and
+
+87
+00:06:05,916 --> 00:06:09,474
+with one that's missing.
+
+88
+00:06:10,324 --> 00:06:14,136
+Next episode: linked lists: singly, doubly
+and circular.
+
+89
+00:06:14,736 --> 00:06:15,577
+See you soon.

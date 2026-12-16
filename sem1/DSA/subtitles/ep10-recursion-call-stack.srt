@@ -1,0 +1,356 @@
+1
+00:00:00,600 --> 00:00:03,661
+There's an old programmer joke. To
+understand recursion, you first have to
+
+2
+00:00:03,661 --> 00:00:06,721
+understand recursion.
+
+3
+00:00:07,446 --> 00:00:11,059
+It's annoying, but it's also the whole
+idea. A function that calls itself, on a
+
+4
+00:00:11,059 --> 00:00:14,672
+smaller version of the same problem.
+
+5
+00:00:15,272 --> 00:00:20,266
+Like opening a box to find a smaller box
+inside, and a smaller one inside that,
+
+6
+00:00:20,266 --> 00:00:25,260
+until you find one that's empty. That
+empty box is your stop sign.
+
+7
+00:00:26,760 --> 00:00:31,230
+Last time, in episode 9, you used fast and
+slow pointers to detect cycles, find the
+
+8
+00:00:31,230 --> 00:00:35,700
+middle, and solve four classic list
+problems.
+
+9
+00:00:36,300 --> 00:00:38,284
+Today, a function calls itself.
+
+10
+00:00:39,384 --> 00:00:43,560
+By the end, you'll write functions that
+call themselves, spot the base case,
+
+11
+00:00:43,910 --> 00:00:48,147
+watch the call stack grow and shrink, and
+trace any recursion on paper.
+
+12
+00:00:51,697 --> 00:00:53,798
+Let's count down from three, two ways.
+
+13
+00:00:54,273 --> 00:00:58,773
+With a loop, it's easy. While n is above
+zero, print n, and take one off.
+
+14
+00:00:59,373 --> 00:01:04,852
+Now with recursion. countdown of n prints
+n, then calls countdown of n minus one.
+
+15
+00:01:04,852 --> 00:01:10,331
+The function hands the rest of the job to
+a smaller copy of itself.
+
+16
+00:01:10,931 --> 00:01:14,535
+Same output. Three, two, one. A different
+way of thinking.
+
+17
+00:01:17,835 --> 00:01:20,305
+Every recursive function needs two parts.
+
+18
+00:01:20,780 --> 00:01:26,449
+The base case is the stop sign. If n is
+zero, just return. No more calls happen.
+
+19
+00:01:27,049 --> 00:01:30,690
+The recursive case does a little work, and
+calls itself on a smaller problem, so
+
+20
+00:01:30,690 --> 00:01:34,332
+every call gets closer to the base case.
+
+21
+00:01:34,932 --> 00:01:38,941
+Forget the base case, and it never stops.
+countdown of zero calls minus one, then
+
+22
+00:01:38,941 --> 00:01:42,950
+minus two, then minus three, forever.
+
+23
+00:01:43,550 --> 00:01:47,912
+Well, not forever. Python stops you at
+about a thousand calls deep, with a
+
+24
+00:01:47,912 --> 00:01:52,274
+RecursionError. Maximum recursion depth
+exceeded.
+
+25
+00:01:55,574 --> 00:01:59,511
+So how does Python keep track of all these
+calls? With the call stack.
+
+26
+00:02:00,111 --> 00:02:04,781
+Think of a stack of plates. Every time a
+function is called, Python puts a new
+
+27
+00:02:04,781 --> 00:02:09,451
+plate on top, called a frame. It holds
+that call's own variables.
+
+28
+00:02:10,051 --> 00:02:13,426
+main calls greet, so greet's frame goes on
+top. greet calls shout, and shout's frame
+
+29
+00:02:13,426 --> 00:02:16,801
+goes on top of that.
+
+30
+00:02:17,401 --> 00:02:21,026
+Only the top frame is running. When shout
+returns, its plate comes off, and greet
+
+31
+00:02:21,026 --> 00:02:24,652
+carries on from where it paused.
+
+32
+00:02:25,252 --> 00:02:28,211
+Last in, first out. That's what makes it a
+stack.
+
+33
+00:02:31,511 --> 00:02:34,634
+Now let's trace a real one. Factorial of
+four, which is four times three times two
+
+34
+00:02:34,634 --> 00:02:37,757
+times one.
+
+35
+00:02:38,357 --> 00:02:42,368
+Factorial of n is n times factorial of n
+minus one. And factorial of one is just
+
+36
+00:02:42,368 --> 00:02:46,378
+one. That's the base case.
+
+37
+00:02:46,978 --> 00:02:52,262
+Call factorial of four. It can't answer
+yet. It needs factorial of three, so that
+
+38
+00:02:52,262 --> 00:02:57,546
+frame goes on top. Then factorial of two.
+Then factorial of one.
+
+39
+00:02:58,146 --> 00:03:00,341
+Four frames, all waiting, stacked up.
+
+40
+00:03:00,816 --> 00:03:05,612
+Factorial of one hits the base case, and
+returns one. Its plate comes off.
+
+41
+00:03:06,212 --> 00:03:10,158
+Now the answers flow back down. Two times
+one is two. Three times two is six. Four
+
+42
+00:03:10,158 --> 00:03:14,103
+times six is twenty four.
+
+43
+00:03:14,703 --> 00:03:18,445
+Going up, the calls wait. Coming down, the
+answers get built.
+
+44
+00:03:19,545 --> 00:03:24,371
+Try it. This factorial prints each call,
+with one dot for every level deep.
+
+45
+00:03:24,846 --> 00:03:29,688
+depth goes up by one each time it calls
+itself, so you can watch the stack grow.
+
+46
+00:03:30,288 --> 00:03:33,754
+Run it. Four calls, each one deeper, and
+then twenty four.
+
+47
+00:03:37,304 --> 00:03:40,506
+One more. Add up the digits of four
+hundred seventy two.
+
+48
+00:03:40,981 --> 00:03:44,324
+Here's the trick. The last digit is n mod
+ten. The rest of the number is n floor
+
+49
+00:03:44,324 --> 00:03:47,667
+divided by ten.
+
+50
+00:03:48,267 --> 00:03:53,125
+So the digit sum of four seventy two is
+two, plus the digit sum of forty seven.
+
+51
+00:03:53,725 --> 00:03:57,301
+That's seven, plus the digit sum of four.
+And four is a single digit, so it's the
+
+52
+00:03:57,301 --> 00:04:00,878
+base case. It returns four.
+
+53
+00:04:01,478 --> 00:04:05,979
+Back down. Seven plus four is eleven. Two
+plus eleven is thirteen.
+
+54
+00:04:09,279 --> 00:04:14,504
+When recursion gets confusing, don't hold
+it all in your head. Use a dry run table.
+
+55
+00:04:15,104 --> 00:04:17,730
+One row per call, going down. Write what
+each call works out, and what it's waiting
+
+56
+00:04:17,730 --> 00:04:20,355
+for.
+
+57
+00:04:20,955 --> 00:04:25,161
+Then fill in the returns going back up,
+from the bottom row to the top.
+
+58
+00:04:25,761 --> 00:04:30,721
+So when should you skip recursion? When a
+simple loop does the job, like counting
+
+59
+00:04:30,721 --> 00:04:35,681
+down. Every frame costs memory, and Python
+gives up near a thousand deep.
+
+60
+00:04:36,281 --> 00:04:40,530
+Recursion shines when a problem is made of
+smaller copies of itself, like folders
+
+61
+00:04:40,530 --> 00:04:44,779
+inside folders, or the trees you'll meet
+later.
+
+62
+00:04:45,879 --> 00:04:48,617
+Your turn. The digit sum, in four lines.
+
+63
+00:04:49,092 --> 00:04:52,054
+If n is under ten, return it. Otherwise,
+the last digit, plus the digit sum of the
+
+64
+00:04:52,054 --> 00:04:55,015
+rest.
+
+65
+00:04:55,615 --> 00:04:58,861
+The last line asks Python how deep it will
+let you go.
+
+66
+00:04:59,461 --> 00:05:02,221
+Run it. Thirteen. Ten. And a thousand.
+
+67
+00:05:05,771 --> 00:05:06,662
+Quick recap.
+
+68
+00:05:07,137 --> 00:05:11,228
+A base case stops the calls, and the
+recursive case shrinks the problem.
+
+69
+00:05:11,828 --> 00:05:16,145
+Each call gets a frame on the stack, and
+frames come off as they return.
+
+70
+00:05:16,745 --> 00:05:21,590
+To trace it, use a dry run table. Calls
+going down, returns coming up.
+
+71
+00:05:22,190 --> 00:05:23,208
+Here's your task.
+
+72
+00:05:24,183 --> 00:05:30,280
+Write power of x and n with recursion.
+It's x times power of x and n minus one.
+
+73
+00:05:30,755 --> 00:05:33,663
+Choose the base case yourself, then dry
+run power of two and three in a table,
+
+74
+00:05:33,663 --> 00:05:36,571
+before you run it.
+
+75
+00:05:37,421 --> 00:05:42,086
+Next episode: Fibonacci and the power set:
+thinking in recursion trees.
+
+76
+00:05:42,686 --> 00:05:43,527
+See you soon.

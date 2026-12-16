@@ -1,0 +1,405 @@
+1
+00:00:00,600 --> 00:00:03,774
+What's the last digit of seven to the
+power one hundred?
+
+2
+00:00:04,249 --> 00:00:09,094
+That number has eighty five digits. Nobody
+is typing that into a calculator.
+
+3
+00:00:09,694 --> 00:00:12,560
+But the last digit takes about ten
+seconds, once you know one trick. We'll
+
+4
+00:00:12,560 --> 00:00:15,426
+get there in part four.
+
+5
+00:00:16,926 --> 00:00:20,802
+Last time, in episode 4, you learned how
+hash maps work, how collisions are
+
+6
+00:00:20,802 --> 00:00:24,679
+handled, and solved two sum in one pass.
+
+7
+00:00:25,279 --> 00:00:27,900
+Today, the maths tricks coding problems
+love.
+
+8
+00:00:29,000 --> 00:00:33,318
+By the end, you'll find the GCD of two
+numbers in a few steps, check if a number
+
+9
+00:00:33,318 --> 00:00:37,636
+is prime quickly, find every prime up to
+fifty,
+
+10
+00:00:37,986 --> 00:00:40,403
+and use mod to keep huge numbers small.
+
+11
+00:00:43,953 --> 00:00:49,435
+GCD means greatest common divisor. The
+biggest number that divides both.
+
+12
+00:00:50,035 --> 00:00:54,866
+Take forty eight and eighteen. You could
+list every divisor of both, and pick the
+
+13
+00:00:54,866 --> 00:00:59,696
+biggest one they share. Six. That works,
+but it's slow for big numbers.
+
+14
+00:01:00,296 --> 00:01:05,044
+Euclid found a shortcut over two thousand
+years ago. The GCD of a and b is the same
+
+15
+00:01:05,044 --> 00:01:09,793
+as the GCD of b and a mod b.
+
+16
+00:01:10,393 --> 00:01:16,232
+Forty eight mod eighteen is twelve. So now
+we want the GCD of eighteen and twelve.
+
+17
+00:01:16,707 --> 00:01:21,985
+Eighteen mod twelve is six. So, twelve and
+six. Twelve mod six is zero.
+
+18
+00:01:22,460 --> 00:01:25,562
+When the remainder hits zero, the other
+number is the answer. The GCD is six.
+
+19
+00:01:25,562 --> 00:01:28,663
+Three steps.
+
+20
+00:01:29,263 --> 00:01:32,921
+The numbers shrink fast, so it takes about
+O of log n steps.
+
+21
+00:01:33,521 --> 00:01:37,092
+And the LCM, the smallest number they both
+divide into, is a times b, divided by the
+
+22
+00:01:37,092 --> 00:01:40,662
+GCD.
+
+23
+00:01:41,137 --> 00:01:44,582
+Forty eight times eighteen is eight
+hundred sixty four. Divide by six, and you
+
+24
+00:01:44,582 --> 00:01:48,026
+get a hundred and forty four.
+
+25
+00:01:51,326 --> 00:01:55,932
+A prime is a number bigger than one that
+only divides by one and itself.
+
+26
+00:01:56,532 --> 00:02:02,205
+To check if n is prime, the lazy way tries
+every number from two up to n minus one.
+
+27
+00:02:02,805 --> 00:02:06,811
+But divisors come in pairs. For thirty
+six, two times eighteen, three times
+
+28
+00:02:06,811 --> 00:02:10,817
+twelve, four times nine, six times six.
+
+29
+00:02:11,417 --> 00:02:14,436
+In every pair, one number is at most the
+square root. So you only need to check up
+
+30
+00:02:14,436 --> 00:02:17,455
+to the square root of n.
+
+31
+00:02:18,055 --> 00:02:20,866
+For a number near a million, that's a
+thousand checks instead of a million.
+
+32
+00:02:20,866 --> 00:02:23,678
+That's O of root n.
+
+33
+00:02:24,278 --> 00:02:28,735
+In code, start at two, and keep going
+while i times i is at most n.
+
+34
+00:02:32,035 --> 00:02:34,762
+Now, what if you want every prime up to
+fifty? You could check each one. But
+
+35
+00:02:34,762 --> 00:02:37,490
+there's a prettier way.
+
+36
+00:02:38,090 --> 00:02:41,247
+It's called the Sieve of Eratosthenes.
+Write out all the numbers. One is not
+
+37
+00:02:41,247 --> 00:02:44,404
+prime, so cross it out.
+
+38
+00:02:45,004 --> 00:02:50,567
+Two is prime. Now cross out every multiple
+of two. Four, six, eight, and so on.
+
+39
+00:02:51,167 --> 00:02:55,881
+The next number still standing is three.
+It's prime. Cross out its multiples.
+
+40
+00:02:56,481 --> 00:03:01,186
+Then five, then seven. The next prime is
+eleven, and eleven times eleven is a
+
+41
+00:03:01,186 --> 00:03:05,891
+hundred and twenty one, way past fifty. So
+we can stop.
+
+42
+00:03:06,491 --> 00:03:10,486
+Everything still standing is prime.
+Fifteen of them. It runs in about O of n
+
+43
+00:03:10,486 --> 00:03:14,482
+log log n, which is almost O of n.
+
+44
+00:03:17,782 --> 00:03:21,848
+Mod is clock maths. On a clock, ten
+o'clock plus five hours is three o'clock,
+
+45
+00:03:21,848 --> 00:03:25,914
+not fifteen. That's fifteen mod twelve.
+
+46
+00:03:26,514 --> 00:03:29,235
+And here's the useful part. You can take
+the mod at every step, and the answer
+
+47
+00:03:29,235 --> 00:03:31,955
+doesn't change.
+
+48
+00:03:32,555 --> 00:03:36,082
+a plus b, mod m, is the same as a mod m
+plus b mod m, then mod m again. Same for
+
+49
+00:03:36,082 --> 00:03:39,610
+times.
+
+50
+00:03:40,210 --> 00:03:43,442
+So, the last digit of seven to the
+hundred. The last digit of a number is
+
+51
+00:03:43,442 --> 00:03:46,675
+just the number mod ten.
+
+52
+00:03:47,150 --> 00:03:52,291
+Seven. Times seven is forty nine, keep the
+nine. Times seven is sixty three, keep the
+
+53
+00:03:52,291 --> 00:03:57,432
+three. Times seven is twenty one, keep the
+one. Then seven again.
+
+54
+00:03:58,032 --> 00:04:02,794
+The last digits repeat every four. Seven,
+nine, three, one. A hundred is a multiple
+
+55
+00:04:02,794 --> 00:04:07,555
+of four, so we land on the last one. The
+answer is one.
+
+56
+00:04:08,155 --> 00:04:11,954
+That's also why problems say, give the
+answer mod ten to the nine plus seven. The
+
+57
+00:04:11,954 --> 00:04:15,753
+real answer is too huge to store.
+
+58
+00:04:16,228 --> 00:04:19,926
+So you keep only the remainder. Ten to the
+nine plus seven is a big prime that still
+
+59
+00:04:19,926 --> 00:04:23,624
+fits in a normal integer.
+
+60
+00:04:26,924 --> 00:04:31,001
+Two tiny tools show up in digit problems.
+Mod ten gives the last digit. Integer
+
+61
+00:04:31,001 --> 00:04:35,078
+divide by ten chops it off.
+
+62
+00:04:35,678 --> 00:04:39,922
+Take one two three four. Mod ten is four.
+Divide by ten, and you're left with one
+
+63
+00:04:39,922 --> 00:04:44,167
+two three. Repeat until nothing's left.
+
+64
+00:04:44,767 --> 00:04:48,571
+Add up the digits as they fall off, and
+you get the digit sum, ten. Count the
+
+65
+00:04:48,571 --> 00:04:52,375
+steps, and you get four, the number of
+digits.
+
+66
+00:04:52,975 --> 00:04:56,520
+Build them back up the other way, times
+ten plus the digit each time, and you've
+
+67
+00:04:56,520 --> 00:05:00,065
+reversed it. Four three two one.
+
+68
+00:05:00,665 --> 00:05:05,173
+One last classic. How many zeros are at
+the end of a hundred factorial?
+
+69
+00:05:05,773 --> 00:05:09,006
+Every zero at the end comes from a two
+times a five. There are plenty of twos, so
+
+70
+00:05:09,006 --> 00:05:12,240
+just count the fives.
+
+71
+00:05:12,840 --> 00:05:18,068
+A hundred divided by five is twenty. But
+twenty five, fifty, seventy five and a
+
+72
+00:05:18,068 --> 00:05:23,295
+hundred each hide a second five. That's
+four more. Twenty four zeros.
+
+73
+00:05:24,395 --> 00:05:29,916
+Your turn. Here's Euclid's GCD, the sieve
+up to fifty, and the two digit tools.
+
+74
+00:05:30,391 --> 00:05:34,197
+The gcd loop keeps shifting until b is
+zero. The sieve crosses out multiples,
+
+75
+00:05:34,197 --> 00:05:38,003
+starting from p times p.
+
+76
+00:05:38,603 --> 00:05:42,014
+Run it. You should see six, then fifteen
+primes, the biggest being forty seven,
+
+77
+00:05:42,014 --> 00:05:45,426
+then four and one two three.
+
+78
+00:05:48,976 --> 00:05:49,866
+Quick recap.
+
+79
+00:05:50,341 --> 00:05:56,120
+Euclid says the GCD of a and b equals the
+GCD of b and a mod b.
+
+80
+00:05:56,720 --> 00:06:00,749
+Prime checks stop at the square root, and
+the sieve crosses out multiples.
+
+81
+00:06:01,349 --> 00:06:05,693
+Mod ten gives the last digit, and you can
+take the mod at every step.
+
+82
+00:06:06,293 --> 00:06:07,311
+Here's your task.
+
+83
+00:06:08,286 --> 00:06:13,029
+Work out how many zeros are at the end of
+fifty factorial. No calculator.
+
+84
+00:06:13,504 --> 00:06:16,548
+Then check it in Python with math dot
+factorial.
+
+85
+00:06:17,398 --> 00:06:20,250
+Next episode: bubble, selection and
+insertion sort, dry-run by hand and
+
+86
+00:06:20,250 --> 00:06:23,102
+compared.
+
+87
+00:06:23,702 --> 00:06:24,543
+See you soon.

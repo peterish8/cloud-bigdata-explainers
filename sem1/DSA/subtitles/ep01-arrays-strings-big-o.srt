@@ -1,0 +1,428 @@
+1
+00:00:00,600 --> 00:00:03,501
+Two programs. Same question, same answer.
+
+2
+00:00:04,101 --> 00:00:08,310
+One finishes in one second. The other is
+still running tomorrow morning.
+
+3
+00:00:09,035 --> 00:00:14,331
+Same laptop. Same language. The only
+difference is the idea inside the code.
+
+4
+00:00:14,931 --> 00:00:17,419
+Today, you'll learn to see that difference
+before you even press run. It's called Big
+
+5
+00:00:17,419 --> 00:00:19,907
+O.
+
+6
+00:00:21,007 --> 00:00:24,043
+By the end, you'll know how arrays and
+strings sit in memory,
+
+7
+00:00:24,393 --> 00:00:27,172
+what each everyday operation costs, and
+how to read Big O like a speed label on
+
+8
+00:00:27,172 --> 00:00:29,951
+your code.
+
+9
+00:00:33,501 --> 00:00:38,836
+Let's start with the array. An array is a
+row of boxes, side by side in memory.
+
+10
+00:00:39,436 --> 00:00:42,922
+Every box has an address, like house
+numbers on one street.
+
+11
+00:00:43,522 --> 00:00:47,060
+And every box is the same size. Here,
+eight bytes each.
+
+12
+00:00:47,660 --> 00:00:52,077
+So if I want box number three, I don't
+walk past the first three boxes.
+
+13
+00:00:52,552 --> 00:00:55,156
+I do one small sum. Start address, plus
+three times eight. And I jump straight
+
+14
+00:00:55,156 --> 00:00:57,759
+there.
+
+15
+00:00:58,359 --> 00:01:01,716
+One step, whether the array has ten boxes
+or ten million. We write that as O of 1.
+
+16
+00:01:01,716 --> 00:01:05,074
+Constant time.
+
+17
+00:01:08,374 --> 00:01:10,699
+Now, a Python list is a little sneaky.
+
+18
+00:01:11,174 --> 00:01:14,628
+Its boxes don't hold your values. They
+hold arrows, called references, that point
+
+19
+00:01:14,628 --> 00:01:18,082
+to the values somewhere else.
+
+20
+00:01:18,682 --> 00:01:23,465
+That's how one list can hold a number, a
+word and even another list, all together.
+
+21
+00:01:24,065 --> 00:01:29,020
+The arrows still sit side by side, so
+jumping to an index is still O of 1.
+
+22
+00:01:29,870 --> 00:01:33,482
+Adding to the end with append is fast too.
+Python keeps some spare room at the end,
+
+23
+00:01:33,482 --> 00:01:37,094
+so it just fills the next box.
+
+24
+00:01:37,694 --> 00:01:42,574
+But insert at the front? Every item has to
+shuffle one step to the right first.
+
+25
+00:01:43,049 --> 00:01:47,774
+Like pushing into the front of a cinema
+queue. Everybody moves. That's O of n.
+
+26
+00:01:51,074 --> 00:01:52,750
+Here's the cheat sheet for lists.
+
+27
+00:01:53,225 --> 00:01:58,652
+Read a box by index, O of 1. Change a box
+by index, also O of 1.
+
+28
+00:01:59,252 --> 00:02:02,134
+Append at the end, O of 1, most of the
+time.
+
+29
+00:02:02,734 --> 00:02:05,030
+Insert or delete at the front, O of n.
+
+30
+00:02:05,630 --> 00:02:08,687
+And going through every item with a for
+loop is O of n. Of course. You have to
+
+31
+00:02:08,687 --> 00:02:11,744
+look at all n of them.
+
+32
+00:02:15,044 --> 00:02:20,390
+Next, strings. A string is also a row of
+boxes, with one character in each.
+
+33
+00:02:20,990 --> 00:02:24,658
+You can read any letter by its index. s of
+zero is H.
+
+34
+00:02:25,258 --> 00:02:28,351
+But try to change one. s of zero equals J.
+
+35
+00:02:28,826 --> 00:02:33,602
+Python says no. Type error. A string does
+not support item assignment.
+
+36
+00:02:34,202 --> 00:02:39,096
+Strings are immutable. Once made, they
+never change. Think of a printed exam
+
+37
+00:02:39,096 --> 00:02:43,989
+paper. Spot a typo? You don't fix that
+copy. You print a new one.
+
+38
+00:02:44,589 --> 00:02:48,262
+So every change to a string quietly builds
+a brand new string.
+
+39
+00:02:51,562 --> 00:02:55,092
+Slicing gives you a piece. s from one to
+four gives the letters at one, two and
+
+40
+00:02:55,092 --> 00:02:58,623
+three. The end is not included.
+
+41
+00:02:59,222 --> 00:03:03,320
+s with two colons and minus one gives the
+whole string backwards.
+
+42
+00:03:03,920 --> 00:03:06,472
+Then the everyday tools. upper makes
+capitals. replace swaps one piece for
+
+43
+00:03:06,472 --> 00:03:09,025
+another.
+
+44
+00:03:09,625 --> 00:03:13,054
+find tells you where something starts.
+split breaks a sentence into words. And
+
+45
+00:03:13,054 --> 00:03:16,482
+join glues them back together.
+
+46
+00:03:17,082 --> 00:03:21,813
+Every one of these gives you a new string.
+The old one stays exactly as it was.
+
+47
+00:03:22,913 --> 00:03:25,347
+Your turn. Open Python and type this.
+
+48
+00:03:25,822 --> 00:03:29,807
+Make a string, read a letter, take a
+slice, flip it, and split a sentence.
+
+49
+00:03:30,282 --> 00:03:33,161
+Then try to change one letter, inside a
+try block, so we print a message instead
+
+50
+00:03:33,161 --> 00:03:36,040
+of crashing.
+
+51
+00:03:36,640 --> 00:03:40,113
+Run it. And look at the last line. The
+string never changed.
+
+52
+00:03:43,663 --> 00:03:45,427
+Now, the big one. Big O.
+
+53
+00:03:45,902 --> 00:03:49,641
+Big O doesn't measure seconds. Seconds
+depend on your laptop.
+
+54
+00:03:50,116 --> 00:03:53,084
+It counts steps, and asks one question.
+When the input gets bigger, how fast do
+
+55
+00:03:53,084 --> 00:03:56,052
+the steps grow?
+
+56
+00:03:56,777 --> 00:04:00,409
+O of 1. Opening a book at page fifty, when
+you already know the page number. The size
+
+57
+00:04:00,409 --> 00:04:04,042
+of the book doesn't matter.
+
+58
+00:04:04,642 --> 00:04:09,760
+O of log n. Finding a word in a dictionary
+by opening the middle, then the middle of
+
+59
+00:04:09,760 --> 00:04:14,878
+that half, and so on. A thousand pages
+takes about ten tries.
+
+60
+00:04:15,478 --> 00:04:18,354
+O of n. Checking every seat in a hall for
+your lost phone. Twice the seats, twice
+
+61
+00:04:18,354 --> 00:04:21,229
+the work.
+
+62
+00:04:21,829 --> 00:04:26,914
+O of n squared. Everybody in a room shakes
+hands with everybody else. A hundred
+
+63
+00:04:26,914 --> 00:04:31,998
+people make nearly five thousand
+handshakes, and a very sweaty room.
+
+64
+00:04:32,723 --> 00:04:36,744
+Here are the steps as n grows from ten to
+a thousand. Look at the last row. A
+
+65
+00:04:36,744 --> 00:04:40,765
+million steps, for just a thousand items.
+
+66
+00:04:44,065 --> 00:04:45,219
+Two simple rules.
+
+67
+00:04:45,694 --> 00:04:51,004
+Rule one. Drop the constants. If your code
+takes 3 n plus 5 steps, that's still O of
+
+68
+00:04:51,004 --> 00:04:56,315
+n. When n is huge, the 3 and the 5 don't
+change the story.
+
+69
+00:04:56,915 --> 00:05:02,750
+Rule two. Keep only the biggest term. n
+squared plus n is just O of n squared.
+
+70
+00:05:03,475 --> 00:05:08,290
+And a rule of thumb. Python does roughly
+ten million simple steps a second. Faster
+
+71
+00:05:08,290 --> 00:05:13,105
+languages, like C plus plus, do around a
+hundred million.
+
+72
+00:05:13,705 --> 00:05:17,444
+So if n is a hundred thousand and your
+code is n squared, that's ten billion
+
+73
+00:05:17,444 --> 00:05:21,184
+steps. Go make tea. Maybe dinner too.
+
+74
+00:05:21,784 --> 00:05:25,820
+With an O of n idea, the same input
+finishes before you blink.
+
+75
+00:05:26,920 --> 00:05:30,119
+Let's count steps ourselves. No stopwatch
+needed.
+
+76
+00:05:30,594 --> 00:05:35,430
+One function loops once over n items. The
+other has a loop inside a loop.
+
+77
+00:05:36,030 --> 00:05:39,663
+Each one adds one to a counter on every
+step. Then we print the counts for n
+
+78
+00:05:39,663 --> 00:05:43,296
+equals ten, a hundred and a thousand.
+
+79
+00:05:43,896 --> 00:05:48,446
+Look at the numbers. The single loop grows
+ten times each row. The loop inside a loop
+
+80
+00:05:48,446 --> 00:05:52,997
+grows a hundred times. That's n, against n
+squared.
+
+81
+00:05:56,547 --> 00:05:57,438
+Quick recap.
+
+82
+00:05:57,913 --> 00:06:01,191
+Jumping to an array index is O of 1.
+Inserting at the front shifts everything,
+
+83
+00:06:01,191 --> 00:06:04,469
+so it's O of n.
+
+84
+00:06:05,069 --> 00:06:08,462
+Strings never change. Every change makes a
+new string.
+
+85
+00:06:09,062 --> 00:06:11,885
+Big O counts how the steps grow as n
+grows. Drop the constants, and keep the
+
+86
+00:06:11,885 --> 00:06:14,708
+biggest term.
+
+87
+00:06:15,308 --> 00:06:16,326
+Here's your task.
+
+88
+00:06:17,301 --> 00:06:19,891
+Write a function that counts the vowels in
+a string.
+
+89
+00:06:20,366 --> 00:06:22,985
+Then say its Big O, and check it by
+counting the steps for a short string and
+
+90
+00:06:22,985 --> 00:06:25,604
+a long one.
+
+91
+00:06:26,454 --> 00:06:30,954
+Next episode: five array patterns that
+solve most array questions.
+
+92
+00:06:31,554 --> 00:06:32,395
+See you soon.

@@ -1,0 +1,352 @@
+1
+00:00:00,600 --> 00:00:01,858
+Three quick questions.
+
+2
+00:00:02,333 --> 00:00:04,178
+Is racecar the same backwards?
+
+3
+00:00:04,653 --> 00:00:07,354
+Are listen and silent made of the same
+letters?
+
+4
+00:00:07,829 --> 00:00:10,257
+And where does cat hide inside
+concatenate?
+
+5
+00:00:10,857 --> 00:00:13,305
+Three classic string questions. And you
+already have every tool you need to solve
+
+6
+00:00:13,305 --> 00:00:15,753
+them.
+
+7
+00:00:17,253 --> 00:00:21,789
+Last time, in episode 2, you learned five
+array patterns: prefix sum, Kadane, two
+
+8
+00:00:21,789 --> 00:00:26,325
+pointers, sliding window and frequency
+maps.
+
+9
+00:00:26,925 --> 00:00:29,533
+Today, we solve the classic string
+questions.
+
+10
+00:00:30,633 --> 00:00:35,208
+By the end, you'll reverse a string two
+ways, tell a substring from a subsequence,
+
+11
+00:00:35,558 --> 00:00:40,035
+check palindromes and anagrams, and find a
+word hiding inside a text.
+
+12
+00:00:43,585 --> 00:00:45,531
+Problem one. Reverse a string.
+
+13
+00:00:46,006 --> 00:00:51,450
+In Python, the lazy way is one slice. s,
+colon colon, minus one. Done.
+
+14
+00:00:52,050 --> 00:00:57,045
+But an interviewer may say, no shortcuts
+please. So here's the idea underneath.
+
+15
+00:00:57,645 --> 00:01:01,076
+Strings can't change, so first turn it
+into a list of letters. Then put one
+
+16
+00:01:01,076 --> 00:01:04,507
+pointer at each end, and swap them.
+
+17
+00:01:05,107 --> 00:01:09,588
+Move both pointers inward, and swap again.
+Stop when they meet in the middle.
+
+18
+00:01:10,188 --> 00:01:12,919
+Fun fact. Stressed, backwards, is
+desserts. Which explains a lot about exam
+
+19
+00:01:12,919 --> 00:01:15,650
+week.
+
+20
+00:01:16,250 --> 00:01:21,319
+Each letter is touched once, so it's O of
+n. Then join the list back into a string.
+
+21
+00:01:24,619 --> 00:01:28,202
+Before the next problems, two words that
+sound alike, but aren't.
+
+22
+00:01:28,677 --> 00:01:32,304
+A substring is a piece with no gaps.
+Letters that sit next to each other. C, o,
+
+23
+00:01:32,304 --> 00:01:35,932
+d is a substring of code.
+
+24
+00:01:36,532 --> 00:01:41,507
+A subsequence keeps the order, but you're
+allowed to skip letters. C, d, e is a
+
+25
+00:01:41,507 --> 00:01:46,482
+subsequence of code. But it's not a
+substring, because we skipped the o.
+
+26
+00:01:47,082 --> 00:01:50,799
+How many are there? A word with n letters
+has n times n plus one, over two,
+
+27
+00:01:50,799 --> 00:01:54,516
+substrings. For code, that's ten.
+
+28
+00:01:55,116 --> 00:01:59,179
+But each letter can be in or out of a
+subsequence. So there are two to the n of
+
+29
+00:01:59,179 --> 00:02:03,243
+them. Sixteen for code, counting the empty
+one.
+
+30
+00:02:03,843 --> 00:02:08,410
+For a twenty letter word, that's two
+hundred and ten substrings, but over a
+
+31
+00:02:08,410 --> 00:02:12,976
+million subsequences. Remember that, it
+comes back later in the series.
+
+32
+00:02:16,276 --> 00:02:21,472
+Problem two. Palindromes. Words that read
+the same both ways, like racecar.
+
+33
+00:02:21,947 --> 00:02:25,122
+Two pointers again. Compare the first and
+the last letter. Same? Move both inward,
+
+34
+00:02:25,122 --> 00:02:28,297
+and compare again.
+
+35
+00:02:28,897 --> 00:02:33,807
+If any pair doesn't match, stop right
+there. Hello fails on the very first pair.
+
+36
+00:02:34,407 --> 00:02:37,523
+Now a real sentence. Never odd or even.
+Capital letters and spaces would ruin the
+
+37
+00:02:37,523 --> 00:02:40,639
+check.
+
+38
+00:02:41,239 --> 00:02:44,949
+So clean it first. Make everything
+lowercase, and keep only letters and
+
+39
+00:02:44,949 --> 00:02:48,659
+digits. Then run the same two pointers.
+
+40
+00:02:49,259 --> 00:02:51,528
+One pass from both ends. O of n.
+
+41
+00:02:54,828 --> 00:03:00,010
+Problem three. Anagrams. Listen and
+silent. Same letters, different order.
+
+42
+00:03:00,485 --> 00:03:04,377
+Way one. Sort both words. If the sorted
+letters match, they're anagrams. E, i, l,
+
+43
+00:03:04,377 --> 00:03:08,269
+n, s, t. Both times.
+
+44
+00:03:08,869 --> 00:03:13,293
+Sorting costs n log n. Quick enough, and
+it's one line in Python.
+
+45
+00:03:13,893 --> 00:03:17,353
+Way two. Count the letters. That's last
+episode's frequency map! Count each word,
+
+46
+00:03:17,353 --> 00:03:20,812
+then compare the two counts.
+
+47
+00:03:21,412 --> 00:03:25,722
+Counting is one walk, so it's O of n. Same
+answer, a little faster.
+
+48
+00:03:26,822 --> 00:03:28,887
+Your turn. Type these three checks.
+
+49
+00:03:29,362 --> 00:03:32,640
+A palindrome check with two pointers,
+after cleaning the sentence. Then the
+
+50
+00:03:32,640 --> 00:03:35,919
+anagram test, both ways.
+
+51
+00:03:36,519 --> 00:03:40,527
+Run it. True for the sentence, and true,
+true, for listen and silent.
+
+52
+00:03:44,077 --> 00:03:46,741
+Problem four. Finding a word inside a
+text. Where does cat appear in
+
+53
+00:03:46,741 --> 00:03:49,405
+concatenate?
+
+54
+00:03:49,880 --> 00:03:52,700
+The simple way. Put the pattern under the
+text at position zero, and compare letter
+
+55
+00:03:52,700 --> 00:03:55,519
+by letter.
+
+56
+00:03:56,119 --> 00:04:00,011
+A mismatch? Slide the pattern one step
+right, and compare again.
+
+57
+00:04:00,611 --> 00:04:04,758
+At position three, all three letters
+match. Found it, at index three.
+
+58
+00:04:05,358 --> 00:04:09,898
+In the worst case, you try every position
+and compare every letter. That's n times
+
+59
+00:04:09,898 --> 00:04:14,438
+m, where n is the text length and m is the
+pattern length.
+
+60
+00:04:15,038 --> 00:04:18,424
+Python's find, and the word in, do this
+for you, with smarter tricks inside. But
+
+61
+00:04:18,424 --> 00:04:21,810
+now you know what they're doing.
+
+62
+00:04:22,910 --> 00:04:25,041
+One more. Write the slide yourself.
+
+63
+00:04:25,516 --> 00:04:29,221
+For each start position, cut out a piece
+the size of the pattern, and compare. Then
+
+64
+00:04:29,221 --> 00:04:32,926
+ask find, and see if it agrees.
+
+65
+00:04:33,526 --> 00:04:34,639
+Both say three.
+
+66
+00:04:38,189 --> 00:04:39,079
+Quick recap.
+
+67
+00:04:39,554 --> 00:04:43,619
+Reversing and palindrome checks use two
+pointers that walk inward.
+
+68
+00:04:44,219 --> 00:04:46,878
+Substrings have no gaps. Subsequences can
+skip letters, and there are far more of
+
+69
+00:04:46,878 --> 00:04:49,537
+them.
+
+70
+00:04:50,137 --> 00:04:53,400
+Anagrams have the same letter counts. And
+simple matching slides the pattern along,
+
+71
+00:04:53,400 --> 00:04:56,662
+in n times m.
+
+72
+00:04:57,262 --> 00:04:58,280
+Here's your task.
+
+73
+00:04:59,255 --> 00:05:04,392
+Group these words into anagram families.
+Eat, tea, tan, ate, nat, bat.
+
+74
+00:05:04,867 --> 00:05:08,766
+Hint. Sort each word's letters, and use
+that as a dictionary key.
+
+75
+00:05:09,616 --> 00:05:14,088
+Next episode: hashing: the simple trick
+that makes dictionaries fast.
+
+76
+00:05:14,688 --> 00:05:15,529
+See you soon.

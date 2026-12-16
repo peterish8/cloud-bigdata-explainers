@@ -1,0 +1,377 @@
+1
+00:00:00,600 --> 00:00:04,954
+Here's a function with a dirty secret.
+Fibonacci of forty, written the simple
+
+2
+00:00:04,954 --> 00:00:09,308
+recursive way, makes over three hundred
+million calls.
+
+3
+00:00:09,908 --> 00:00:12,746
+Change one small thing, and it makes about
+forty.
+
+4
+00:00:13,346 --> 00:00:17,020
+Today you'll see why, by drawing recursion
+as a tree. Then you'll use the same tree
+
+5
+00:00:17,020 --> 00:00:20,693
+to list every subset of a set.
+
+6
+00:00:22,193 --> 00:00:25,001
+Last time, in episode 10, you wrote
+recursive functions and traced them on the
+
+7
+00:00:25,001 --> 00:00:27,808
+call stack.
+
+8
+00:00:28,408 --> 00:00:30,504
+Today, recursion becomes a tree.
+
+9
+00:00:31,604 --> 00:00:36,140
+By the end, you'll draw a recursion tree,
+make slow recursion fast with a memo,
+
+10
+00:00:36,490 --> 00:00:39,418
+and list every subset of a set, two
+different ways.
+
+11
+00:00:42,968 --> 00:00:47,850
+Fibonacci numbers start with zero and one.
+Every next number is the two before it,
+
+12
+00:00:47,850 --> 00:00:52,732
+added up. Zero, one, one, two, three,
+five, eight.
+
+13
+00:00:53,332 --> 00:00:58,726
+That rule turns straight into code. fib of
+n is fib of n minus one, plus fib of n
+
+14
+00:00:58,726 --> 00:01:04,119
+minus two. The base case: if n is below
+two, just return n.
+
+15
+00:01:04,719 --> 00:01:07,610
+Let's draw what fib of five does. Each
+call is a circle, and the calls it makes
+
+16
+00:01:07,610 --> 00:01:10,501
+hang below it.
+
+17
+00:01:11,101 --> 00:01:14,411
+fib of five calls fib of four and fib of
+three. fib of four calls fib of three and
+
+18
+00:01:14,411 --> 00:01:17,722
+fib of two.
+
+19
+00:01:18,197 --> 00:01:21,784
+And it keeps branching, all the way down
+to the ones and zeros.
+
+20
+00:01:22,384 --> 00:01:26,061
+That picture is a recursion tree. Every
+circle is one call.
+
+21
+00:01:29,361 --> 00:01:34,554
+Now look closer. fib of three shows up
+twice. fib of two shows up three times.
+
+22
+00:01:35,154 --> 00:01:38,859
+Each of those is the exact same work, done
+again from scratch.
+
+23
+00:01:39,459 --> 00:01:43,077
+For fib of five, that's fifteen calls. For
+fib of forty, the tree nearly doubles
+
+24
+00:01:43,077 --> 00:01:46,694
+every level, and you get those three
+hundred million calls. Roughly O of two to
+
+25
+00:01:46,694 --> 00:01:50,312
+the n.
+
+26
+00:01:53,612 --> 00:01:56,576
+The fix is to write answers down. It's
+called memoization, which just means
+
+27
+00:01:56,576 --> 00:01:59,539
+keeping a memo.
+
+28
+00:02:00,139 --> 00:02:03,470
+Keep a dictionary. Before you work
+anything out, check if it's already in
+
+29
+00:02:03,470 --> 00:02:06,801
+there. If it is, return it straight away.
+
+30
+00:02:07,401 --> 00:02:10,790
+If it isn't, work it out once, store it,
+and then return it.
+
+31
+00:02:11,390 --> 00:02:15,222
+Now the tree collapses. fib of three is
+worked out once. The second time, it's
+
+32
+00:02:15,222 --> 00:02:19,054
+just a lookup. Same for fib of two.
+
+33
+00:02:19,654 --> 00:02:24,803
+Every value from zero to n gets computed
+only once. That's O of n. For fib of
+
+34
+00:02:24,803 --> 00:02:29,952
+forty, about forty values, instead of
+three hundred million calls.
+
+35
+00:02:30,552 --> 00:02:33,834
+Python can even do this for you. Put
+functools cache on top of the function,
+
+36
+00:02:33,834 --> 00:02:37,117
+and it keeps the memo for you.
+
+37
+00:02:38,217 --> 00:02:41,183
+Try it. Two versions. A plain fib with a
+counter for every call, and one with cache
+
+38
+00:02:41,183 --> 00:02:44,149
+on top.
+
+39
+00:02:44,624 --> 00:02:47,336
+The plain one counts its calls for fib of
+twenty. The cached one does fib of a
+
+40
+00:02:47,336 --> 00:02:50,048
+hundred.
+
+41
+00:02:50,648 --> 00:02:54,880
+Run it. Six thousand seven hundred sixty
+five, after almost twenty two thousand
+
+42
+00:02:54,880 --> 00:02:59,111
+calls. Then a huge number, with no wait at
+all.
+
+43
+00:03:02,661 --> 00:03:05,793
+Now a different problem with the same
+shape. The power set, which is every
+
+44
+00:03:05,793 --> 00:03:08,925
+possible subset of a set.
+
+45
+00:03:09,525 --> 00:03:13,481
+Take one, two, three. The subsets are:
+empty, one, two, three, one two, one
+
+46
+00:03:13,481 --> 00:03:17,437
+three, two three, and all three. Eight of
+them.
+
+47
+00:03:18,037 --> 00:03:21,905
+Here's the recursive way to think. Go
+through the items one at a time, and for
+
+48
+00:03:21,905 --> 00:03:25,773
+each one, make a choice. Take it, or leave
+it.
+
+49
+00:03:26,373 --> 00:03:30,493
+Two choices for every item. With three
+items, that's two times two times two.
+
+50
+00:03:30,493 --> 00:03:34,614
+Eight subsets. With n items, two to the n.
+
+51
+00:03:37,914 --> 00:03:40,181
+Let's draw it. Start with an empty pick.
+
+52
+00:03:40,656 --> 00:03:45,102
+First item, one. Branch left, we take it.
+Branch right, we leave it.
+
+53
+00:03:45,702 --> 00:03:49,282
+Then for two, every branch splits again.
+And again for three.
+
+54
+00:03:49,882 --> 00:03:53,810
+After the last item, each bottom box is
+one finished subset. Read them off. All
+
+55
+00:03:53,810 --> 00:03:57,739
+eight. No repeats, nothing missing.
+
+56
+00:03:58,339 --> 00:04:02,237
+In code, it's a function that gets the
+index and the current pick. Past the last
+
+57
+00:04:02,237 --> 00:04:06,135
+item, it saves the pick. Otherwise, it
+calls itself twice. Once with the item,
+
+58
+00:04:06,135 --> 00:04:10,033
+once without.
+
+59
+00:04:13,333 --> 00:04:17,953
+There's one more way, with no recursion at
+all. It uses binary numbers.
+
+60
+00:04:18,553 --> 00:04:22,314
+Count from zero to seven in binary. Zero
+zero zero, zero zero one, all the way up
+
+61
+00:04:22,314 --> 00:04:26,074
+to one one one.
+
+62
+00:04:26,674 --> 00:04:31,792
+Each bit is a switch for one item. A one
+means take it, a zero means leave it. So
+
+63
+00:04:31,792 --> 00:04:36,910
+five, which is one zero one, takes the
+first item and the last.
+
+64
+00:04:37,510 --> 00:04:41,624
+Eight numbers, eight subsets. To test bit
+j of a mask, shift the mask right by j,
+
+65
+00:04:41,624 --> 00:04:45,738
+and check the last bit with and one.
+
+66
+00:04:46,838 --> 00:04:49,206
+Your turn. Both ways, in one script.
+
+67
+00:04:49,681 --> 00:04:53,190
+The recursive one takes or leaves each
+item. The bitmask one loops over every
+
+68
+00:04:53,190 --> 00:04:56,699
+number from zero to seven.
+
+69
+00:04:57,299 --> 00:05:00,300
+Run it. Eight subsets from each. Different
+order, but the last line checks they're
+
+70
+00:05:00,300 --> 00:05:03,302
+the same eight. True.
+
+71
+00:05:06,852 --> 00:05:07,742
+Quick recap.
+
+72
+00:05:08,217 --> 00:05:12,551
+A recursion tree shows every single call,
+and where work gets repeated.
+
+73
+00:05:13,151 --> 00:05:16,584
+A memo stores each answer the first time,
+so Fibonacci drops from about two to the
+
+74
+00:05:16,584 --> 00:05:20,016
+n, down to O of n.
+
+75
+00:05:20,616 --> 00:05:24,043
+For the power set, take or leave each
+item. That's two to the n subsets, by
+
+76
+00:05:24,043 --> 00:05:27,470
+recursion or by bitmask.
+
+77
+00:05:28,070 --> 00:05:29,088
+Here's your task.
+
+78
+00:05:30,063 --> 00:05:35,241
+List every subset of a, b, c, d. Before
+you run it, guess how many there will be.
+
+79
+00:05:35,716 --> 00:05:40,035
+Then time fib of thirty five with and
+without cache, and feel the difference.
+
+80
+00:05:40,885 --> 00:05:43,910
+That's the end of this series. Thanks for
+learning with me.
+
+81
+00:05:44,510 --> 00:05:45,351
+See you soon.

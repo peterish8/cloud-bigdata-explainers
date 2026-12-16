@@ -6,7 +6,7 @@ Short video lessons for the semester 1 Cloud and Big Data course, drawn on a cha
 
 ## Download everything at once
 
-One command downloads every episode into a tidy folder, with one subfolder per subject, and puts the English subtitles inside each video. Run the same command again later and it only downloads the episodes you don't have yet. Everything takes about 1.7 GB of space right now.
+One command downloads every episode into a tidy folder, with one subfolder per subject, and puts the English subtitles inside each video. Run the same command again later and it only downloads the episodes you don't have yet. Everything takes about 2 GB of space right now.
 
 ### Windows
 
@@ -78,6 +78,9 @@ If the download stops halfway, because the internet dropped or you closed the wi
   ├── GSoC 2027/
   │   └── gsoc-2027-for-beginners.mp4
   └── Semester 1/
+      ├── DSA/
+      │   ├── ep01-arrays-strings-big-o.mp4
+      │   └── ... (11 episodes)
       ├── Frontend/
       │   ├── ep01-how-the-web-works.mp4
       │   └── ... (14 episodes)
@@ -161,6 +164,24 @@ Mathematics for Cloud and Big Data 1: probability, vectors and matrices, eigenve
 | 12 | BFS and DFS: two ways to explore any graph | 4:48 | [Watch](sem1/Maths/ep12-bfs-dfs.mp4) | [srt](sem1/Maths/subtitles/ep12-bfs-dfs.srt) |
 | 13 | Shortest paths and spanning trees: Dijkstra, Kruskal and Prim | 5:21 | [Watch](sem1/Maths/ep13-shortest-paths-mst.mp4) | [srt](sem1/Maths/subtitles/ep13-shortest-paths-mst.srt) |
 
+## DSA Made Simple
+
+Problem Solving with Data Structures, from Big O to recursion trees: arrays, strings, hashing, sorting, searching, linked lists and recursion, each from zero with hands-on Python steps.
+
+| # | Episode | Length | Video | Subtitles |
+|---|---|---|---|---|
+| 1 | Arrays, strings and Big-O: how fast is your code? | 6:35 | [Watch](sem1/DSA/ep01-arrays-strings-big-o.mp4) | [srt](sem1/DSA/subtitles/ep01-arrays-strings-big-o.srt) |
+| 2 | Five array patterns: prefix sum, Kadane, two pointers, sliding window, frequency map | 5:57 | [Watch](sem1/DSA/ep02-array-patterns.mp4) | [srt](sem1/DSA/subtitles/ep02-array-patterns.srt) |
+| 3 | String problems: reverse, palindromes, anagrams, substrings and matching | 5:18 | [Watch](sem1/DSA/ep03-string-problems.mp4) | [srt](sem1/DSA/subtitles/ep03-string-problems.srt) |
+| 4 | Hashing: why dictionaries are so fast | 5:13 | [Watch](sem1/DSA/ep04-hashing.mp4) | [srt](sem1/DSA/subtitles/ep04-hashing.srt) |
+| 5 | Math for DSA: GCD, primes, the sieve and modular arithmetic | 6:28 | [Watch](sem1/DSA/ep05-math-for-dsa.mp4) | [srt](sem1/DSA/subtitles/ep05-math-for-dsa.srt) |
+| 6 | Bubble, selection and insertion sort, compared | 5:24 | [Watch](sem1/DSA/ep06-basic-sorts.mp4) | [srt](sem1/DSA/subtitles/ep06-basic-sorts.srt) |
+| 7 | Linear and binary search, including rotated arrays | 6:19 | [Watch](sem1/DSA/ep07-linear-binary-search.mp4) | [srt](sem1/DSA/subtitles/ep07-linear-binary-search.srt) |
+| 8 | Linked lists: singly, doubly and circular | 5:07 | [Watch](sem1/DSA/ep08-linked-lists.mp4) | [srt](sem1/DSA/subtitles/ep08-linked-lists.srt) |
+| 9 | Linked list patterns: Floyd's cycle detection and four classic problems | 6:02 | [Watch](sem1/DSA/ep09-linked-list-patterns.mp4) | [srt](sem1/DSA/subtitles/ep09-linked-list-patterns.srt) |
+| 10 | Recursion and the call stack, traced step by step | 5:46 | [Watch](sem1/DSA/ep10-recursion-call-stack.mp4) | [srt](sem1/DSA/subtitles/ep10-recursion-call-stack.srt) |
+| 11 | Fibonacci and the power set: thinking in recursion trees | 5:48 | [Watch](sem1/DSA/ep11-fibonacci-power-set.mp4) | [srt](sem1/DSA/subtitles/ep11-fibonacci-power-set.srt) |
+
 ## GSoC 2027
 
 A beginner's guide to Google Summer of Code 2027: what it is, how to pick an organisation, and how to land your first contribution.
@@ -189,7 +210,9 @@ sem1/
 │   └── subtitles/
 ├── Frontend/    Frontend from Zero
 │   └── subtitles/
-└── Maths/       Maths for Big Data
+├── Maths/       Maths for Big Data
+│   └── subtitles/
+└── DSA/         DSA Made Simple
     └── subtitles/
 gsoc-2027/       GSoC 2027 guide
 ├── subtitles/
