@@ -68,6 +68,7 @@ Mathematics for Cloud and Big Data 1: probability, vectors and matrices, eigenve
 | 10 | Gradient descent: how machines learn by walking downhill | 5:59 | [Watch](sem1/Maths/ep10-gradient-descent.mp4) | [srt](sem1/Maths/subtitles/ep10-gradient-descent.srt) |
 | 11 | Graphs 101: nodes, edges, types, matrices and trees | 5:39 | [Watch](sem1/Maths/ep11-graphs.mp4) | [srt](sem1/Maths/subtitles/ep11-graphs.srt) |
 | 12 | BFS and DFS: two ways to explore any graph | 4:48 | [Watch](sem1/Maths/ep12-bfs-dfs.mp4) | [srt](sem1/Maths/subtitles/ep12-bfs-dfs.srt) |
+| 13 | Shortest paths and spanning trees: Dijkstra, Kruskal and Prim | 5:21 | [Watch](sem1/Maths/ep13-shortest-paths-mst.mp4) | [srt](sem1/Maths/subtitles/ep13-shortest-paths-mst.srt) |
 
 ## GSoC 2027
 
