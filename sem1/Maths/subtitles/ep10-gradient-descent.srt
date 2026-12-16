@@ -1,0 +1,385 @@
+1
+00:00:00,600 --> 00:00:03,163
+You're on a mountain, it's foggy, and you
+want to get down to the valley. You can't
+
+2
+00:00:03,163 --> 00:00:05,726
+see a thing.
+
+3
+00:00:06,326 --> 00:00:10,128
+But you can feel the ground under your
+feet. Which way does it slope?
+
+4
+00:00:10,728 --> 00:00:14,650
+So you take one small step downhill. Feel
+again. Step again.
+
+5
+00:00:15,250 --> 00:00:18,410
+That's it. That's how almost every AI
+model learns. Today, we teach a computer
+
+6
+00:00:18,410 --> 00:00:21,571
+to walk downhill.
+
+7
+00:00:23,071 --> 00:00:27,400
+Last time, in episode 9, you found maxima
+and minima with derivative tests, and met
+
+8
+00:00:27,400 --> 00:00:31,730
+the gradient, the arrow that points
+uphill.
+
+9
+00:00:32,330 --> 00:00:34,794
+Today, we teach a computer to walk
+downhill.
+
+10
+00:00:35,894 --> 00:00:39,003
+By the end, you'll run gradient descent by
+hand, pick a sensible step size, and know
+
+11
+00:00:39,003 --> 00:00:42,112
+when to stop.
+
+12
+00:00:42,587 --> 00:00:47,783
+You'll also see why some problems have one
+easy bottom, and others are full of traps.
+
+13
+00:00:51,333 --> 00:00:54,124
+First, what's the mountain? It's called
+the loss. One number that says how wrong
+
+14
+00:00:54,124 --> 00:00:56,915
+the model is.
+
+15
+00:00:57,515 --> 00:01:01,496
+Say a model guesses y equals w times x. We
+show it one example. x is two, and the
+
+16
+00:01:01,496 --> 00:01:05,477
+true answer is six.
+
+17
+00:01:06,077 --> 00:01:08,852
+If w is one, it guesses two. Wrong by
+four. Square that, and the loss is
+
+18
+00:01:08,852 --> 00:01:11,627
+sixteen.
+
+19
+00:01:12,227 --> 00:01:14,704
+We square it so being wrong in either
+direction counts, and big mistakes count a
+
+20
+00:01:14,704 --> 00:01:17,181
+lot.
+
+21
+00:01:17,781 --> 00:01:21,331
+Try every w, and the loss draws a valley.
+The bottom is at w equals three, where the
+
+22
+00:01:21,331 --> 00:01:24,881
+loss is zero.
+
+23
+00:01:25,481 --> 00:01:28,641
+The computer can't see this picture. It
+only knows the slope where it stands. Just
+
+24
+00:01:28,641 --> 00:01:31,801
+like you in the fog.
+
+25
+00:01:35,101 --> 00:01:38,398
+Here's the whole algorithm, in one line.
+New x equals x, minus step size, times the
+
+26
+00:01:38,398 --> 00:01:41,696
+gradient.
+
+27
+00:01:42,296 --> 00:01:47,719
+Why minus? The gradient points uphill. We
+want downhill, so we go the opposite way.
+
+28
+00:01:48,319 --> 00:01:52,926
+Let's do real numbers. f of x is x
+squared. Its slope is two x. Start at x
+
+29
+00:01:52,926 --> 00:01:57,533
+equals four, step size zero point one.
+
+30
+00:01:58,383 --> 00:02:02,303
+Slope at four is eight. Times zero point
+one is zero point eight. Four minus zero
+
+31
+00:02:02,303 --> 00:02:06,223
+point eight is three point two.
+
+32
+00:02:06,823 --> 00:02:10,664
+Again. Slope at three point two is six
+point four. Step is zero point six four.
+
+33
+00:02:10,664 --> 00:02:14,506
+Now we're at two point five six.
+
+34
+00:02:15,106 --> 00:02:19,075
+Then two point zero four eight, then one
+point six four. Each step shrinks, because
+
+35
+00:02:19,075 --> 00:02:23,045
+the slope gets gentler near the bottom.
+
+36
+00:02:23,895 --> 00:02:27,048
+After twenty steps, we're at zero point
+zero four six. That is close enough to the
+
+37
+00:02:27,048 --> 00:02:30,202
+bottom, zero.
+
+38
+00:02:33,502 --> 00:02:37,264
+That step size matters a lot. People call
+it the learning rate.
+
+39
+00:02:37,864 --> 00:02:42,024
+Too small, say zero point zero one. After
+twenty steps you're still at two point six
+
+40
+00:02:42,024 --> 00:02:46,184
+seven. You'll get there by next semester.
+
+41
+00:02:46,784 --> 00:02:52,287
+Too big, say one point one. Four, minus
+four point eight, five point seven six,
+
+42
+00:02:52,287 --> 00:02:57,790
+minus six point nine. Every step jumps
+past the bottom, and further away.
+
+43
+00:02:58,640 --> 00:03:02,251
+That's called overshooting. Keep going,
+and the numbers blow up.
+
+44
+00:03:02,851 --> 00:03:06,496
+Just right, like zero point one, and you
+glide in smoothly.
+
+45
+00:03:07,096 --> 00:03:11,167
+And when do you stop? When the steps get
+tiny, or the slope is almost zero. Nothing
+
+46
+00:03:11,167 --> 00:03:15,238
+left to gain. That's called converging.
+
+47
+00:03:18,538 --> 00:03:21,718
+With two inputs, nothing changes. Use the
+gradient from last time, the arrow with
+
+48
+00:03:21,718 --> 00:03:24,899
+both partials.
+
+49
+00:03:25,499 --> 00:03:29,228
+Here's our map of x squared, plus x y,
+plus y squared. Start at one, two. The
+
+50
+00:03:29,228 --> 00:03:32,958
+gradient there is four, five.
+
+51
+00:03:33,558 --> 00:03:37,769
+Step size zero point two five. One, two,
+minus a quarter of four, five, lands on
+
+52
+00:03:37,769 --> 00:03:41,980
+zero, zero point seven five.
+
+53
+00:03:42,580 --> 00:03:46,915
+Keep stepping, and the path slides down
+across the rings, into the centre.
+
+54
+00:03:47,515 --> 00:03:50,352
+A real model does the same thing, with
+millions of inputs at once. Same one line
+
+55
+00:03:50,352 --> 00:03:53,188
+rule.
+
+56
+00:03:56,488 --> 00:04:00,818
+Now the big question. Will walking
+downhill always find the lowest point?
+
+57
+00:04:01,418 --> 00:04:05,359
+For a bowl shape, yes. Start anywhere, and
+you roll to the same bottom. This is
+
+58
+00:04:05,359 --> 00:04:09,300
+called convex. One bottom, no traps.
+
+59
+00:04:10,151 --> 00:04:14,217
+Now a bumpy landscape. It has a deep
+valley, and a smaller dip.
+
+60
+00:04:14,817 --> 00:04:18,908
+Start on the wrong side, and you roll into
+the small dip and stop. The slope is zero,
+
+61
+00:04:18,908 --> 00:04:22,998
+so you think you're done. That's a local
+minimum.
+
+62
+00:04:23,848 --> 00:04:28,168
+The true lowest point is called the global
+minimum. Also watch for flat saddles,
+
+63
+00:04:28,168 --> 00:04:32,489
+where the slope is zero but it's not a
+bottom at all.
+
+64
+00:04:33,339 --> 00:04:38,524
+Real models are bumpy, non-convex. In
+practice, people try a few starting
+
+65
+00:04:38,524 --> 00:04:43,708
+points, tune the step size, and the dips
+they find are usually good enough.
+
+66
+00:04:44,808 --> 00:04:47,945
+Your turn. Plain Python, no libraries
+needed.
+
+67
+00:04:48,545 --> 00:04:52,530
+A little descend function, that runs the
+rule a few times and keeps the path. Try
+
+68
+00:04:52,530 --> 00:04:56,514
+step zero point one, then one point one.
+
+69
+00:04:57,114 --> 00:05:00,988
+Then train our tiny model. Start w at
+zero. The loss slope is eight w minus
+
+70
+00:05:00,988 --> 00:05:04,862
+twenty four. Twenty steps.
+
+71
+00:05:05,462 --> 00:05:09,448
+Run it. Four, three point two, two point
+five six. The big step blows up. And w
+
+72
+00:05:09,448 --> 00:05:13,434
+lands on three. It learned!
+
+73
+00:05:16,984 --> 00:05:17,874
+Quick recap.
+
+74
+00:05:18,349 --> 00:05:21,973
+New x equals x minus step size times
+gradient.
+
+75
+00:05:22,573 --> 00:05:27,524
+Too big a step overshoots. Too small is
+slow. Stop when the steps get tiny.
+
+76
+00:05:28,124 --> 00:05:32,246
+Convex has one bottom. Non-convex has dips
+that can trap you.
+
+77
+00:05:32,846 --> 00:05:33,864
+Here's your task.
+
+78
+00:05:34,839 --> 00:05:39,358
+Run gradient descent on x minus five,
+squared, starting at zero, with step zero
+
+79
+00:05:39,358 --> 00:05:43,878
+point two five. Write the first three
+steps.
+
+80
+00:05:44,353 --> 00:05:47,881
+Then try step size one, and see what
+strange thing happens.
+
+81
+00:05:48,731 --> 00:05:51,578
+Next episode: graphs. Dots, lines, the
+words for them, and how a computer stores
+
+82
+00:05:51,578 --> 00:05:54,426
+them.
+
+83
+00:05:55,026 --> 00:05:55,864
+See you soon.

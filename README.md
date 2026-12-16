@@ -65,6 +65,9 @@ Mathematics for Cloud and Big Data 1: probability, vectors and matrices, eigenve
 | 7 | Covariance, PCA and SVD: squeezing big data | 6:35 | [Watch](sem1/Maths/ep07-pca-svd.mp4) | [srt](sem1/Maths/subtitles/ep07-pca-svd.srt) |
 | 8 | Limits and derivatives: the maths of change | 6:54 | [Watch](sem1/Maths/ep08-derivatives.mp4) | [srt](sem1/Maths/subtitles/ep08-derivatives.srt) |
 | 9 | Maxima, minima, partial derivatives and gradients | 5:25 | [Watch](sem1/Maths/ep09-max-min-gradient.mp4) | [srt](sem1/Maths/subtitles/ep09-max-min-gradient.srt) |
+| 10 | Gradient descent: how machines learn by walking downhill | 5:59 | [Watch](sem1/Maths/ep10-gradient-descent.mp4) | [srt](sem1/Maths/subtitles/ep10-gradient-descent.srt) |
+| 11 | Graphs 101: nodes, edges, types, matrices and trees | 5:39 | [Watch](sem1/Maths/ep11-graphs.mp4) | [srt](sem1/Maths/subtitles/ep11-graphs.srt) |
+| 12 | BFS and DFS: two ways to explore any graph | 4:48 | [Watch](sem1/Maths/ep12-bfs-dfs.mp4) | [srt](sem1/Maths/subtitles/ep12-bfs-dfs.srt) |
 
 ## GSoC 2027
 

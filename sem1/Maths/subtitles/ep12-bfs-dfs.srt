@@ -1,0 +1,318 @@
+1
+00:00:00,600 --> 00:00:03,963
+You've lost your keys somewhere in the
+house. Two ways to search.
+
+2
+00:00:04,563 --> 00:00:07,391
+Plan one. Check every room on this floor
+first. Then go up a floor, and check every
+
+3
+00:00:07,391 --> 00:00:10,219
+room there.
+
+4
+00:00:10,819 --> 00:00:14,163
+Plan two. Pick one room, and search it
+deep. Every drawer, every bag, every
+
+5
+00:00:14,163 --> 00:00:17,506
+pocket, before you move on.
+
+6
+00:00:18,106 --> 00:00:22,770
+Plan one is breadth first search. Plan two
+is depth first search. BFS and DFS. Today,
+
+7
+00:00:22,770 --> 00:00:27,433
+we explore a graph both ways.
+
+8
+00:00:28,933 --> 00:00:32,872
+Last time, in episode 11, you learned the
+words of graph theory, the main graph
+
+9
+00:00:32,872 --> 00:00:36,810
+types, and how to store a graph as a
+matrix.
+
+10
+00:00:37,410 --> 00:00:39,546
+Today, we explore a graph two ways.
+
+11
+00:00:40,646 --> 00:00:44,275
+By the end, you'll dry run BFS with a
+queue, and DFS with a stack, step by step,
+
+12
+00:00:44,275 --> 00:00:47,904
+on the same graph.
+
+13
+00:00:48,379 --> 00:00:52,855
+You'll know which one finds the shortest
+path, and why both take the same time.
+
+14
+00:00:56,405 --> 00:00:59,995
+Here's our graph. Six vertices, A to F.
+We'll start at A.
+
+15
+00:01:00,595 --> 00:01:04,134
+BFS needs two things. A queue, where the
+first one in is the first one out, like a
+
+16
+00:01:04,134 --> 00:01:07,672
+line at the canteen.
+
+17
+00:01:08,272 --> 00:01:11,192
+And a seen list, so we never visit anyone
+twice.
+
+18
+00:01:12,042 --> 00:01:14,375
+Start. Put A in the queue, and mark it
+seen.
+
+19
+00:01:14,975 --> 00:01:18,114
+Take A from the front, and visit it. Its
+neighbours, B and C, are new, so they join
+
+20
+00:01:18,114 --> 00:01:21,254
+the back of the queue.
+
+21
+00:01:21,854 --> 00:01:25,001
+Take B. Its new neighbours, D and E, join
+the queue.
+
+22
+00:01:25,601 --> 00:01:29,921
+Take C. Its neighbours are A and E, but
+we've seen both. Nothing new.
+
+23
+00:01:30,521 --> 00:01:33,441
+Take D. Nothing new. Take E. It brings in
+F. Take F. The queue is empty, so we're
+
+24
+00:01:33,441 --> 00:01:36,361
+done.
+
+25
+00:01:37,211 --> 00:01:39,998
+Visit order, A, B, C, D, E, F. Layer by
+layer, like ripples spreading out in a
+
+26
+00:01:39,998 --> 00:01:42,784
+pond.
+
+27
+00:01:46,084 --> 00:01:48,836
+Here's the bonus. BFS gives you the
+shortest path for free, if you count
+
+28
+00:01:48,836 --> 00:01:51,588
+edges.
+
+29
+00:01:52,188 --> 00:01:55,632
+Remember who found each vertex. F was
+found by E. E was found by B. B was found
+
+30
+00:01:55,632 --> 00:01:59,076
+by A.
+
+31
+00:01:59,676 --> 00:02:02,676
+Walk that backwards, and you get A, B, E,
+F. Three edges. No path from A to F has
+
+32
+00:02:02,676 --> 00:02:05,677
+fewer.
+
+33
+00:02:06,277 --> 00:02:09,018
+That's how a network finds friends of
+friends, or a map finds the route with the
+
+34
+00:02:09,018 --> 00:02:11,758
+fewest stops.
+
+35
+00:02:15,058 --> 00:02:18,110
+Now DFS. Go as deep as you can. When
+you're stuck, back up one step, and try
+
+36
+00:02:18,110 --> 00:02:21,161
+another way.
+
+37
+00:02:21,761 --> 00:02:25,171
+It uses a stack. Last in, first out, like
+a pile of plates. Or, recursion, which
+
+38
+00:02:25,171 --> 00:02:28,581
+keeps that stack for you.
+
+39
+00:02:29,431 --> 00:02:33,667
+Start at A. Go to its first neighbour, B.
+From B, go deeper, to D.
+
+40
+00:02:34,267 --> 00:02:39,538
+D is a dead end. So pop it off, back up to
+B, and try B's next neighbour, E.
+
+41
+00:02:40,138 --> 00:02:45,298
+From E, go to C. C's neighbours are all
+seen. Back up to E, and go to F.
+
+42
+00:02:45,898 --> 00:02:49,602
+Everything's seen now. Back up all the way
+to A, and we're done.
+
+43
+00:02:50,202 --> 00:02:54,306
+Visit order, A, B, D, E, C, F. Different
+from BFS. BFS spreads out wide. DFS dives
+
+44
+00:02:54,306 --> 00:02:58,409
+deep.
+
+45
+00:03:01,709 --> 00:03:02,596
+So which one?
+
+46
+00:03:03,196 --> 00:03:07,416
+Use BFS for shortest paths when edges have
+no weights, and for anything close by
+
+47
+00:03:07,416 --> 00:03:11,637
+first, like people one or two hops away.
+
+48
+00:03:12,487 --> 00:03:16,458
+Use DFS to solve mazes, find cycles, or
+explore every path. It's also short to
+
+49
+00:03:16,458 --> 00:03:20,429
+write with recursion.
+
+50
+00:03:21,279 --> 00:03:24,614
+And the cost is the same for both. Every
+vertex is visited once. Every edge is
+
+51
+00:03:24,614 --> 00:03:27,949
+looked at from each end.
+
+52
+00:03:28,549 --> 00:03:33,384
+So the time is O of V plus E. V is the
+number of vertices, E the number of edges.
+
+53
+00:03:33,384 --> 00:03:38,218
+You can't explore a graph faster than
+looking at it once.
+
+54
+00:03:39,318 --> 00:03:42,733
+Your turn. Store the graph as a
+dictionary. To keep it short, each
+
+55
+00:03:42,733 --> 00:03:46,148
+neighbour list is just a string of
+letters.
+
+56
+00:03:46,748 --> 00:03:49,698
+BFS uses a deque from collections, as our
+queue. Pop from the left, append on the
+
+57
+00:03:49,698 --> 00:03:52,648
+right.
+
+58
+00:03:53,248 --> 00:03:58,870
+DFS is just recursion. Visit, then call
+yourself on each unseen neighbour.
+
+59
+00:03:59,470 --> 00:04:07,502
+Run it. A, B, C, D, E, F for BFS. A, B, D,
+E, C, F for DFS. Same as our dry runs.
+
+60
+00:04:11,052 --> 00:04:11,942
+Quick recap.
+
+61
+00:04:12,417 --> 00:04:18,024
+BFS uses a queue, goes layer by layer, and
+finds the path with the fewest edges.
+
+62
+00:04:18,624 --> 00:04:23,235
+DFS uses a stack or recursion, and goes
+deep, then backs up.
+
+63
+00:04:23,835 --> 00:04:25,820
+Both take O of V plus E time.
+
+64
+00:04:26,420 --> 00:04:27,438
+Here's your task.
+
+65
+00:04:28,413 --> 00:04:33,827
+On the same graph, dry run BFS and DFS,
+starting from F this time.
+
+66
+00:04:34,302 --> 00:04:37,287
+Write both visit orders, then check them
+with the code.
+
+67
+00:04:38,137 --> 00:04:41,048
+Next episode: shortest paths and minimum
+spanning trees: Dijkstra, Kruskal and
+
+68
+00:04:41,048 --> 00:04:43,960
+Prim.
+
+69
+00:04:44,560 --> 00:04:45,399
+See you soon.

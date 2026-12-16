@@ -1,0 +1,370 @@
+1
+00:00:00,600 --> 00:00:03,451
+Google Maps. Instagram followers. The
+internet itself. Three very different
+
+2
+00:00:03,451 --> 00:00:06,302
+things.
+
+3
+00:00:06,902 --> 00:00:10,489
+But look underneath. Places joined by
+roads. People joined by follows. Computers
+
+4
+00:00:10,489 --> 00:00:14,076
+joined by cables.
+
+5
+00:00:14,676 --> 00:00:18,097
+It's all dots, joined by lines.
+Mathematicians call that a graph. And no,
+
+6
+00:00:18,097 --> 00:00:21,518
+not the bar chart kind.
+
+7
+00:00:22,118 --> 00:00:26,293
+Learn the words for those dots and lines,
+and a big part of computer science opens
+
+8
+00:00:26,293 --> 00:00:30,468
+up. Today, we learn the language of
+connections.
+
+9
+00:00:31,968 --> 00:00:35,744
+Last time, in episode 10, you ran gradient
+descent by hand, and saw why convex
+
+10
+00:00:35,744 --> 00:00:39,520
+problems are the easy ones.
+
+11
+00:00:40,120 --> 00:00:42,550
+Today, we learn the language of
+connections.
+
+12
+00:00:43,650 --> 00:00:46,915
+By the end, you'll know the basic words,
+vertex, edge, degree, path, cycle, and the
+
+13
+00:00:46,915 --> 00:00:50,180
+main graph types.
+
+14
+00:00:50,655 --> 00:00:54,144
+You'll store a graph as a matrix and a
+list, and spot a tree.
+
+15
+00:00:57,694 --> 00:01:01,118
+Here's a small graph. Each dot is a
+vertex. Each line is an edge. Five
+
+16
+00:01:01,118 --> 00:01:04,541
+vertices, five edges.
+
+17
+00:01:05,141 --> 00:01:10,551
+The degree of a vertex is how many edges
+touch it. B has three. E has just one.
+
+18
+00:01:11,151 --> 00:01:14,324
+Add up every degree. Two, three, two, two,
+one. That's ten. Exactly twice the number
+
+19
+00:01:14,324 --> 00:01:17,496
+of edges.
+
+20
+00:01:18,096 --> 00:01:20,695
+It always works, because every edge has
+two ends, and each end adds one to a
+
+21
+00:01:20,695 --> 00:01:23,294
+degree.
+
+22
+00:01:24,144 --> 00:01:27,912
+A path is a walk along edges. A, to B, to
+D, to E.
+
+23
+00:01:28,512 --> 00:01:33,953
+A cycle is a path that comes back to where
+it started. A, B, C, and back to A.
+
+24
+00:01:34,553 --> 00:01:39,780
+And the graph is connected if you can
+reach every vertex from every other one.
+
+25
+00:01:39,780 --> 00:01:45,007
+Add a lonely vertex F with no edges, and
+it's not connected anymore. Poor F.
+
+26
+00:01:48,307 --> 00:01:50,599
+Now, the edges can have extra meaning.
+
+27
+00:01:51,199 --> 00:01:54,962
+On Instagram, you can follow someone who
+doesn't follow you back. That's a directed
+
+28
+00:01:54,962 --> 00:01:58,725
+graph. Edges are one way arrows.
+
+29
+00:01:59,575 --> 00:02:03,655
+Facebook friends go both ways. That's
+undirected. A plain line.
+
+30
+00:02:04,255 --> 00:02:06,876
+And on a map, each road has a length. Put
+a number on each edge, and it's a weighted
+
+31
+00:02:06,876 --> 00:02:09,496
+graph.
+
+32
+00:02:10,096 --> 00:02:12,606
+Weights can mean kilometres, minutes, or
+money. Anything that costs something to
+
+33
+00:02:12,606 --> 00:02:15,117
+cross.
+
+34
+00:02:18,417 --> 00:02:20,200
+Two special shapes come up a lot.
+
+35
+00:02:20,800 --> 00:02:25,036
+First, a bipartite graph. Your syllabus
+calls it a bigraph. The vertices split
+
+36
+00:02:25,036 --> 00:02:29,272
+into two groups, and edges only go across.
+
+37
+00:02:30,122 --> 00:02:33,078
+Like students and courses. A student takes
+a course. But a student never takes
+
+38
+00:02:33,078 --> 00:02:36,034
+another student.
+
+39
+00:02:36,634 --> 00:02:39,762
+Second, a complete graph. Every pair of
+vertices is joined. Everyone shakes hands
+
+40
+00:02:39,762 --> 00:02:42,889
+with everyone.
+
+41
+00:02:43,489 --> 00:02:47,026
+With n vertices, each one joins n minus
+one others. Divide by two, so we don't
+
+42
+00:02:47,026 --> 00:02:50,562
+count each edge twice.
+
+43
+00:02:51,162 --> 00:02:57,149
+n times n minus one, over two. Four
+vertices make six edges. Five make ten.
+
+44
+00:03:00,449 --> 00:03:02,996
+How does a computer store a graph? Three
+ways.
+
+45
+00:03:03,596 --> 00:03:07,883
+The adjacency matrix. One row and one
+column per vertex. Put a one where two
+
+46
+00:03:07,883 --> 00:03:12,170
+vertices share an edge, and zero
+elsewhere.
+
+47
+00:03:13,020 --> 00:03:18,102
+A and B share an edge, so row A, column B,
+is one. And row B, column A, too.
+
+48
+00:03:18,702 --> 00:03:21,832
+For an undirected graph the matrix is
+symmetric. And each row adds up to that
+
+49
+00:03:21,832 --> 00:03:24,961
+vertex's degree.
+
+50
+00:03:25,811 --> 00:03:30,125
+The incidence matrix uses rows for
+vertices, and columns for edges. Each
+
+51
+00:03:30,125 --> 00:03:34,439
+column has exactly two ones, for the two
+ends.
+
+52
+00:03:35,289 --> 00:03:39,092
+And the adjacency list. Each vertex just
+lists its neighbours.
+
+53
+00:03:39,692 --> 00:03:43,722
+A matrix answers is there an edge
+instantly. A list saves space when edges
+
+54
+00:03:43,722 --> 00:03:47,753
+are rare. Instagram has billions of users,
+so a matrix would be mostly zeros. Lists
+
+55
+00:03:47,753 --> 00:03:51,783
+win.
+
+56
+00:03:55,083 --> 00:03:56,570
+Last word. A tree.
+
+57
+00:03:57,170 --> 00:04:00,609
+A tree is a graph that's connected, and
+has no cycles.
+
+58
+00:04:01,209 --> 00:04:04,418
+Remove the edge between B and C, and our
+graph becomes a tree. Five vertices, four
+
+59
+00:04:04,418 --> 00:04:07,626
+edges.
+
+60
+00:04:08,226 --> 00:04:11,663
+That's always true. A tree with n vertices
+has n minus one edges. One more, and you
+
+61
+00:04:11,663 --> 00:04:15,100
+make a cycle.
+
+62
+00:04:15,950 --> 00:04:19,216
+Hang it from one vertex, the root. A is
+the root here. B and C are its children,
+
+63
+00:04:19,216 --> 00:04:22,482
+and A is their parent.
+
+64
+00:04:23,332 --> 00:04:26,975
+A vertex with no children is a leaf. Here,
+C and E.
+
+65
+00:04:27,575 --> 00:04:31,163
+Your computer's folders form a tree. So
+does a family tree, if nobody's family
+
+66
+00:04:31,163 --> 00:04:34,751
+tree gets too complicated.
+
+67
+00:04:35,851 --> 00:04:40,699
+Your turn. Store our graph as a Python
+dictionary. That's an adjacency list.
+
+68
+00:04:41,299 --> 00:04:46,305
+Print every vertex's degree. Then build
+the adjacency matrix with numpy.
+
+69
+00:04:46,905 --> 00:04:49,964
+Finally, check it's symmetric, and count
+the edges. Each edge is counted twice in
+
+70
+00:04:49,964 --> 00:04:53,024
+the matrix.
+
+71
+00:04:53,624 --> 00:04:59,069
+Run it. B has degree three. There's the
+matrix. Symmetric, true. And five edges.
+
+72
+00:05:02,619 --> 00:05:03,509
+Quick recap.
+
+73
+00:05:03,984 --> 00:05:06,507
+A graph is vertices joined by edges.
+
+74
+00:05:07,107 --> 00:05:10,993
+Directed, weighted, bipartite and complete
+are the main types.
+
+75
+00:05:11,593 --> 00:05:17,052
+Store it as an adjacency matrix or list. A
+tree is connected with no cycles.
+
+76
+00:05:17,652 --> 00:05:18,670
+Here's your task.
+
+77
+00:05:19,645 --> 00:05:23,617
+Draw the complete graph with five
+vertices, and count its edges.
+
+78
+00:05:24,092 --> 00:05:28,673
+Then write the adjacency list for the path
+A, B, C, D. Is it a tree?
+
+79
+00:05:29,523 --> 00:05:34,875
+Next episode: BFS and DFS: the two ways to
+explore any graph.
+
+80
+00:05:35,475 --> 00:05:36,314
+See you soon.
