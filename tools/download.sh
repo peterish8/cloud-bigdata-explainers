@@ -169,7 +169,7 @@ while IFS=$'\t' read -r sha path <&3; do
 done
 exec 3<&-
 
-say ""
+[ $((new + updated + failed)) -gt 0 ] && say ""
 msg="Done. $new new, $updated updated, $skipped already here"
 [ "$failed" -gt 0 ] && msg="$msg, $failed failed"
 say "$msg."

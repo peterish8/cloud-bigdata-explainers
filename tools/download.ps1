@@ -59,7 +59,9 @@
     function Fetch([string]$url, [string]$file) {
         if ($curl) {
             & $curl.Path -fL --retry 3 --retry-delay 2 --progress-bar -o $file $url
-            return ($LASTEXITCODE -eq 0)
+            if ($LASTEXITCODE -eq 0) { return $true }
+            if ($LASTEXITCODE -eq 22) { return $false }   # the file isn't there (404)
+            # curl.exe can trip over some networks' certificate checks: try PowerShell's own downloader once
         }
         try { Invoke-WebRequest -Uri $url -OutFile $file -UseBasicParsing -ErrorAction Stop; return $true }
         catch { return $false }
@@ -67,14 +69,15 @@
 
     function HasSubs([string]$file) {
         if (-not $ffprobe) { return $false }
-        $o = & $ffprobe.Path -v error -select_streams s -show_entries stream=index -of csv=p=0 $file 2>$null
+        $o = & $ffprobe.Path '-v' 'error' '-select_streams' 's' '-show_entries' 'stream=index' '-of' 'csv=p=0' $file 2>$null
         return [bool]("$o".Trim())
     }
 
     function Embed([string]$video, [string]$srt, [string]$out) {
-        & $ffmpeg.Path -nostdin -loglevel error -y -i $video -i $srt -map 0 -map 1 -c copy -c:s mov_text `
-            -metadata:s:s:0 language=eng -metadata:s:s:0 title=English -metadata:s:s:0 handler_name=English `
-            -movflags +faststart $out
+        # Every option is quoted so PowerShell hands it to ffmpeg exactly as written.
+        & $ffmpeg.Path '-nostdin' '-loglevel' 'error' '-y' '-i' $video '-i' $srt '-map' '0' '-map' '1' `
+            '-c' 'copy' '-c:s' 'mov_text' '-metadata:s:s:0' 'language=eng' '-metadata:s:s:0' 'title=English' `
+            '-metadata:s:s:0' 'handler_name=English' '-movflags' '+faststart' $out
         return ($LASTEXITCODE -eq 0)
     }
 
@@ -106,7 +109,7 @@
     $token = if ($env:GITHUB_TOKEN) { $env:GITHUB_TOKEN } else { $env:GH_TOKEN }
     if ($token) { $headers['Authorization'] = "Bearer $token" }
     try {
-        $tree = Invoke-RestMethod -Uri "https://api.github.com/repos/$Repo/git/trees/$($Branch)?recursive=1" -Headers $headers -ErrorAction Stop
+        $tree = Invoke-RestMethod -Uri "https://api.github.com/repos/$Repo/git/trees/$($Branch)?recursive=1" -Headers $headers -UseBasicParsing -ErrorAction Stop
     } catch {
         $msg = "$($_.ErrorDetails.Message) $($_.Exception.Message)"
         if ($msg -match 'rate limit') {
@@ -182,7 +185,7 @@
         if ($action -eq 'Updating') { $updated++ } else { $new++ }
     }
 
-    Say ""
+    if (($new + $updated + $failed) -gt 0) { Say "" }
     $msg = "Done. $new new, $updated updated, $skipped already here"
     if ($failed -gt 0) { $msg += ", $failed failed" }
     Say "$msg."
