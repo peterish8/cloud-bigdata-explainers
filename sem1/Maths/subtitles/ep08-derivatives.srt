@@ -1,0 +1,445 @@
+1
+00:00:00,600 --> 00:00:04,827
+Your speedometer says sixty. Right now, at
+this exact instant.
+
+2
+00:00:05,427 --> 00:00:08,930
+But speed is distance over time. And an
+instant has no time in it. Zero distance,
+
+3
+00:00:08,930 --> 00:00:12,434
+over zero time.
+
+4
+00:00:13,034 --> 00:00:16,670
+Zero over zero isn't a number. So how does
+the car know?
+
+5
+00:00:17,270 --> 00:00:21,843
+The answer is called a limit. And it's the
+whole idea behind derivatives.
+
+6
+00:00:23,343 --> 00:00:28,641
+Last time, in episode 7, you used the
+covariance matrix and its eigenvectors to
+
+7
+00:00:28,641 --> 00:00:33,938
+do PCA, and saw SVD as rotate, stretch,
+rotate.
+
+8
+00:00:34,538 --> 00:00:36,515
+Today, we learn the maths of change.
+
+9
+00:00:37,615 --> 00:00:41,868
+By the end, you'll know what a limit is,
+and when a function is continuous.
+
+10
+00:00:42,343 --> 00:00:45,626
+You'll build a derivative from scratch,
+then use the power, product, quotient and
+
+11
+00:00:45,626 --> 00:00:48,908
+chain rules like shortcuts.
+
+12
+00:00:52,458 --> 00:00:56,571
+Here's a function. x squared minus one,
+over x minus one.
+
+13
+00:00:57,171 --> 00:01:00,070
+Try x equals one. You get zero over zero
+again. The function has a hole right
+
+14
+00:01:00,070 --> 00:01:02,970
+there.
+
+15
+00:01:03,570 --> 00:01:07,085
+So sneak up on it instead. Point nine
+gives one point nine. Point nine nine
+
+16
+00:01:07,085 --> 00:01:10,600
+gives one point nine nine.
+
+17
+00:01:11,200 --> 00:01:14,613
+From the other side, one point one gives
+two point one. One point zero one gives
+
+18
+00:01:14,613 --> 00:01:18,025
+two point zero one.
+
+19
+00:01:18,625 --> 00:01:22,236
+Both sides are heading to two. So the
+limit, as x goes to one, is two. Even
+
+20
+00:01:22,236 --> 00:01:25,848
+though the function never lands there.
+
+21
+00:01:26,698 --> 00:01:29,869
+The rule. The left side and the right side
+must agree.
+
+22
+00:01:30,469 --> 00:01:34,661
+This step function jumps. From the left it
+heads to zero. From the right, to one.
+
+23
+00:01:34,661 --> 00:01:38,854
+They disagree, so there's no limit at that
+point.
+
+24
+00:01:42,154 --> 00:01:45,201
+Now a related idea. A function is
+continuous if you can draw it without
+
+25
+00:01:45,201 --> 00:01:48,248
+lifting your pen.
+
+26
+00:01:48,848 --> 00:01:53,873
+It can fail in three ways. A hole. A jump.
+Or shooting off to infinity.
+
+27
+00:01:54,473 --> 00:01:57,273
+In maths words, continuous at a point
+means the limit there equals the actual
+
+28
+00:01:57,273 --> 00:02:00,073
+value there.
+
+29
+00:02:00,673 --> 00:02:03,564
+Most functions you'll meet in machine
+learning are continuous. That's what lets
+
+30
+00:02:03,564 --> 00:02:06,455
+us take derivatives.
+
+31
+00:02:09,755 --> 00:02:12,882
+Now, the big one. Here's y equals x
+squared. How steep is it, exactly at x
+
+32
+00:02:12,882 --> 00:02:16,009
+equals one?
+
+33
+00:02:16,609 --> 00:02:19,695
+Slope is rise over run. But at one point,
+there's no run. Same problem as the
+
+34
+00:02:19,695 --> 00:02:22,781
+speedometer.
+
+35
+00:02:23,381 --> 00:02:25,828
+So pick a second point, a little step h
+further along, and draw a line through
+
+36
+00:02:25,828 --> 00:02:28,274
+both.
+
+37
+00:02:28,874 --> 00:02:33,015
+With h equals one, the slope is three.
+With h equals a half, two point five. With
+
+38
+00:02:33,015 --> 00:02:37,156
+h equals point one, two point one.
+
+39
+00:02:38,006 --> 00:02:41,485
+As h shrinks, the line settles onto the
+curve, just touching it. That's the
+
+40
+00:02:41,485 --> 00:02:44,964
+tangent. And the slope heads to two.
+
+41
+00:02:45,564 --> 00:02:49,499
+That's the derivative. The limit, as h
+goes to zero, of f of x plus h, minus f of
+
+42
+00:02:49,499 --> 00:02:53,434
+x, all over h.
+
+43
+00:02:54,284 --> 00:02:57,546
+Let's do it for x squared. x plus h,
+squared, is x squared plus two x h plus h
+
+44
+00:02:57,546 --> 00:03:00,809
+squared.
+
+45
+00:03:01,409 --> 00:03:05,754
+Take away x squared. Divide by h. You get
+two x plus h.
+
+46
+00:03:06,354 --> 00:03:10,572
+Now let h go to zero. Two x. So the slope
+of x squared at any point is two x. At
+
+47
+00:03:10,572 --> 00:03:14,789
+one, that's two. Just like we saw.
+
+48
+00:03:15,389 --> 00:03:18,177
+And that's exactly what your speedometer
+does. Distance over a tiny, tiny bit of
+
+49
+00:03:18,177 --> 00:03:20,965
+time.
+
+50
+00:03:24,265 --> 00:03:29,070
+Doing limits every time would be painful.
+So mathematicians made shortcuts.
+
+51
+00:03:29,670 --> 00:03:34,823
+The power rule. For x to the n, bring the
+n down front, and take one off the power.
+
+52
+00:03:35,423 --> 00:03:40,097
+x cubed becomes three x squared. x to the
+ten becomes ten x to the nine. And a plain
+
+53
+00:03:40,097 --> 00:03:44,771
+number becomes zero, because it never
+changes.
+
+54
+00:03:45,621 --> 00:03:50,172
+The product rule, for two things
+multiplied. Derivative of the first, times
+
+55
+00:03:50,172 --> 00:03:54,723
+the second, plus the first, times the
+derivative of the second.
+
+56
+00:03:55,573 --> 00:04:00,449
+x squared times three x plus one. Two x,
+times three x plus one, plus x squared,
+
+57
+00:04:00,449 --> 00:04:05,325
+times three. That's nine x squared plus
+two x.
+
+58
+00:04:06,175 --> 00:04:11,278
+The quotient rule, for one thing over
+another. Bottom times derivative of the
+
+59
+00:04:11,278 --> 00:04:16,380
+top, minus top times derivative of the
+bottom, all over the bottom squared.
+
+60
+00:04:17,230 --> 00:04:22,310
+x over x plus one. One times x plus one,
+minus x times one, over x plus one
+
+61
+00:04:22,310 --> 00:04:27,390
+squared. That's one over x plus one,
+squared.
+
+62
+00:04:30,690 --> 00:04:34,430
+Last rule, and the one machine learning
+uses the most. The chain rule. It's for a
+
+63
+00:04:34,430 --> 00:04:38,170
+function inside another function.
+
+64
+00:04:38,770 --> 00:04:41,535
+Take three x plus one, all to the power
+five. You could multiply it out. Please
+
+65
+00:04:41,535 --> 00:04:44,300
+don't.
+
+66
+00:04:44,900 --> 00:04:49,319
+Peel it like an onion. Outside layer
+first. Something to the fifth becomes five
+
+67
+00:04:49,319 --> 00:04:53,739
+times something to the fourth. Leave the
+inside alone.
+
+68
+00:04:54,589 --> 00:04:59,815
+Then multiply by the derivative of the
+inside. Three x plus one gives three.
+
+69
+00:05:00,415 --> 00:05:03,314
+Five times three is fifteen. Fifteen,
+times three x plus one, to the fourth.
+
+70
+00:05:03,314 --> 00:05:06,213
+Done.
+
+71
+00:05:06,813 --> 00:05:10,318
+Neural networks are layers inside layers.
+Training one is mostly the chain rule, run
+
+72
+00:05:10,318 --> 00:05:13,824
+a few million times.
+
+73
+00:05:17,124 --> 00:05:18,933
+Here's the whole thing on one screen.
+
+74
+00:05:19,533 --> 00:05:23,732
+A power of x? Power rule. Two things
+multiplied? Product rule.
+
+75
+00:05:24,332 --> 00:05:27,007
+One thing divided by another? Quotient
+rule. Something inside something? Chain
+
+76
+00:05:27,007 --> 00:05:29,682
+rule.
+
+77
+00:05:30,282 --> 00:05:32,465
+Screenshot this one. Seriously.
+
+78
+00:05:33,565 --> 00:05:38,124
+Your turn. We'll use a library called
+SymPy. It does algebra with letters, not
+
+79
+00:05:38,124 --> 00:05:42,684
+just numbers. If you don't have it, pip
+install it first.
+
+80
+00:05:43,284 --> 00:05:48,566
+Make x a symbol. Then ask for the limit of
+our hole function as x goes to one.
+
+81
+00:05:49,166 --> 00:05:54,576
+Then diff, for differentiate. x squared.
+Our product. And our chain rule example.
+
+82
+00:05:55,176 --> 00:05:59,330
+Run it. Two. Two x. Nine x squared plus
+two x. Fifteen, times three x plus one, to
+
+83
+00:05:59,330 --> 00:06:03,484
+the fourth. All match.
+
+84
+00:06:07,034 --> 00:06:07,924
+Quick recap.
+
+85
+00:06:08,399 --> 00:06:12,352
+A limit is where a function is heading.
+Left and right have to agree.
+
+86
+00:06:12,952 --> 00:06:16,038
+The derivative is the slope of the
+tangent, the limit of rise over run as h
+
+87
+00:06:16,038 --> 00:06:19,125
+goes to zero.
+
+88
+00:06:19,725 --> 00:06:22,893
+Power, product and quotient rules are
+shortcuts. Chain rule, outside first,
+
+89
+00:06:22,893 --> 00:06:26,061
+times the inside.
+
+90
+00:06:26,661 --> 00:06:27,679
+Here's your task.
+
+91
+00:06:28,654 --> 00:06:31,631
+Differentiate x to the four. Then x cubed
+times two x minus one, with the product
+
+92
+00:06:31,631 --> 00:06:34,608
+rule.
+
+93
+00:06:35,083 --> 00:06:40,181
+Then two x plus three, cubed, with the
+chain rule. Check all three with SymPy.
+
+94
+00:06:41,031 --> 00:06:45,079
+Next episode: maxima, minima and
+gradients: how to find the top and bottom
+
+95
+00:06:45,079 --> 00:06:49,127
+of any curve, even in many dimensions.
+
+96
+00:06:49,727 --> 00:06:50,565
+See you soon.

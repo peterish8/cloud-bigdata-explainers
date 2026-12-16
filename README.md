@@ -62,6 +62,9 @@ Mathematics for Cloud and Big Data 1: probability, vectors and matrices, eigenve
 | 4 | Matrices: types and operations made simple | 6:01 | [Watch](sem1/Maths/ep04-matrices.mp4) | [srt](sem1/Maths/subtitles/ep04-matrices.srt) |
 | 5 | Determinants, rank and Gaussian elimination | 5:47 | [Watch](sem1/Maths/ep05-determinants.mp4) | [srt](sem1/Maths/subtitles/ep05-determinants.srt) |
 | 6 | Eigenvalues and eigenvectors: the arrows that don't turn | 6:51 | [Watch](sem1/Maths/ep06-eigen.mp4) | [srt](sem1/Maths/subtitles/ep06-eigen.srt) |
+| 7 | Covariance, PCA and SVD: squeezing big data | 6:35 | [Watch](sem1/Maths/ep07-pca-svd.mp4) | [srt](sem1/Maths/subtitles/ep07-pca-svd.srt) |
+| 8 | Limits and derivatives: the maths of change | 6:54 | [Watch](sem1/Maths/ep08-derivatives.mp4) | [srt](sem1/Maths/subtitles/ep08-derivatives.srt) |
+| 9 | Maxima, minima, partial derivatives and gradients | 5:25 | [Watch](sem1/Maths/ep09-max-min-gradient.mp4) | [srt](sem1/Maths/subtitles/ep09-max-min-gradient.srt) |
 
 ## GSoC 2027
 

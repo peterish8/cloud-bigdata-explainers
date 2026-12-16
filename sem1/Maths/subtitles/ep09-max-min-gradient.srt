@@ -1,0 +1,368 @@
+1
+00:00:00,600 --> 00:00:03,893
+A shop wants the price that makes the most
+profit. Too cheap, no money. Too pricey,
+
+2
+00:00:03,893 --> 00:00:07,186
+no customers.
+
+3
+00:00:07,786 --> 00:00:12,054
+A machine learning model wants the
+settings that make the fewest mistakes.
+
+4
+00:00:12,654 --> 00:00:15,255
+Different worlds, same question. Where is
+the top of the hill? Or the bottom of the
+
+5
+00:00:15,255 --> 00:00:17,856
+valley?
+
+6
+00:00:18,456 --> 00:00:21,004
+Today, derivatives find those spots for
+us.
+
+7
+00:00:22,504 --> 00:00:25,894
+Last time, in episode 8, you learned that
+a derivative is a limit, and the four
+
+8
+00:00:25,894 --> 00:00:29,283
+rules to find one fast.
+
+9
+00:00:29,883 --> 00:00:32,624
+Today, we hunt for the highest and lowest
+points.
+
+10
+00:00:33,724 --> 00:00:36,714
+By the end, you'll find the flat spots of
+a curve, and tell a top from a bottom with
+
+11
+00:00:36,714 --> 00:00:39,704
+two simple tests.
+
+12
+00:00:40,179 --> 00:00:43,174
+Then you'll take partial derivatives of a
+two input function, and build a gradient
+
+13
+00:00:43,174 --> 00:00:46,170
+that points straight uphill.
+
+14
+00:00:49,720 --> 00:00:52,918
+Here's a curve. f of x equals x cubed
+minus three x. It has a little hill, and a
+
+15
+00:00:52,918 --> 00:00:56,115
+little valley.
+
+16
+00:00:56,715 --> 00:00:59,738
+Slide a tangent line along it, and watch
+the slope.
+
+17
+00:01:00,338 --> 00:01:03,725
+Right at the top of the hill, the tangent
+is perfectly flat. Slope zero. Same at the
+
+18
+00:01:03,725 --> 00:01:07,112
+bottom of the valley.
+
+19
+00:01:07,962 --> 00:01:10,406
+A ball would happily sit still at both
+spots.
+
+20
+00:01:11,006 --> 00:01:15,594
+So we hunt for places where the derivative
+is zero. They're called critical points. A
+
+21
+00:01:15,594 --> 00:01:20,181
+sharp corner, where there's no derivative
+at all, also counts.
+
+22
+00:01:21,031 --> 00:01:24,614
+The derivative of x cubed minus three x is
+three x squared minus three. Set it to
+
+23
+00:01:24,614 --> 00:01:28,196
+zero. x squared is one.
+
+24
+00:01:28,796 --> 00:01:32,568
+So x equals minus one, or x equals one.
+Two flat spots. Now, which is the top, and
+
+25
+00:01:32,568 --> 00:01:36,341
+which is the bottom?
+
+26
+00:01:39,641 --> 00:01:43,145
+Test one. Look at the slope just before
+and just after.
+
+27
+00:01:43,745 --> 00:01:49,302
+At minus two, the slope is nine. Going up.
+At zero, it's minus three. Going down.
+
+28
+00:01:49,902 --> 00:01:54,971
+Up, then down. That's a hilltop. So x
+equals minus one is a maximum.
+
+29
+00:01:55,571 --> 00:01:59,943
+At one, it goes from down, to up again.
+That's a valley floor. A minimum.
+
+30
+00:02:00,543 --> 00:02:04,285
+Test two is quicker. Take the derivative
+again. The second derivative, six x, tells
+
+31
+00:02:04,285 --> 00:02:08,026
+you which way the curve bends.
+
+32
+00:02:08,876 --> 00:02:11,869
+At minus one, it's minus six. Negative
+means it bends down, like a frown. A
+
+33
+00:02:11,869 --> 00:02:14,862
+maximum.
+
+34
+00:02:15,462 --> 00:02:18,802
+At one, it's plus six. Bends up, like a
+smile. A minimum. Smile at the bottom,
+
+35
+00:02:18,802 --> 00:02:22,143
+frown at the top.
+
+36
+00:02:22,743 --> 00:02:27,021
+The values? f of minus one is two. f of
+one is minus two.
+
+37
+00:02:27,621 --> 00:02:31,988
+One warning. If the second derivative is
+zero, the test gives up. x cubed is flat
+
+38
+00:02:31,988 --> 00:02:36,356
+at zero, but it's neither a top nor a
+bottom.
+
+39
+00:02:39,656 --> 00:02:43,404
+Real problems have more than one input.
+Profit depends on price and on ads. A
+
+40
+00:02:43,404 --> 00:02:47,153
+model has millions of settings.
+
+41
+00:02:47,753 --> 00:02:51,112
+With two inputs, the function is a hilly
+landscape. Each spot on the ground, x and
+
+42
+00:02:51,112 --> 00:02:54,471
+y, has a height.
+
+43
+00:02:55,071 --> 00:02:58,900
+We'll draw it from above, like a map. Each
+ring is one height. Our function is x
+
+44
+00:02:58,900 --> 00:03:02,729
+squared, plus x y, plus y squared.
+
+45
+00:03:03,579 --> 00:03:07,954
+A partial derivative asks a simpler
+question. Walk only east, along x, and
+
+46
+00:03:07,954 --> 00:03:12,328
+freeze y like it's a plain number. How
+steep is it?
+
+47
+00:03:13,178 --> 00:03:17,644
+Freeze y. x squared gives two x. x y gives
+just y. y squared doesn't change, so zero.
+
+48
+00:03:17,644 --> 00:03:22,110
+That's two x plus y.
+
+49
+00:03:22,960 --> 00:03:26,857
+Now walk only north. Freeze x. You get x
+plus two y.
+
+50
+00:03:27,457 --> 00:03:31,570
+At the spot one, two, that's four going
+east, and five going north.
+
+51
+00:03:34,870 --> 00:03:38,628
+Stack those two partials into one arrow.
+That's the gradient. We write it with an
+
+52
+00:03:38,628 --> 00:03:42,387
+upside down triangle, called nabla.
+
+53
+00:03:42,987 --> 00:03:45,552
+At one, two, the gradient is four, five.
+
+54
+00:03:46,152 --> 00:03:48,776
+And here's the magic. The gradient always
+points straight uphill, the steepest way
+
+55
+00:03:48,776 --> 00:03:51,399
+up.
+
+56
+00:03:51,999 --> 00:03:54,818
+Draw it at a few spots on the map. Every
+arrow cuts straight across the rings,
+
+57
+00:03:54,818 --> 00:03:57,638
+heading uphill.
+
+58
+00:03:58,488 --> 00:04:01,496
+Flip it around, and minus the gradient
+points straight downhill. Remember that.
+
+59
+00:04:01,496 --> 00:04:04,505
+It's next episode.
+
+60
+00:04:05,105 --> 00:04:08,941
+And at the very bottom, there's no uphill
+at all. The gradient is zero, zero. That's
+
+61
+00:04:08,941 --> 00:04:12,777
+a critical point, in two dimensions.
+
+62
+00:04:13,877 --> 00:04:17,489
+Your turn, with SymPy again. Make x and y
+symbols.
+
+63
+00:04:18,089 --> 00:04:21,888
+Solve f dash equals zero, for x cubed
+minus three x. Then plug both answers into
+
+64
+00:04:21,888 --> 00:04:25,686
+the second derivative.
+
+65
+00:04:26,286 --> 00:04:30,572
+Then the gradient of our two input
+function, and its value at one, two.
+
+66
+00:04:31,172 --> 00:04:34,684
+Run it. Minus one and one. Minus six and
+six. Two x plus y, x plus two y, and four,
+
+67
+00:04:34,684 --> 00:04:38,197
+five.
+
+68
+00:04:41,747 --> 00:04:42,637
+Quick recap.
+
+69
+00:04:43,112 --> 00:04:47,001
+Critical points are where the derivative
+is zero, the flat spots.
+
+70
+00:04:47,601 --> 00:04:52,229
+Second derivative negative means a
+maximum. Positive means a minimum.
+
+71
+00:04:52,829 --> 00:04:55,854
+A partial derivative freezes the other
+inputs. The gradient stacks them, and
+
+72
+00:04:55,854 --> 00:04:58,878
+points straight uphill.
+
+73
+00:04:59,478 --> 00:05:00,495
+Here's your task.
+
+74
+00:05:01,470 --> 00:05:04,590
+Find the critical point of x squared minus
+four x plus one. Is it a maximum or a
+
+75
+00:05:04,590 --> 00:05:07,711
+minimum?
+
+76
+00:05:08,186 --> 00:05:11,069
+Then find the gradient of x squared plus
+three y squared at one, one. Check with
+
+77
+00:05:11,069 --> 00:05:13,952
+SymPy.
+
+78
+00:05:14,802 --> 00:05:17,624
+Next episode: gradient descent: how
+machines learn by taking small steps
+
+79
+00:05:17,624 --> 00:05:20,447
+downhill.
+
+80
+00:05:21,047 --> 00:05:21,885
+See you soon.
