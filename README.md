@@ -50,6 +50,16 @@ HTML, CSS and JavaScript, from how the web works to talking to real APIs.
 | 13 | async/await and fetch: talking to real APIs | 9:29 | [Watch](sem1/Frontend/ep13-async-fetch.mp4) | [srt](sem1/Frontend/subtitles/ep13-async-fetch.srt) |
 | 14 | Modules, npm, Vite and making your site fast | 9:22 | [Watch](sem1/Frontend/ep14-modules-vite-speed.mp4) | [srt](sem1/Frontend/subtitles/ep14-modules-vite-speed.srt) |
 
+## Maths for Big Data
+
+Mathematics for Cloud and Big Data 1: probability, vectors and matrices, eigenvectors and PCA, derivatives and gradient descent, and graphs, each from zero with hands-on NumPy steps.
+
+| # | Episode | Length | Video | Subtitles |
+|---|---|---|---|---|
+| 1 | Probability from zero: events, conditional probability and Bayes | 7:00 | [Watch](sem1/Maths/ep01-probability.mp4) | [srt](sem1/Maths/subtitles/ep01-probability.srt) |
+| 2 | Random variables: PMF, PDF and CDF without the fear | 6:29 | [Watch](sem1/Maths/ep02-random-variables.mp4) | [srt](sem1/Maths/subtitles/ep02-random-variables.srt) |
+| 3 | Vectors: arrows, dot product, cross product and distance | 6:37 | [Watch](sem1/Maths/ep03-vectors.mp4) | [srt](sem1/Maths/subtitles/ep03-vectors.srt) |
+
 ## GSoC 2027
 
 A beginner's guide to Google Summer of Code 2027: what it is, how to pick an organisation, and how to land your first contribution.
@@ -76,7 +86,9 @@ assets/          banner and other images for this page
 sem1/
 ├── Python/      Python from Zero
 │   └── subtitles/
-└── Frontend/    Frontend from Zero
+├── Frontend/    Frontend from Zero
+│   └── subtitles/
+└── Maths/       Maths for Big Data
     └── subtitles/
 gsoc-2027/       GSoC 2027 guide
 ├── subtitles/

@@ -1,0 +1,414 @@
+1
+00:00:00,600 --> 00:00:04,477
+Roll two dice and add them up. Do it a
+hundred times, and count.
+
+2
+00:00:05,077 --> 00:00:08,072
+Seven shows up about six times more often
+than two. Same dice, same hands, same
+
+3
+00:00:08,072 --> 00:00:11,068
+table.
+
+4
+00:00:11,668 --> 00:00:14,341
+Why? Each die is fair. Nothing is rigged.
+
+5
+00:00:15,191 --> 00:00:19,526
+That one question leads straight to the
+three graphs every data person uses. The P
+
+6
+00:00:19,526 --> 00:00:23,862
+M F, the P D F, and the C D F.
+
+7
+00:00:24,462 --> 00:00:28,688
+They sound scary. They're not. By the end,
+you'll draw all three yourself.
+
+8
+00:00:30,188 --> 00:00:34,527
+Last time, in episode 1, you learned to
+measure chance, and used Bayes to see why
+
+9
+00:00:34,527 --> 00:00:38,866
+a positive test can still mean you're
+probably fine.
+
+10
+00:00:39,466 --> 00:00:43,267
+Today, outcomes become numbers, and
+numbers become graphs.
+
+11
+00:00:44,367 --> 00:00:47,308
+By the end, you'll know what a random
+variable is, and the difference between
+
+12
+00:00:47,308 --> 00:00:50,248
+discrete and continuous.
+
+13
+00:00:50,723 --> 00:00:54,314
+You'll build a P M F, see why continuous
+values need a P D F, and read any
+
+14
+00:00:54,314 --> 00:00:57,906
+probability off a C D F.
+
+15
+00:01:01,456 --> 00:01:05,387
+First, a fancy name for a simple idea. A
+random variable.
+
+16
+00:01:05,987 --> 00:01:10,762
+It's a rule that turns each outcome into a
+number. That's all. It's not random, and
+
+17
+00:01:10,762 --> 00:01:15,537
+it's not a variable. Mathematicians named
+it on a bad day.
+
+18
+00:01:16,387 --> 00:01:19,306
+Here's one. Roll two dice, and let X be
+the sum. Green two and blue three? X is
+
+19
+00:01:19,306 --> 00:01:22,226
+five.
+
+20
+00:01:22,826 --> 00:01:28,223
+Green six, blue one? X is seven. Every one
+of the thirty six squares gets a number.
+
+21
+00:01:28,823 --> 00:01:33,104
+Random variables come in two kinds.
+Discrete ones take values you can count.
+
+22
+00:01:33,104 --> 00:01:37,386
+Dice sums, number of emails, goals in a
+match.
+
+23
+00:01:37,986 --> 00:01:41,919
+Continuous ones can be any value in a
+range. Height, time, temperature. Between
+
+24
+00:01:41,919 --> 00:01:45,852
+any two heights, there's always another
+height.
+
+25
+00:01:49,152 --> 00:01:53,773
+Let's answer the hook. Which sums are
+common? We count the squares for each sum.
+
+26
+00:01:54,373 --> 00:01:59,154
+Sum two needs a one and a one. Just one
+square. Sum three has two squares.
+
+27
+00:01:59,754 --> 00:02:04,044
+The squares for each sum sit on a slanted
+line. As the lines get longer, the counts
+
+28
+00:02:04,044 --> 00:02:08,335
+go up. One, two, three, four, five, six.
+
+29
+00:02:08,935 --> 00:02:11,944
+Seven has the longest line. Six squares.
+Then they shrink again, down to twelve,
+
+30
+00:02:11,944 --> 00:02:14,952
+which has one.
+
+31
+00:02:15,552 --> 00:02:20,484
+Turn those counts into bars. Each bar is
+the probability of one exact value. Six
+
+32
+00:02:20,484 --> 00:02:25,417
+out of thirty six for seven. One out of
+thirty six for two.
+
+33
+00:02:26,017 --> 00:02:29,432
+There's the answer. Seven is six times
+more likely than two, because six times as
+
+34
+00:02:29,432 --> 00:02:32,848
+many combos make it.
+
+35
+00:02:33,448 --> 00:02:37,640
+This bar chart is the P M F. Probability
+mass function. Mass, because each value
+
+36
+00:02:37,640 --> 00:02:41,831
+carries a chunk of probability.
+
+37
+00:02:42,431 --> 00:02:46,064
+And one rule. Add up every bar, and you
+get exactly one. Thirty six out of thirty
+
+38
+00:02:46,064 --> 00:02:49,698
+six. Something has to happen.
+
+39
+00:02:52,998 --> 00:02:55,648
+Now height. What's the chance someone is
+exactly one hundred seventy centimetres
+
+40
+00:02:55,648 --> 00:02:58,299
+tall?
+
+41
+00:02:58,899 --> 00:03:02,627
+Not one seventy point one. Not one sixty
+nine point nine nine. Exactly one seventy,
+
+42
+00:03:02,627 --> 00:03:06,354
+with zeros forever.
+
+43
+00:03:06,954 --> 00:03:10,522
+The answer is zero. There are infinitely
+many possible heights, so any single one
+
+44
+00:03:10,522 --> 00:03:14,090
+gets zero. Weird, but true.
+
+45
+00:03:14,940 --> 00:03:19,394
+So for continuous values, we ask about
+ranges instead. What's the chance someone
+
+46
+00:03:19,394 --> 00:03:23,847
+is between one sixty five and one seventy
+five?
+
+47
+00:03:24,447 --> 00:03:28,842
+Make a bar chart of heights in ten
+centimetre groups. Then five. Then two.
+
+48
+00:03:28,842 --> 00:03:33,238
+The bars get thinner, and the tops smooth
+out into a curve.
+
+49
+00:03:33,838 --> 00:03:37,635
+That curve is the P D F. Probability
+density function.
+
+50
+00:03:38,235 --> 00:03:41,425
+And here's the key rule. On a P D F,
+probability is area. Not height. Area
+
+51
+00:03:41,425 --> 00:03:44,614
+under the curve.
+
+52
+00:03:45,214 --> 00:03:49,638
+Shade from one sixty five to one seventy
+five. That area is about zero point four
+
+53
+00:03:49,638 --> 00:03:54,063
+seven. So, forty seven percent of people.
+
+54
+00:03:54,663 --> 00:03:57,769
+And the whole area under the curve? One.
+Same rule as before, just with area
+
+55
+00:03:57,769 --> 00:04:00,874
+instead of bars.
+
+56
+00:04:04,174 --> 00:04:08,184
+The third graph is the easiest. The C D F.
+Cumulative distribution function.
+
+57
+00:04:08,184 --> 00:04:12,194
+Cumulative just means running total.
+
+58
+00:04:12,794 --> 00:04:17,871
+F of x is the chance that X is at most x.
+Less than or equal to x.
+
+59
+00:04:18,471 --> 00:04:22,275
+Back to dice. F of two is one thirty
+sixth. F of three adds the next bar, three
+
+60
+00:04:22,275 --> 00:04:26,079
+thirty sixths. Keep adding.
+
+61
+00:04:26,679 --> 00:04:29,649
+Each new bar is a step up. So for a
+discrete variable, the C D F looks like a
+
+62
+00:04:29,649 --> 00:04:32,619
+staircase.
+
+63
+00:04:33,219 --> 00:04:36,952
+By twelve, you've added everything. The
+staircase ends at one.
+
+64
+00:04:37,552 --> 00:04:40,442
+For height, there are no bars to add, just
+area, so the staircase smooths into an S
+
+65
+00:04:40,442 --> 00:04:43,332
+shaped curve.
+
+66
+00:04:44,182 --> 00:04:48,014
+Now the trick that makes the C D F so
+handy. The chance X lands between a and b
+
+67
+00:04:48,014 --> 00:04:51,847
+is F of b, minus F of a.
+
+68
+00:04:52,447 --> 00:04:58,064
+Chance the sum is more than four and at
+most seven? F of seven is twenty one
+
+69
+00:04:58,064 --> 00:05:03,681
+thirty sixths. F of four is six thirty
+sixths. Subtract. Fifteen thirty sixths.
+
+70
+00:05:04,281 --> 00:05:07,802
+One subtraction, instead of adding up
+bars. That's why statistics tables are
+
+71
+00:05:07,802 --> 00:05:11,322
+full of C D F values.
+
+72
+00:05:12,422 --> 00:05:15,550
+Let's prove the dice shape with code. Open
+Python.
+
+73
+00:05:16,150 --> 00:05:19,407
+Roll two dice and add them, a hundred
+thousand times.
+
+74
+00:05:20,007 --> 00:05:25,039
+Counter counts how often each sum shows
+up. Then divide by the number of rolls.
+
+75
+00:05:25,639 --> 00:05:31,641
+Run it. Two comes out near zero point zero
+two eight. Seven near zero point one six
+
+76
+00:05:31,641 --> 00:05:37,643
+seven. That's one thirty sixth, and six
+thirty sixths. The P M F, from scratch.
+
+77
+00:05:41,193 --> 00:05:42,083
+Quick recap.
+
+78
+00:05:42,558 --> 00:05:45,959
+A random variable turns outcomes into
+numbers. Discrete ones you count.
+
+79
+00:05:45,959 --> 00:05:49,360
+Continuous ones fill a range.
+
+80
+00:05:49,960 --> 00:05:53,583
+A P M F gives bars for exact values. A P D
+F gives a curve, where area is
+
+81
+00:05:53,583 --> 00:05:57,206
+probability.
+
+82
+00:05:57,806 --> 00:06:01,359
+The C D F is the running total. And P of a
+less than X at most b, is F of b minus F
+
+83
+00:06:01,359 --> 00:06:04,912
+of a.
+
+84
+00:06:05,512 --> 00:06:06,530
+Here's your task.
+
+85
+00:06:07,505 --> 00:06:11,529
+Take one fair die, and draw its P M F and
+its C D F.
+
+86
+00:06:12,004 --> 00:06:17,131
+Then use the C D F to find the chance the
+roll is more than two, and at most five.
+
+87
+00:06:17,981 --> 00:06:21,442
+Next episode: vectors. Arrows, the dot
+product, the cross product, and two ways
+
+88
+00:06:21,442 --> 00:06:24,902
+to measure distance.
+
+89
+00:06:25,502 --> 00:06:26,340
+See you soon.

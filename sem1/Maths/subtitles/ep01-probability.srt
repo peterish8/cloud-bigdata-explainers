@@ -1,0 +1,464 @@
+1
+00:00:00,600 --> 00:00:04,201
+One person in a thousand has a rare
+disease. There's a test for it, and the
+
+2
+00:00:04,201 --> 00:00:07,802
+test is ninety nine percent accurate.
+
+3
+00:00:08,402 --> 00:00:11,157
+You take the test. It comes back positive.
+
+4
+00:00:12,007 --> 00:00:15,502
+So, what are the odds you really have the
+disease? Take a guess.
+
+5
+00:00:16,602 --> 00:00:20,157
+Most people say ninety nine percent.
+Doctors included.
+
+6
+00:00:20,757 --> 00:00:23,102
+The real answer is about nine percent.
+
+7
+00:00:24,202 --> 00:00:27,354
+Yes, nine. By the end of this video,
+you'll see exactly why, and you'll never
+
+8
+00:00:27,354 --> 00:00:30,505
+be fooled by this again.
+
+9
+00:00:31,605 --> 00:00:34,320
+By the end, you'll know what a sample
+space and an event are, and how to work
+
+10
+00:00:34,320 --> 00:00:37,035
+out a probability.
+
+11
+00:00:37,510 --> 00:00:40,744
+You'll know the three rules every
+probability follows, conditional
+
+12
+00:00:40,744 --> 00:00:43,977
+probability, independence, and Bayes.
+
+13
+00:00:47,527 --> 00:00:50,600
+Let's start with the simplest thing. Flip
+a coin. What can happen? Heads, or tails.
+
+14
+00:00:50,600 --> 00:00:53,674
+That's it.
+
+15
+00:00:54,274 --> 00:00:57,348
+That list of everything that can happen is
+called the sample space. For a coin, it
+
+16
+00:00:57,348 --> 00:01:00,421
+has two outcomes.
+
+17
+00:01:01,021 --> 00:01:06,642
+Roll a die. The sample space is one, two,
+three, four, five, six. Six outcomes.
+
+18
+00:01:07,242 --> 00:01:11,098
+Now roll two dice, a green one and a blue
+one. Every square here is one outcome.
+
+19
+00:01:11,098 --> 00:01:14,954
+Green three, blue five, is this square.
+
+20
+00:01:15,554 --> 00:01:18,666
+Six times six. Thirty six outcomes, and if
+the dice are fair, each one is equally
+
+21
+00:01:18,666 --> 00:01:21,778
+likely.
+
+22
+00:01:22,628 --> 00:01:27,416
+An event is just a group of outcomes you
+care about. Say, the sum is seven.
+
+23
+00:01:28,016 --> 00:01:31,254
+Let's find them. One and six, two and
+five, three and four, and the other way
+
+24
+00:01:31,254 --> 00:01:34,492
+round. Six squares light up.
+
+25
+00:01:35,092 --> 00:01:38,358
+So the probability is the squares you
+want, over all the squares. Six over
+
+26
+00:01:38,358 --> 00:01:41,623
+thirty six. One in six.
+
+27
+00:01:42,223 --> 00:01:45,482
+That's the whole recipe, when every
+outcome is equally likely. Count what you
+
+28
+00:01:45,482 --> 00:01:48,741
+want. Divide by everything.
+
+29
+00:01:52,041 --> 00:01:54,852
+Every probability, everywhere, follows
+three rules. They sound obvious. That's
+
+30
+00:01:54,852 --> 00:01:57,664
+the point.
+
+31
+00:01:58,264 --> 00:02:02,232
+Rule one. A probability is always between
+zero and one. Zero means it never happens.
+
+32
+00:02:02,232 --> 00:02:06,200
+One means it always does.
+
+33
+00:02:06,800 --> 00:02:09,587
+If your answer is one point two, you
+didn't find a really likely event. You
+
+34
+00:02:09,587 --> 00:02:12,374
+made a mistake.
+
+35
+00:02:12,974 --> 00:02:18,109
+Rule two. The whole sample space has
+probability one. Something has to happen.
+
+36
+00:02:18,709 --> 00:02:21,373
+Rule three. If two events can't happen at
+the same time, their probabilities just
+
+37
+00:02:21,373 --> 00:02:24,037
+add.
+
+38
+00:02:24,637 --> 00:02:28,406
+Rolling a one, or rolling a two, on one
+die. They can't both happen. So it's one
+
+39
+00:02:28,406 --> 00:02:32,176
+sixth plus one sixth. One third.
+
+40
+00:02:32,776 --> 00:02:36,639
+And a free bonus. The chance something
+doesn't happen is one, minus the chance it
+
+41
+00:02:36,639 --> 00:02:40,502
+does. Not rolling a six? Five sixths.
+
+42
+00:02:43,802 --> 00:02:48,552
+Now the big idea. Sometimes you learn
+something, and that changes the odds.
+
+43
+00:02:49,152 --> 00:02:52,541
+What's the chance the two dice add up to
+ten or more? Count them. Six squares out
+
+44
+00:02:52,541 --> 00:02:55,930
+of thirty six. One in six.
+
+45
+00:02:56,530 --> 00:02:59,516
+Now I peek, and I tell you the green die
+is a six. Does that change things? It
+
+46
+00:02:59,516 --> 00:03:02,502
+does, a lot.
+
+47
+00:03:03,102 --> 00:03:06,447
+Once you know green is six, all the other
+rows are gone. Your world just shrank to
+
+48
+00:03:06,447 --> 00:03:09,792
+this one row. Six squares.
+
+49
+00:03:10,392 --> 00:03:13,298
+In this row, the sums are seven up to
+twelve. Ten or more? Three of the six. One
+
+50
+00:03:13,298 --> 00:03:16,205
+half.
+
+51
+00:03:16,805 --> 00:03:19,650
+So knowing one fact took the chance from
+one sixth to one half. That's conditional
+
+52
+00:03:19,650 --> 00:03:22,494
+probability.
+
+53
+00:03:23,094 --> 00:03:26,831
+We write it P of A, given B. The bar means
+given. The formula is P of A and B,
+
+54
+00:03:26,831 --> 00:03:30,568
+divided by P of B.
+
+55
+00:03:31,168 --> 00:03:35,300
+Three thirty sixths, divided by six thirty
+sixths. One half. Same answer. The formula
+
+56
+00:03:35,300 --> 00:03:39,431
+just says, shrink your world to B.
+
+57
+00:03:42,731 --> 00:03:45,897
+But sometimes, knowing something changes
+nothing at all.
+
+58
+00:03:46,497 --> 00:03:50,744
+Flip a coin and roll a die. Does the coin
+landing heads change what the die does?
+
+59
+00:03:50,744 --> 00:03:54,991
+No. The die doesn't care. It didn't even
+see.
+
+60
+00:03:55,591 --> 00:03:58,813
+When knowing B doesn't change A, we call
+them independent.
+
+61
+00:03:59,413 --> 00:04:04,679
+And then there's a shortcut. The chance of
+both is just the two chances multiplied.
+
+62
+00:04:05,279 --> 00:04:08,586
+Heads and a six? One half, times one
+sixth. One in twelve. Count the table, and
+
+63
+00:04:08,586 --> 00:04:11,893
+you get the same.
+
+64
+00:04:12,493 --> 00:04:15,949
+Careful though. The sum being ten or more,
+and green being six? Not independent. We
+
+65
+00:04:15,949 --> 00:04:19,405
+just saw the odds jump.
+
+66
+00:04:22,705 --> 00:04:27,888
+Okay. Back to the scary test. Let's not
+use a formula yet. Let's use a crowd.
+
+67
+00:04:28,488 --> 00:04:31,448
+Picture a thousand people. One in a
+thousand has the disease. So one person
+
+68
+00:04:31,448 --> 00:04:34,407
+here is sick.
+
+69
+00:04:35,007 --> 00:04:38,067
+Everyone takes the test. The sick person
+almost surely tests positive. Ninety nine
+
+70
+00:04:38,067 --> 00:04:41,127
+percent.
+
+71
+00:04:41,727 --> 00:04:46,447
+Now the healthy nine hundred ninety nine.
+The test is wrong one percent of the time.
+
+72
+00:04:46,447 --> 00:04:51,167
+One percent of nine ninety nine is about
+ten people.
+
+73
+00:04:51,767 --> 00:04:56,417
+Ten healthy people, holding a positive
+result, panicking for no reason.
+
+74
+00:04:57,267 --> 00:05:00,446
+So look at everyone who tested positive.
+About eleven people. Only one of them is
+
+75
+00:05:00,446 --> 00:05:03,625
+actually sick.
+
+76
+00:05:04,225 --> 00:05:07,394
+One out of eleven. About nine percent.
+There it is.
+
+77
+00:05:08,244 --> 00:05:12,215
+Our gut forgot one thing. The disease is
+rare. Healthy people are so many that even
+
+78
+00:05:12,215 --> 00:05:16,185
+a small error rate makes a big crowd.
+
+79
+00:05:16,785 --> 00:05:21,099
+That's Bayes' theorem. It flips the
+condition. The test tells you P of
+
+80
+00:05:21,099 --> 00:05:25,413
+positive, given sick. You want P of sick,
+given positive.
+
+81
+00:05:26,013 --> 00:05:29,886
+The formula is P of B given A, times P of
+A, over P of B. Plug in the numbers, and
+
+82
+00:05:29,886 --> 00:05:33,758
+you get nine percent again.
+
+83
+00:05:34,358 --> 00:05:38,322
+And here's why it matters for big data.
+Spam filters, fraud alerts, and medical A
+
+84
+00:05:38,322 --> 00:05:42,286
+I all run on this exact idea.
+
+85
+00:05:43,386 --> 00:05:48,008
+Don't trust me. Trust a million fake
+people. Open Python and type this.
+
+86
+00:05:48,608 --> 00:05:52,653
+Each loop is one person. They're sick with
+chance one in a thousand.
+
+87
+00:05:53,253 --> 00:05:56,939
+Then they take the test. Right ninety nine
+percent of the time.
+
+88
+00:05:57,539 --> 00:06:01,956
+Count everyone who tests positive, and how
+many of those are really sick.
+
+89
+00:06:02,556 --> 00:06:06,737
+I got zero point zero nine five. Yours
+will be a tiny bit different, because it's
+
+90
+00:06:06,737 --> 00:06:10,919
+random. But it's always near nine percent.
+
+91
+00:06:14,469 --> 00:06:15,359
+Quick recap.
+
+92
+00:06:15,834 --> 00:06:19,390
+Probability is what you want, over
+everything that can happen.
+
+93
+00:06:19,990 --> 00:06:26,259
+Given B means shrink your world to B. P of
+A given B is P of A and B, over P of B.
+
+94
+00:06:26,859 --> 00:06:30,256
+Bayes flips the condition. And when
+something is rare, a positive test can
+
+95
+00:06:30,256 --> 00:06:33,652
+still mean you're probably fine.
+
+96
+00:06:34,252 --> 00:06:35,270
+Here's your task.
+
+97
+00:06:36,245 --> 00:06:41,238
+Roll two dice. Find the chance the sum is
+eight. Then find it again, given both dice
+
+98
+00:06:41,238 --> 00:06:46,231
+are even. Then check both with a quick
+Python simulation.
+
+99
+00:06:47,081 --> 00:06:51,451
+Next episode: random variables. How we
+turn outcomes into numbers, and the three
+
+100
+00:06:51,451 --> 00:06:55,820
+graphs: PMF, PDF and CDF.
+
+101
+00:06:56,420 --> 00:06:57,259
+See you soon.
