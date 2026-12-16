@@ -59,6 +59,9 @@ Mathematics for Cloud and Big Data 1: probability, vectors and matrices, eigenve
 | 1 | Probability from zero: events, conditional probability and Bayes | 7:00 | [Watch](sem1/Maths/ep01-probability.mp4) | [srt](sem1/Maths/subtitles/ep01-probability.srt) |
 | 2 | Random variables: PMF, PDF and CDF without the fear | 6:29 | [Watch](sem1/Maths/ep02-random-variables.mp4) | [srt](sem1/Maths/subtitles/ep02-random-variables.srt) |
 | 3 | Vectors: arrows, dot product, cross product and distance | 6:37 | [Watch](sem1/Maths/ep03-vectors.mp4) | [srt](sem1/Maths/subtitles/ep03-vectors.srt) |
+| 4 | Matrices: types and operations made simple | 6:01 | [Watch](sem1/Maths/ep04-matrices.mp4) | [srt](sem1/Maths/subtitles/ep04-matrices.srt) |
+| 5 | Determinants, rank and Gaussian elimination | 5:47 | [Watch](sem1/Maths/ep05-determinants.mp4) | [srt](sem1/Maths/subtitles/ep05-determinants.srt) |
+| 6 | Eigenvalues and eigenvectors: the arrows that don't turn | 6:51 | [Watch](sem1/Maths/ep06-eigen.mp4) | [srt](sem1/Maths/subtitles/ep06-eigen.srt) |
 
 ## GSoC 2027
 

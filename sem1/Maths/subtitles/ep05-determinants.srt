@@ -1,0 +1,379 @@
+1
+00:00:00,600 --> 00:00:04,245
+Three equations. Three unknowns. x, y and
+z.
+
+2
+00:00:04,845 --> 00:00:09,427
+You could guess and check for an hour. Try
+one, try two, try something weird.
+
+3
+00:00:10,027 --> 00:00:13,636
+Or you could follow one simple recipe that
+never fails.
+
+4
+00:00:14,236 --> 00:00:16,818
+And before you even start, one single
+number can tell you whether an answer
+
+5
+00:00:16,818 --> 00:00:19,400
+exists at all.
+
+6
+00:00:20,000 --> 00:00:22,174
+Today, that recipe, and that number.
+
+7
+00:00:23,674 --> 00:00:27,204
+Last time, in episode 4, you met matrices,
+their types, and how to add, multiply and
+
+8
+00:00:27,204 --> 00:00:30,735
+transpose them.
+
+9
+00:00:31,335 --> 00:00:34,172
+Today, we use matrices to solve equations.
+
+10
+00:00:35,272 --> 00:00:38,136
+By the end, you'll find a two by two and a
+three by three determinant, and know what
+
+11
+00:00:38,136 --> 00:00:40,999
+that number means.
+
+12
+00:00:41,474 --> 00:00:45,628
+You'll solve three equations with Gaussian
+elimination, and use the rank to tell if
+
+13
+00:00:45,628 --> 00:00:49,782
+there's one answer, none, or infinitely
+many.
+
+14
+00:00:53,332 --> 00:00:56,685
+Start small. A two by two matrix, a b, c
+d.
+
+15
+00:00:57,285 --> 00:01:02,976
+Its determinant is a times d, minus b
+times c. Cross multiply, and subtract.
+
+16
+00:01:03,576 --> 00:01:06,944
+Three one, one two. Three times two is
+six. One times one is one. Six minus one,
+
+17
+00:01:06,944 --> 00:01:10,311
+five.
+
+18
+00:01:10,911 --> 00:01:13,827
+But what does five mean? Remember, a
+matrix moves points. Take the little
+
+19
+00:01:13,827 --> 00:01:16,743
+square with area one.
+
+20
+00:01:17,343 --> 00:01:21,428
+Push it through the matrix. It becomes a
+slanted shape, with area five. The
+
+21
+00:01:21,428 --> 00:01:25,513
+determinant is how much the matrix scales
+area.
+
+22
+00:01:26,363 --> 00:01:31,423
+Now try two four, one two. Two times two,
+minus four times one. Zero.
+
+23
+00:01:32,023 --> 00:01:36,252
+Zero area means the square got squashed
+flat, onto a line. And once it's flat, you
+
+24
+00:01:36,252 --> 00:01:40,482
+can't un-squash it. Information is lost.
+
+25
+00:01:41,082 --> 00:01:43,546
+That's the warning sign. A zero
+determinant means trouble for solving
+
+26
+00:01:43,546 --> 00:01:46,009
+equations.
+
+27
+00:01:49,309 --> 00:01:54,609
+A three by three takes a few more steps.
+But it's the same idea, done three times.
+
+28
+00:01:55,209 --> 00:02:00,103
+Walk along the top row. Each number gets a
+sign. Plus, minus, plus.
+
+29
+00:02:00,703 --> 00:02:06,166
+For the first number, cover its row and
+its column. A little two by two is left.
+
+30
+00:02:06,166 --> 00:02:11,630
+One two, minus minus one minus one, is
+one. So, plus one times one.
+
+31
+00:02:12,480 --> 00:02:17,296
+Second number. Cover its row and column.
+Two two, minus minus one one, is five. And
+
+32
+00:02:17,296 --> 00:02:22,113
+this one gets a minus. Minus one times
+five.
+
+33
+00:02:22,963 --> 00:02:26,721
+Third number. Cover again. Two times minus
+one, minus one, is minus three. Plus one
+
+34
+00:02:26,721 --> 00:02:30,479
+times minus three.
+
+35
+00:02:31,079 --> 00:02:34,266
+Add them up. One, minus five, minus three.
+Minus seven. Not zero. So good news is
+
+36
+00:02:34,266 --> 00:02:37,452
+coming.
+
+37
+00:02:40,752 --> 00:02:43,527
+Now the recipe. Here are our three
+equations.
+
+38
+00:02:44,127 --> 00:02:48,124
+First, drop the letters. Keep only the
+numbers, in a grid, with the answers on
+
+39
+00:02:48,124 --> 00:02:52,122
+the right. That's called an augmented
+matrix.
+
+40
+00:02:52,972 --> 00:02:58,468
+You're allowed three moves. Swap two rows.
+Multiply a row by a number that isn't
+
+41
+00:02:58,468 --> 00:03:03,963
+zero. Or add a multiple of one row to
+another. None of them change the answer.
+
+42
+00:03:04,813 --> 00:03:08,078
+The goal is zeros below the diagonal. Row
+two, minus two times row one. That clears
+
+43
+00:03:08,078 --> 00:03:11,343
+the two.
+
+44
+00:03:11,943 --> 00:03:14,952
+Row three, minus row one. That clears this
+one.
+
+45
+00:03:15,552 --> 00:03:18,601
+One more. Row three, minus two times the
+new row two. And now there's a staircase
+
+46
+00:03:18,601 --> 00:03:21,650
+of zeros.
+
+47
+00:03:22,500 --> 00:03:28,148
+Now back substitute, from the bottom up.
+Seven z equals twenty one. So z is three.
+
+48
+00:03:28,748 --> 00:03:32,712
+Row two says minus y minus three z is
+minus eleven. Put in three. Minus y is
+
+49
+00:03:32,712 --> 00:03:36,675
+minus two. y is two.
+
+50
+00:03:37,275 --> 00:03:40,532
+Row one. x plus two plus three is six. x
+is one. One, two, three. Done, with no
+
+51
+00:03:40,532 --> 00:03:43,789
+guessing.
+
+52
+00:03:47,089 --> 00:03:50,450
+Last idea. After elimination, count the
+rows that aren't all zeros. That count is
+
+53
+00:03:50,450 --> 00:03:53,810
+called the rank.
+
+54
+00:03:54,410 --> 00:03:57,565
+Our matrix had three non zero rows. So its
+rank is three. Three truly different
+
+55
+00:03:57,565 --> 00:04:00,720
+equations.
+
+56
+00:04:01,320 --> 00:04:06,619
+Now look at this one. Row two is just row
+one doubled. It doesn't add anything new.
+
+57
+00:04:07,219 --> 00:04:10,232
+Eliminate, and that row turns into all
+zeros. Only two rows survive, so the rank
+
+58
+00:04:10,232 --> 00:04:13,245
+is two.
+
+59
+00:04:14,095 --> 00:04:17,154
+Rank tells you the ending. If the rank
+matches the number of unknowns, there's
+
+60
+00:04:17,154 --> 00:04:20,214
+exactly one answer.
+
+61
+00:04:20,814 --> 00:04:23,723
+If a row becomes all zeros, with zero on
+the right too, there are infinitely many
+
+62
+00:04:23,723 --> 00:04:26,632
+answers.
+
+63
+00:04:27,232 --> 00:04:30,987
+And if it becomes zero on the left, but
+five on the right? Zero equals five.
+
+64
+00:04:30,987 --> 00:04:34,742
+That's impossible. No answer at all.
+
+65
+00:04:35,842 --> 00:04:37,984
+Let's let NumPy do the boring part.
+
+66
+00:04:38,584 --> 00:04:41,785
+Type the matrix A, row by row, and the
+answers b.
+
+67
+00:04:42,385 --> 00:04:48,585
+det gives the determinant. solve gives x,
+y and z. And matrix rank gives the rank.
+
+68
+00:04:49,185 --> 00:04:54,356
+Run it. Minus seven. One, two, three. And
+rank three. Same as our hand working.
+
+69
+00:04:57,906 --> 00:04:58,796
+Quick recap.
+
+70
+00:04:59,271 --> 00:05:02,842
+The determinant of a two by two is a d
+minus b c. It's how much area scales, and
+
+71
+00:05:02,842 --> 00:05:06,412
+zero means squashed.
+
+72
+00:05:07,012 --> 00:05:10,026
+Gaussian elimination makes zeros below the
+diagonal, then back substitutes from the
+
+73
+00:05:10,026 --> 00:05:13,040
+bottom.
+
+74
+00:05:13,640 --> 00:05:16,996
+Rank is the number of non zero rows left,
+and it tells you one answer, none, or
+
+75
+00:05:16,996 --> 00:05:20,351
+infinitely many.
+
+76
+00:05:20,951 --> 00:05:21,969
+Here's your task.
+
+77
+00:05:22,944 --> 00:05:25,637
+Find the determinant of four two, one
+three.
+
+78
+00:05:26,112 --> 00:05:30,356
+Then solve x plus y equals five, and x
+minus y equals one, using elimination.
+
+79
+00:05:30,356 --> 00:05:34,599
+Check both with NumPy.
+
+80
+00:05:35,449 --> 00:05:39,258
+Next episode: eigenvalues and
+eigenvectors: the special arrows a matrix
+
+81
+00:05:39,258 --> 00:05:43,066
+only stretches, never turns.
+
+82
+00:05:43,666 --> 00:05:44,505
+See you soon.

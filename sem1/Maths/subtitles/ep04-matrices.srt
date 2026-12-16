@@ -1,0 +1,383 @@
+1
+00:00:00,600 --> 00:00:03,753
+Zoom into any photo on your phone, far
+enough, and you'll find squares. Tiny
+
+2
+00:00:03,753 --> 00:00:06,905
+squares called pixels.
+
+3
+00:00:07,505 --> 00:00:11,129
+Each pixel is just a number. Zero is
+black, two fifty five is white. So a photo
+
+4
+00:00:11,129 --> 00:00:14,753
+is a grid of numbers.
+
+5
+00:00:15,353 --> 00:00:17,958
+Want it brighter? Add fifty to every
+number.
+
+6
+00:00:18,558 --> 00:00:21,858
+Want it turned sideways? Move the numbers
+around. Every photo edit you've ever made
+
+7
+00:00:21,858 --> 00:00:25,159
+is maths on a grid.
+
+8
+00:00:25,759 --> 00:00:28,502
+That grid is called a matrix. Today, we
+learn the grid, and the moves you can make
+
+9
+00:00:28,502 --> 00:00:31,245
+with it.
+
+10
+00:00:32,745 --> 00:00:37,905
+Last time, in episode 3, you learned that
+a vector is an arrow, that the dot product
+
+11
+00:00:37,905 --> 00:00:43,065
+measures agreement, and that L1 and L2 are
+two ways to measure length.
+
+12
+00:00:43,665 --> 00:00:47,099
+Today, we stack vectors into a grid called
+a matrix.
+
+13
+00:00:48,199 --> 00:00:51,095
+By the end, you'll know what a matrix is,
+how to read its shape, and the types that
+
+14
+00:00:51,095 --> 00:00:53,991
+get special names.
+
+15
+00:00:54,466 --> 00:00:57,515
+You'll add, multiply and transpose
+matrices by hand, and see a matrix move a
+
+16
+00:00:57,515 --> 00:01:00,564
+shape around.
+
+17
+00:01:04,114 --> 00:01:08,554
+A matrix is a grid of numbers, in rows and
+columns. That's it.
+
+18
+00:01:09,154 --> 00:01:14,125
+This one has two rows, and three columns.
+So we call it a two by three matrix.
+
+19
+00:01:14,725 --> 00:01:17,767
+Rows always come first, then columns. Like
+a cinema ticket. You find your row, then
+
+20
+00:01:17,767 --> 00:01:20,808
+your seat.
+
+21
+00:01:21,658 --> 00:01:27,007
+To point at one number, give its row and
+its column. Row two, column three, is six.
+
+22
+00:01:27,607 --> 00:01:32,496
+In data, a table of a hundred students,
+with five columns each, is a hundred by
+
+23
+00:01:32,496 --> 00:01:37,385
+five matrix. And each row is one of last
+episode's vectors.
+
+24
+00:01:40,685 --> 00:01:44,100
+Some matrices show up so often, they get
+their own names.
+
+25
+00:01:44,575 --> 00:01:49,631
+A square matrix has as many rows as
+columns. Two by two, three by three.
+
+26
+00:01:50,231 --> 00:01:55,580
+The identity matrix has ones down the
+diagonal, and zeros everywhere else.
+
+27
+00:01:55,580 --> 00:02:00,928
+Multiply by it, and nothing changes. It's
+the number one, dressed up as a matrix.
+
+28
+00:02:01,778 --> 00:02:05,460
+A diagonal matrix only has numbers on that
+diagonal. It just stretches each direction
+
+29
+00:02:05,460 --> 00:02:09,143
+by its own amount.
+
+30
+00:02:09,743 --> 00:02:15,366
+A symmetric matrix is a mirror image
+across the diagonal. A distance table
+
+31
+00:02:15,366 --> 00:02:20,988
+between cities is symmetric, because Delhi
+to Mumbai is the same as Mumbai to Delhi.
+
+32
+00:02:21,838 --> 00:02:25,799
+And an orthogonal matrix only turns or
+flips things. It never stretches them.
+
+33
+00:02:25,799 --> 00:02:29,760
+Remember that one, it comes back later.
+
+34
+00:02:33,060 --> 00:02:37,074
+Adding is easy. Same shape only, and you
+add cell by cell. One plus five, six. Two
+
+35
+00:02:37,074 --> 00:02:41,088
+plus six, eight. And so on.
+
+36
+00:02:41,688 --> 00:02:44,423
+Multiplying is the interesting one. And
+it's built from last episode's dot
+
+37
+00:02:44,423 --> 00:02:47,158
+product.
+
+38
+00:02:47,758 --> 00:02:51,573
+For the top left answer, take row one of
+A, and column one of B. One times five,
+
+39
+00:02:51,573 --> 00:02:55,388
+plus two times seven. Nineteen.
+
+40
+00:02:55,988 --> 00:03:00,504
+Every answer cell is one row, dotted with
+one column. Row one with column two gives
+
+41
+00:03:00,504 --> 00:03:05,019
+twenty two. Row two gives forty three, and
+fifty.
+
+42
+00:03:05,869 --> 00:03:10,179
+That's why shapes matter. A row of A must
+be as long as a column of B.
+
+43
+00:03:10,654 --> 00:03:15,244
+So a two by three, times a three by four,
+works, and gives a two by four.
+
+44
+00:03:15,844 --> 00:03:19,766
+The inside numbers must match. The outside
+numbers give the answer's shape. Two by
+
+45
+00:03:19,766 --> 00:03:23,687
+three times two by three? Doesn't work.
+
+46
+00:03:24,287 --> 00:03:29,170
+And here's the surprise. B times A is not
+A times B. You get twenty three, thirty
+
+47
+00:03:29,170 --> 00:03:34,054
+four, thirty one, forty six. Order
+matters. Like socks and shoes.
+
+48
+00:03:37,354 --> 00:03:40,865
+One more move. The transpose. Rows become
+columns.
+
+49
+00:03:41,465 --> 00:03:45,250
+The first row, one two three, stands up
+and becomes the first column. Four five
+
+50
+00:03:45,250 --> 00:03:49,036
+six becomes the second column.
+
+51
+00:03:49,636 --> 00:03:52,736
+So a two by three matrix turns into a
+three by two. We write it with a little T.
+
+52
+00:03:52,736 --> 00:03:55,836
+A transpose.
+
+53
+00:03:56,436 --> 00:04:00,287
+It's like flipping the grid across its
+diagonal. And a symmetric matrix is just
+
+54
+00:04:00,287 --> 00:04:04,138
+one that doesn't change when you transpose
+it.
+
+55
+00:04:07,438 --> 00:04:11,344
+Here's the big idea. A matrix is a machine
+that moves points.
+
+56
+00:04:11,944 --> 00:04:14,999
+Feed it a point, and it gives you a new
+point. Two zero, zero one, times one one,
+
+57
+00:04:14,999 --> 00:04:18,054
+gives two one.
+
+58
+00:04:18,654 --> 00:04:21,371
+Do that to every point of a shape. This
+matrix stretches everything sideways, two
+
+59
+00:04:21,371 --> 00:04:24,088
+times.
+
+60
+00:04:24,688 --> 00:04:29,495
+This one, zero minus one, one zero, turns
+everything a quarter turn. That's the
+
+61
+00:04:29,495 --> 00:04:34,302
+orthogonal one from before. No stretching,
+just turning.
+
+62
+00:04:35,152 --> 00:04:38,422
+And this one, one one, zero one, pushes
+the top sideways, like a deck of cards.
+
+63
+00:04:38,422 --> 00:04:41,692
+That's called a shear.
+
+64
+00:04:42,542 --> 00:04:45,425
+Rotate a photo on your phone, and this is
+exactly what happens to the position of
+
+65
+00:04:45,425 --> 00:04:48,308
+every pixel.
+
+66
+00:04:49,408 --> 00:04:51,054
+Let's check it all with NumPy.
+
+67
+00:04:51,654 --> 00:04:56,896
+Make A and B as lists of rows. Plus adds
+them. The at sign multiplies them.
+
+68
+00:04:57,496 --> 00:05:01,144
+Then B at A, to test the order, and dot T
+for the transpose.
+
+69
+00:05:01,744 --> 00:05:06,638
+Run it. Six eight, ten twelve. Nineteen,
+twenty two, forty three, fifty. B times A
+
+70
+00:05:06,638 --> 00:05:11,532
+really is different. And the transpose
+swapped two and three.
+
+71
+00:05:15,082 --> 00:05:15,973
+Quick recap.
+
+72
+00:05:16,448 --> 00:05:20,116
+A matrix is a grid of numbers, rows first,
+then columns.
+
+73
+00:05:20,716 --> 00:05:24,480
+To multiply, dot each row with each
+column. The inside sizes must match, and A
+
+74
+00:05:24,480 --> 00:05:28,244
+B is usually not B A.
+
+75
+00:05:28,844 --> 00:05:32,034
+Identity does nothing, diagonal stretches,
+symmetric is a mirror, and orthogonal only
+
+76
+00:05:32,034 --> 00:05:35,223
+turns.
+
+77
+00:05:35,823 --> 00:05:36,841
+Here's your task.
+
+78
+00:05:37,816 --> 00:05:42,374
+Take A equals two zero, one three, and B
+equals one four, zero one.
+
+79
+00:05:42,849 --> 00:05:47,875
+Find A plus B, A B, and B A by hand. Then
+check all three with NumPy.
+
+80
+00:05:48,725 --> 00:05:52,434
+Next episode: determinants, rank, and
+Gaussian elimination: the recipe that
+
+81
+00:05:52,434 --> 00:05:56,142
+solves any set of equations.
+
+82
+00:05:56,742 --> 00:05:57,581
+See you soon.
